@@ -1622,10 +1622,10 @@ cite {
   opacity: 0.75;
 }
 
-/* Home: a Media heading above it, twice the label size. */
+/* Home: a big Media heading above it. */
 .press__heading {
   margin: 0 0 1.5rem;
-  font-size: calc(var(--nav-size) * 2);
+  font-size: calc(var(--nav-size) * 6);
   font-weight: 400;
   line-height: 1;
 }
