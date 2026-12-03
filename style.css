@@ -948,7 +948,7 @@ cite {
 .logos__grid {
   align-self: center;   /* the logos sit in the middle of the space below the title */
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));   /* 16 logos: two full rows */
   grid-auto-rows: clamp(140px, 24svh, 220px);
   margin: 0;
   padding: 0;
