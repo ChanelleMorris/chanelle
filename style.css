@@ -585,6 +585,11 @@ cite {
   text-wrap: balance;
 }
 
+/* One word per line. */
+.about__title span {
+  display: block;
+}
+
 .about__content p {
   margin: 0 0 1em;
 }
