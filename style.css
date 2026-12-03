@@ -170,6 +170,7 @@ em {
   line-height: 1;
   text-box: trim-both cap alphabetic;   /* no space above the capitals, so they touch the top */
   text-decoration: none;
+  white-space: nowrap;
   color: var(--ink);
   transition: color 0.2s;
 }
@@ -339,10 +340,11 @@ em {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  padding: 0 16px;
+  padding: 0.1em 16px;   /* room for the stretch when a name takes two lines */
   background: var(--band);
   color: var(--ink);
-  font-size: min((100vw - 32px) / 2.9, 11svh);   /* "What I do" spans nearly the full width */
+  font-size: min((100vw - 32px) / 3.4, 11svh);   /* "Speaker/MC" spans nearly the full width */
+  text-align: right;   /* "Content Creation" takes two lines */
   line-height: 1;
   text-decoration: none;
 }
@@ -355,8 +357,8 @@ em {
 
 .menu__link:nth-child(1) { --i: 0; --band: var(--off-white); }   /* Home */
 .menu__link:nth-child(2) { --i: 1; --band: var(--yellow); }      /* About */
-.menu__link:nth-child(3) { --i: 2; --band: var(--blue); }        /* What I do */
-.menu__link:nth-child(4) { --i: 3; --band: var(--green); }       /* Media */
+.menu__link:nth-child(3) { --i: 2; --band: var(--blue); }        /* Speaker/MC */
+.menu__link:nth-child(4) { --i: 3; --band: var(--green); }       /* Content Creation */
 .menu__link:nth-child(5) { --i: 4; --band: var(--pink); }        /* Contact */
 
 /* The hero name's look: capitals trimmed to their height, stretched a little. */
