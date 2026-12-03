@@ -97,10 +97,11 @@ img {
   border: 0;
 }
 
-/* League Gothic has no italic, so browsers slant it for <em>. The slant leans
-   into the next space, so give it a little room back. */
-em {
-  margin-right: 0.1em;
+/* No italics anywhere on the site. */
+em,
+i,
+cite {
+  font-style: normal;
 }
 
 /* One button style: ink with pink text, or pink with ink text on dark
@@ -698,7 +699,6 @@ em {
 
 .services__item:hover span,
 .services__item.is-active span {
-  font-style: italic;
   translate: 0.2em 0;
 }
 
@@ -1962,7 +1962,7 @@ em {
   font-size: var(--nav-size);
 }
 
-/* The home page's service bands: tall capitals, italic on hover. */
+/* The service bands: tall capitals that slide over a little on hover. */
 .service-index__name {
   font-size: clamp(2.75rem, 6vw, 7rem);
   line-height: 1;
@@ -1976,7 +1976,6 @@ em {
 }
 
 .service-index__link:hover .service-index__name span {
-  font-style: italic;
   translate: 0.2em 0;
 }
 
