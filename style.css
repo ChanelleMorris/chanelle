@@ -1615,18 +1615,29 @@ cite {
   opacity: 0.75;
 }
 
+/* Home: a Media heading above it, twice the label size. */
+.press__heading {
+  margin: 0 0 1.5rem;
+  font-size: calc(var(--nav-size) * 2);
+  font-weight: 400;
+  line-height: 1;
+}
+
 /* On Media it sits just above the ink call to action, so it takes the page's
    green instead. */
-.page--media .press {
+.page--media .press,
+.press--green {
   --page-colour: var(--green);
   color: var(--ink);
 }
 
-.page--media .press .page-hero__label {
+.page--media .press .page-hero__label,
+.press--green .page-hero__label {
   color: inherit;
 }
 
-.page--media .press .button:focus-visible {
+.page--media .press .button:focus-visible,
+.press--green .button:focus-visible {
   outline-color: var(--ink);
 }
 
