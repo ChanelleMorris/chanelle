@@ -755,8 +755,8 @@ cite {
    Home: Media
    ========================================================================== */
 
-/* Green: the Media heading and a few words on content creation, then the
-   newspaper article with its button below. */
+/* Green: the Media heading and three drop-downs (styled like Speaker/MC),
+   then the newspaper article with its button below. */
 .home-media {
   padding: clamp(1.5rem, 4svh, 3rem) var(--pad) clamp(2.5rem, 6svh, 4rem);
   background: var(--green);
@@ -765,20 +765,10 @@ cite {
 
 /* The same size as the Speaker/MC heading. */
 .home-media__title {
-  margin: 0 0 clamp(1.25rem, 3svh, 2rem);
+  margin: 0 0 clamp(1.5rem, 4svh, 3rem);
   font-size: min(calc(var(--nav-size) * 5), 7.5vw);
   font-weight: 400;
   line-height: 1;
-}
-
-.home-media__text {
-  max-width: 34ch;
-  font-size: clamp(1.5rem, 2.6vw, 2.75rem);
-  line-height: 1.1;
-}
-
-.home-media__text p {
-  margin: 0 0 0.75em;
 }
 
 .home-media__press {
