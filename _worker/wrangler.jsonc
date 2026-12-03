@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "chanelle-contact",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "vars": {
+    "TO_EMAIL": "hello@chanelle.au",
+    "FROM_EMAIL": "Chanelle's website <website@chanelle.au>"
+  }
+}

@@ -1,0 +1,11 @@
+.DS_Store
+
+# Photo originals and phone screenshots; the web versions the site uses
+# live in images/photos/ and images/press/
+/images/DSC*.jpg
+/images/IMG_*
+
+# Contact form Worker: local state and local secrets
+_worker/.wrangler/
+_worker/.dev.vars
+node_modules/

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Security: only load code, styles and fonts from this site and Google Fonts;
+       no plugins, no framing tricks; the contact form only sends to its Cloudflare
+       Worker (source in _worker/). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://chanelle-contact.blue-haze-0983.workers.dev; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Chanelle Morris · Motivational speaker</title>
+  <meta name="description" content="Chanelle Morris is a motivational speaker, event host and content creator helping audiences replace fear with belief.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Mrs+Saint+Delafield&display=swap">
+  <link rel="stylesheet" href="style.css">
+
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a class="site-nav__link" href="about.html">About</a>
+      <a class="site-nav__link" href="what-i-do.html">What I do</a>
+      <a class="site-nav__link" href="media.html">Media</a>
+      <a class="site-nav__link" href="contact.html">Contact</a>
+      <button class="site-nav__toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="menu" id="menu" inert>
+    <nav class="menu__nav" aria-label="Menu">
+      <a class="menu__link" href="index.html" aria-current="page"><span>Home</span></a>
+      <a class="menu__link" href="about.html"><span>About</span></a>
+      <a class="menu__link" href="what-i-do.html"><span>What I do</span></a>
+      <a class="menu__link" href="media.html"><span>Media</span></a>
+      <a class="menu__link" href="contact.html"><span>Contact</span></a>
+    </nav>
+
+    <div class="menu__footer">
+      <a class="menu__email" href="mailto:hello@chanelle.au">hello@chanelle.au</a>
+      <a class="button button--pink menu__cta" href="contact.html">Send an enquiry</a>
+      <ul class="menu__social" aria-label="Follow Chanelle">
+        <li><a href="https://www.instagram.com/chanellemorriss/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@chanellemorriss" target="_blank" rel="noopener">TikTok</a></li>
+        <li><a href="https://www.youtube.com/@chanellemorriss" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="https://au.linkedin.com/in/chanelle-morris-b54a25160" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://linktr.ee/chanellemorris" target="_blank" rel="noopener">Linktree</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <!-- Her name, centred above the photo. The heading carries her name for
+           screen readers and search; the big words are visual. -->
+      <div class="hero__stage">
+        <h1 class="visually-hidden">Chanelle Morris</h1>
+        <p class="hero__name" aria-hidden="true"><span>Chanelle</span> <span>Morris</span></p>
+        <figure class="hero__photo">
+          <img src="images/photos/cheek-hand-1024.jpg" srcset="images/photos/cheek-hand-640.jpg 640w, images/photos/cheek-hand-1024.jpg 1024w" sizes="(max-width: 700px) 60vw, 440px" width="1024" height="1536" alt="Chanelle smiling, resting her cheek on her hands, in a blue and white dress by the sea" fetchpriority="high">
+        </figure>
+      </div>
+
+      <div class="hero__band">
+        <blockquote class="hero__quote">
+          <p>“It was never my disability holding me back. It was my <em>mindset</em> about my disability that did.”</p>
+          <footer class="hero__signature">Chanelle</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="about" aria-labelledby="about-title">
+      <p class="about__label">About me</p>
+
+      <div class="about__stat">
+        <p class="about__stat-number">Low<br>vision</p>
+        <p class="about__stat-caption">What I was born with</p>
+      </div>
+
+      <div class="about__content">
+        <h2 class="about__title" id="about-title">I know what it’s like to be <em>underestimated.</em></h2>
+        <p>Born with low vision and legally blind in one eye, I grew up hearing what I couldn’t do. I believed every word, until I was housebound and at rock bottom.</p>
+        <p>So I challenged those beliefs, and found out what I was <em>really</em> capable of. Now I help audiences across Australia replace fear with belief.</p>
+        <a class="button" href="about.html">Read my story</a>
+      </div>
+
+      <figure class="about__photo">
+        <img src="images/photos/portrait-laughing-1024.jpg" srcset="images/photos/portrait-laughing-640.jpg 640w, images/photos/portrait-laughing-1024.jpg 1024w" sizes="(max-width: 700px) 100vw, 30vw" width="1024" height="1536" alt="Chanelle laughing on the rocks in a pink dress" loading="lazy" decoding="async">
+      </figure>
+
+      <ul class="about__roles">
+        <li>Motivational speaker</li>
+        <li>Event host</li>
+        <li>Content creator</li>
+        <li>Founder, She’s Social</li>
+      </ul>
+    </section>
+
+    <section class="services" aria-labelledby="services-title">
+      <div class="services__detail">
+        <h2 class="services__title" id="services-title">What I do</h2>
+
+        <div class="services__panels">
+          <div class="services__panel is-active" id="service-intro">
+            <p class="services__text">I help audiences, brands, and communities connect with the power of belief, resilience, and <em>possibility.</em></p>
+          </div>
+          <div class="services__panel" id="service-speaking">
+            <p class="services__number">01</p>
+            <p class="services__text">Talks on confidence, resilience and mindset, built on my own journey with low vision. Real stories and practical tools that help your audience replace fear with belief.</p>
+          </div>
+          <div class="services__panel" id="service-hosting">
+            <p class="services__number">02</p>
+            <p class="services__text">I bring energy and conviction to the stage, keeping your event flowing and your audience with you from the first welcome to the final word.</p>
+          </div>
+          <div class="services__panel" id="service-content">
+            <p class="services__number">03</p>
+            <p class="services__text">Honest, everyday stories about low vision, confidence and mindset, for my community and the brands that want to reach them.</p>
+          </div>
+          <div class="services__panel" id="service-advocacy">
+            <p class="services__number">04</p>
+            <p class="services__text">Using my voice and my own experience of low vision to change how people see disability, and to help everyone feel safe, seen and included.</p>
+          </div>
+        </div>
+
+        <a class="button services__more" href="what-i-do.html">More about what I do</a>
+      </div>
+
+      <ul class="services__list">
+        <li><a class="services__item" href="motivational-speaking.html" aria-describedby="service-speaking"><span>Motivational speaking</span></a></li>
+        <li><a class="services__item" href="event-hosting.html" aria-describedby="service-hosting"><span>MC & event hosting</span></a></li>
+        <li><a class="services__item" href="content-creation.html" aria-describedby="service-content"><span>Content creation</span></a></li>
+        <li><a class="services__item" href="disability-advocacy.html" aria-describedby="service-advocacy"><span>Disability advocacy</span></a></li>
+      </ul>
+    </section>
+
+    <section class="media" aria-labelledby="media-title">
+      <h2 class="media__heading" id="media-title">Media</h2>
+
+      <ul class="media__list">
+        <li class="media__item">
+          <p class="media__type">Video · 2 min</p>
+          <h3 class="media__outlet">Spoony</h3>
+          <p class="media__title">Meet our new Spoony ambassador</p>
+          <p class="media__links"><a href="https://www.youtube.com/watch?v=QLoELsAYJAw" target="_blank" rel="noopener">Watch</a></p>
+        </li>
+        <li class="media__item">
+          <p class="media__type">Podcast · 40 min</p>
+          <h3 class="media__outlet">Spoony · Episode 11</h3>
+          <p class="media__title">Navigating life with low vision</p>
+          <p class="media__links"><a href="https://www.youtube.com/watch?v=zX71jr0fkV8" target="_blank" rel="noopener">Watch</a></p>
+        </li>
+        <li class="media__item">
+          <p class="media__type">Podcast · 44 min</p>
+          <h3 class="media__outlet">Navigating Disability</h3>
+          <p class="media__title">The reality of invisible disability: Chanelle’s journey to self-love</p>
+          <p class="media__links"><a href="https://www.youtube.com/watch?v=YmX7a8defS8" target="_blank" rel="noopener">Watch</a></p>
+        </li>
+      </ul>
+
+      <a class="button media__more" href="media.html">See all media</a>
+    </section>
+
+    <!-- Press feature: big text beside the newspaper page. Also on media.html. -->
+    <section class="page-hero press" aria-labelledby="press-title">
+      <div class="page-hero__text">
+        <p class="page-hero__label">In the press</p>
+        <h2 class="page-hero__title page-hero__title--long" id="press-title"><span>Clear vision</span> <span>for a future</span></h2>
+        <blockquote class="prose page-hero__intro">
+          <p>“One of Queensland’s clearest voices on disability, dating, independence and the everyday challenges most people never see.”</p>
+        </blockquote>
+        <div class="page-hero__buttons">
+          <a class="button button--pink" href="images/press/clear-vision-article.jpg" target="_blank" rel="noopener">Read the article<span class="visually-hidden"> (opens the newspaper page as an image)</span></a>
+        </div>
+        <p class="press__credit">Picture: Steve Pohlner</p>
+      </div>
+      <figure class="page-hero__photo">
+        <img src="images/press/clear-vision-article.jpg" width="1056" height="1584" alt="The newspaper article ‘Clear vision for a future’, with a photo of Chanelle in a blue suit" loading="lazy" decoding="async">
+      </figure>
+    </section>
+
+    <section class="logos" aria-labelledby="logos-title">
+      <h2 class="logos__title" id="logos-title">Brands I’ve worked with</h2>
+
+      <ul class="logos__grid">
+        <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener"><img class="logos__logo" src="images/logos/tiktok.svg" width="1000" height="291" alt="TikTok" loading="lazy"></a></li>
+        <li><a href="https://www.petbarn.com.au/" target="_blank" rel="noopener"><img class="logos__logo logos__logo--xwide" src="images/logos/petbarn.svg" width="173" height="27" alt="Petbarn" loading="lazy"></a></li>
+        <li><a href="https://sed.visionaustralia.org/" target="_blank" rel="noopener"><img class="logos__logo" src="images/logos/seeing-eye-dogs.svg" width="177" height="65" alt="Seeing Eye Dogs" loading="lazy"></a></li>
+        <li><a href="https://www.13cabs.com.au/" target="_blank" rel="noopener"><img class="logos__logo logos__logo--wide" src="images/logos/13cabs.png" width="400" height="104" alt="13cabs" loading="lazy"></a></li>
+        <li><a href="https://www.visionaustralia.org/" target="_blank" rel="noopener"><img class="logos__logo" src="images/logos/vision-australia.svg" width="176" height="65" alt="Vision Australia" loading="lazy"></a></li>
+        <li><a href="https://www.blindgolf.com.au/" target="_blank" rel="noopener"><img class="logos__logo logos__logo--square" src="images/logos/blind-golf.png" width="360" height="360" alt="Blind Golf Australia" loading="lazy"></a></li>
+        <li><a href="https://www.mymusclechef.com/" target="_blank" rel="noopener"><img class="logos__logo logos__logo--compact" src="images/logos/muscle-chef.svg" width="77" height="39" alt="My Muscle Chef" loading="lazy"></a></li>
+        <li><a href="https://au.motelrocks.com/" target="_blank" rel="noopener"><img class="logos__logo" src="images/logos/motel-rocks.png" width="297" height="94" alt="Motel Rocks" loading="lazy"></a></li>
+        <!-- Spoony's website is down (Cloudflare error), so it isn't linked for now. -->
+        <li><span class="logos__wordmark">Spoony</span></li>
+        <li><a href="https://rotarysurferssunrise.org/" target="_blank" rel="noopener"><img class="logos__logo" src="images/logos/rotary.svg" width="392" height="148" alt="Rotary" loading="lazy"></a></li>
+        <li><a href="https://anchoredcare.com.au/" target="_blank" rel="noopener"><img class="logos__logo logos__logo--wide" src="images/logos/anchored-care.png" width="1172" height="278" alt="Anchored Care" loading="lazy"></a></li>
+        <li><a href="https://www.feroscare.com.au/" target="_blank" rel="noopener"><img class="logos__logo logos__logo--wide" src="images/logos/feros-care.svg" width="433" height="92" alt="Feros Care" loading="lazy"></a></li>
+        <li><a href="https://impactgoldcoast.com.au/" target="_blank" rel="noopener"><img class="logos__logo logos__logo--compact" src="images/logos/impact-gold-coast-youth-summit.png" width="396" height="257" alt="IMPACT Gold Coast Youth Summit" loading="lazy"></a></li>
+        <li><a href="https://www.ylaaus.com/" target="_blank" rel="noopener"><img class="logos__logo logos__logo--wide" src="images/logos/ylaa.png" width="1122" height="258" alt="Youth Leadership Academy Australia" loading="lazy"></a></li>
+      </ul>
+    </section>
+
+    <section class="page-hero contact-cta" aria-labelledby="contact-cta-title">
+      <div class="page-hero__text">
+        <p class="page-hero__label">Work with me</p>
+        <h2 class="page-hero__title" id="contact-cta-title"><span>Get in touch</span></h2>
+        <div class="prose page-hero__intro">
+          <p>Planning an event? Send an enquiry to discuss working together.</p>
+        </div>
+        <div class="page-hero__buttons">
+          <a class="button" href="contact.html">Send an enquiry</a>
+        </div>
+      </div>
+      <figure class="page-hero__photo">
+        <img src="images/photos/stool-smile-1024.jpg" srcset="images/photos/stool-smile-640.jpg 640w, images/photos/stool-smile-1024.jpg 1024w" sizes="(max-width: 700px) 100vw, 40vw" width="1024" height="1536" alt="Chanelle smiling, sitting on a stool by the sea in a blue and white dress" loading="lazy" decoding="async">
+      </figure>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="site-footer__statement">Changing the way you see what’s <em>possible.</em></p>
+
+    <div class="site-footer__columns">
+      <div class="site-footer__contact">
+        <h2 class="site-footer__heading">Work with me</h2>
+        <p>Planning an event? Send an enquiry to discuss working together.</p>
+        <a class="site-footer__email" href="mailto:hello@chanelle.au">hello@chanelle.au</a>
+        <a class="button button--pink" href="contact.html">Send an enquiry</a>
+      </div>
+
+      <nav aria-label="Footer">
+        <h2 class="site-footer__heading">Explore</h2>
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="what-i-do.html">What I do</a></li>
+          <li><a href="media.html">Media</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Services">
+        <h2 class="site-footer__heading">Services</h2>
+        <ul>
+          <li><a href="motivational-speaking.html">Motivational speaking</a></li>
+          <li><a href="event-hosting.html">MC & event hosting</a></li>
+          <li><a href="content-creation.html">Content creation</a></li>
+          <li><a href="disability-advocacy.html">Disability advocacy</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="site-footer__heading">Follow</h2>
+        <ul>
+          <li><a href="https://www.instagram.com/chanellemorriss/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@chanellemorriss" target="_blank" rel="noopener">TikTok</a></li>
+          <li><a href="https://www.youtube.com/@chanellemorriss" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://au.linkedin.com/in/chanelle-morris-b54a25160" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://linktr.ee/chanellemorris" target="_blank" rel="noopener">Linktree</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>© 2026 Chanelle Morris</p>
+      <p>Motivational speaker · Event host · Content creator · Founder, She’s Social</p>
+      <a href="#">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
