@@ -727,8 +727,8 @@ cite {
 
 .services__title {
   margin: 0;
-  /* As big as fits: SPEAKER/MC (about 3.4em) fills the right-hand column. */
-  font-size: min(calc(var(--nav-size) * 6), 9vw);
+  /* Big, with room to spare: SPEAKER/MC is about 3.4em wide. */
+  font-size: min(calc(var(--nav-size) * 5), 7.5vw);
   line-height: 1;
   white-space: nowrap;
   font-weight: 400;
@@ -780,7 +780,7 @@ cite {
   }
 
   .services__title {
-    font-size: min(calc(var(--nav-size) * 6), (100vw - 32px) / 3.5);
+    font-size: min(calc(var(--nav-size) * 5), (100vw - 32px) / 4.2);
   }
 
   .services__list {
