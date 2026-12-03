@@ -547,16 +547,14 @@ em {
    About
    ========================================================================== */
 
-/* A full screen in yellow, type-led: "Low vision" huge on one side, her story
-   on the other, and her roles running along the bottom. */
+/* A full screen in yellow: her story on one side, her photo on the other. */
 .about {
   display: grid;
-  grid-template-columns: 1fr 1.1fr 0.75fr;
-  grid-template-rows: auto 1fr auto;
+  grid-template-columns: 1.4fr 0.75fr;
+  grid-template-rows: auto 1fr;
   grid-template-areas:
-    "label label   label"
-    "stat  content photo"
-    "roles roles   roles";
+    "label label"
+    "content photo";
   gap: clamp(1.25rem, 3svh, 3rem) clamp(2rem, 5vw, 6rem);
   min-height: var(--screen-h);
   padding: clamp(1.5rem, 4svh, 3rem) clamp(16px, 4vw, 4rem);
@@ -567,25 +565,6 @@ em {
 .about__label {
   grid-area: label;
   margin: 0;
-  font-size: var(--nav-size);
-}
-
-.about__stat {
-  grid-area: stat;
-  align-self: center;
-}
-
-/* Sized so "VISION" (1.83em wide) fills the column. */
-.about__stat-number {
-  margin: 0;
-  font-size: min(22.4vw, 36svh);
-  line-height: 0.92;
-  text-box: trim-both cap alphabetic;
-  color: var(--pink);
-}
-
-.about__stat-caption {
-  margin: 1.25rem 0 0;
   font-size: var(--nav-size);
 }
 
@@ -626,40 +605,15 @@ em {
   object-fit: cover;
 }
 
-/* Spread edge to edge like the nav. */
-.about__roles {
-  grid-area: roles;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
-  margin: 0;
-  padding: 1.25rem 0 0;
-  list-style: none;
-  border-top: 1px solid rgb(26 20 22 / 0.25);
-  font-size: clamp(1rem, 1.8vw, 1.75rem);
-}
-
-/* Phones: one column, stat above the story. */
+/* Phones: one column, the story above the photo. */
 @media (max-width: 700px) {
   .about {
     grid-template-columns: 1fr;
     grid-template-rows: auto;
     grid-template-areas:
       "label"
-      "stat"
       "content"
-      "photo"
-      "roles";
-  }
-
-  .about__stat-number {
-    font-size: 38vw;
-  }
-
-  .about__roles {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+      "photo";
   }
 }
 
