@@ -127,11 +127,6 @@ cite {
   color: var(--ink);
 }
 
-.button--yellow {
-  background: var(--yellow);
-  color: var(--ink);
-}
-
 .button--outline {
   background: transparent;
   color: inherit;
@@ -655,13 +650,16 @@ cite {
 }
 
 /* Black button with white text; white with black text on hover. */
-.services .button {
+.services .button,
+.home-media .button {
   background: var(--ink);
   color: #FFFFFF;
 }
 
 .services .button:hover,
-.services .button:focus-visible {
+.services .button:focus-visible,
+.home-media .button:hover,
+.home-media .button:focus-visible {
   background: #FFFFFF;
   color: var(--ink);
 }
@@ -756,7 +754,7 @@ cite {
    ========================================================================== */
 
 /* Green: the Media heading and three drop-downs (styled like Speaker/MC),
-   then the newspaper article with its button below. */
+   then the newspaper article and a See more button. */
 .home-media {
   padding: clamp(1.5rem, 4svh, 3rem) var(--pad) clamp(2.5rem, 6svh, 4rem);
   background: var(--green);
@@ -798,11 +796,6 @@ cite {
   width: 100%;
   height: auto;
   box-shadow: 0 1.5rem 3rem -1.5rem rgb(26 20 22 / 0.45);
-}
-
-.home-media__article figcaption {
-  margin-top: 0.75rem;
-  font-size: 1rem;
 }
 
 .home-media .button:focus-visible {
