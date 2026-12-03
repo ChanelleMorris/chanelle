@@ -1587,6 +1587,25 @@ cite {
 }
 
 /* "Get in touch" is longer than the page titles: keep it on one line. */
+/* Home: the photo with the enquiry button just below it. */
+.contact-cta__side {
+  display: grid;
+  justify-items: start;
+  justify-self: center;
+  gap: clamp(1rem, 3svh, 1.75rem);
+  width: min(100%, (var(--screen-h) - 10rem) / 1.5);
+}
+
+.contact-cta__side .page-hero__photo {
+  width: 100%;
+}
+
+@media (max-width: 700px) {
+  .contact-cta__side {
+    width: min(100%, 22rem);
+  }
+}
+
 .contact-cta .page-hero__title {
   font-size: min(11vw, 24svh);
 }
