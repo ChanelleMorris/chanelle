@@ -644,8 +644,7 @@ cite {
   display: flex;
   flex-direction: column;
   gap: clamp(1.5rem, 4svh, 3rem);
-  min-height: var(--screen-h);
-  padding: clamp(1.5rem, 4svh, 3rem) var(--pad);
+  padding: clamp(1.5rem, 4svh, 3rem) var(--pad) clamp(2.5rem, 6svh, 4rem);   /* only as tall as its content */
   background: var(--purple);
   color: var(--ink);
 }
