@@ -1590,7 +1590,7 @@ cite {
 /* Home: the photo with the enquiry button just below it. */
 .contact-cta__side {
   display: grid;
-  justify-items: start;
+  justify-items: center;   /* everything under the photo is centred */
   justify-self: center;
   gap: clamp(1rem, 3svh, 1.75rem);
   width: min(100%, (var(--screen-h) - 10rem) / 1.5);
@@ -1602,6 +1602,7 @@ cite {
 
 .contact-cta__statement {
   margin: clamp(0.5rem, 2svh, 1rem) 0 0;
+  text-align: center;
   font-size: clamp(2.25rem, 4vw, 3.75rem);
   line-height: 0.95;
   text-wrap: balance;
@@ -1620,6 +1621,7 @@ cite {
 .contact-cta__follow {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0 1.25rem;
   margin: 0;
   padding: 0;
