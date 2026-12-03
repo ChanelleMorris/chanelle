@@ -25,22 +25,22 @@
 
   --pad: clamp(16px, 4vw, 4rem);   /* side padding */
 
-  /* Hero: CHANELLE MORRIS centred across the top, the photo below. The name is
-     sized to span the width ("Chanelle Morris" is 5.0em wide), then stretched
-     tall. The photo is a 2:3 portrait (height 1.5x its width). */
+  /* Hero: CHANELLE MORRIS on one line, centred across the top, with the photo
+     just below it. "Chanelle Morris" is 5.0em wide; on computers it spans about
+     two thirds of the width, then is stretched tall. The photo is a 2:3
+     portrait (height 1.5x its width). */
   --stage-top: clamp(2.5rem, 9svh, 6rem);   /* room above the stretched name */
   --photo-w: clamp(220px, min(28vw, 46svh), 440px);
-  --hero-name-size: calc((100vw - 2 * var(--pad)) / 5.05);
+  --hero-name-size: calc((100vw - 2 * var(--pad)) / 7.5);
   --hero-stretch: 1.35;
 }
 
-/* Phones: a taller header, and the name on two lines (CHANELLE over MORRIS),
-   sized so CHANELLE spans the width. */
+/* Phones: a taller header, and the name still on one line, spanning the width. */
 @media (max-width: 700px) {
   :root {
     --header-h: 48px;   /* Home and the hamburger are inset, so the header is taller */
     --photo-w: 60vw;
-    --hero-name-size: calc((100vw - 32px) / 2.8);
+    --hero-name-size: calc((100vw - 32px) / 5.05);
     --hero-stretch: 1.25;
   }
 }
@@ -342,11 +342,10 @@ em {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  padding: 0.1em 16px;   /* room for the stretch when a name takes two lines */
+  padding: 0 16px;
   background: var(--band);
   color: var(--ink);
   font-size: min((100vw - 32px) / 3.4, 11svh);   /* "Speaker/MC" spans nearly the full width */
-  text-align: right;   /* "Content Creation" takes two lines */
   line-height: 1;
   text-decoration: none;
 }
@@ -360,7 +359,7 @@ em {
 .menu__link:nth-child(1) { --i: 0; --band: var(--off-white); }   /* Home */
 .menu__link:nth-child(2) { --i: 1; --band: var(--yellow); }      /* About */
 .menu__link:nth-child(3) { --i: 2; --band: var(--blue); }        /* Speaker/MC */
-.menu__link:nth-child(4) { --i: 3; --band: var(--green); }       /* Content Creation */
+.menu__link:nth-child(4) { --i: 3; --band: var(--green); }       /* Content */
 .menu__link:nth-child(5) { --i: 4; --band: var(--pink); }        /* Contact */
 
 /* The hero name's look: capitals trimmed to their height, stretched a little. */
@@ -449,9 +448,9 @@ em {
 
 /* --- Name and photo -------------------------------------------------------- */
 
-/* CHANELLE MORRIS centred across the top. The photo below starts halfway down
-   the letters, and its bottom third hangs into the pink band (a third of a 2:3
-   photo's height is half its width). */
+/* CHANELLE MORRIS centred across the top, with the photo just below it. The
+   photo's bottom third hangs into the blue band (a third of a 2:3 photo's
+   height is half its width). */
 .hero__stage {
   --cap: calc(var(--hero-name-size) * 0.735);   /* the name's cap height */
 
@@ -478,7 +477,8 @@ em {
   z-index: 2;
   width: var(--photo-w);
   aspect-ratio: 2 / 3;
-  margin: calc(var(--cap) * -0.5) 0 calc(var(--photo-w) * -0.5);
+  /* The gap below the name allows for the letters' stretch. */
+  margin: calc(var(--cap) * (var(--hero-stretch) - 1) / 2 + clamp(1.25rem, 4svh, 2.5rem)) 0 calc(var(--photo-w) * -0.5);
   box-shadow: 0 2rem 4rem -1.5rem rgb(26 20 22 / 0.45);
   transform: translateY(var(--photo-rise, 0px));   /* set by main.js on scroll, in browsers without scroll-linked animation */
 }
@@ -489,23 +489,14 @@ em {
   object-fit: cover;
 }
 
-/* Phones: one word per line. The stretch grows upwards, so the photo still
-   starts halfway down MORRIS. */
+/* Phones: narrower side padding, so the name can span the width. */
 @media (max-width: 700px) {
   .hero__stage {
     padding-inline: 16px;
   }
-
-  .hero__name span {
-    display: block;
-  }
-
-  .hero__name {
-    transform-origin: bottom;
-  }
 }
 
-/* --- Pink band + quote --------------------------------------------------- */
+/* --- Blue band + quote --------------------------------------------------- */
 
 .hero__band {
   flex: 1 0 auto;
