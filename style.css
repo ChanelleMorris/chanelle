@@ -26,21 +26,21 @@
   --pad: clamp(16px, 4vw, 4rem);   /* side padding */
 
   /* Hero: CHANELLE MORRIS centred across the top, the photo just below it. The
-     name is sized to span the width ("Chanelle Morris" is 5.0em wide), then
+     name is sized to nearly span the width ("Chanelle Morris" is 5.0em wide), then
      stretched tall. The photo is a 2:3 portrait (height 1.5x its width). */
   --stage-top: clamp(2.5rem, 9svh, 6rem);   /* room above the stretched name */
   --photo-w: clamp(220px, min(28vw, 46svh), 440px);
-  --hero-name-size: calc((100vw - 2 * var(--pad)) / 5.05);
+  --hero-name-size: calc((100vw - 2 * var(--pad)) / 6);   /* a little narrower than the full width */
   --hero-stretch: 1.35;
 }
 
 /* Phones: a taller header, and the name on two lines (CHANELLE over MORRIS),
-   sized so CHANELLE spans the width. */
+   sized so CHANELLE nearly spans the width. */
 @media (max-width: 700px) {
   :root {
     --header-h: 48px;   /* Home and the hamburger are inset, so the header is taller */
     --photo-w: 60vw;
-    --hero-name-size: calc((100vw - 32px) / 2.8);
+    --hero-name-size: calc((100vw - 32px) / 3.3);   /* a little narrower than the full width */
     --hero-stretch: 1.25;
   }
 }
