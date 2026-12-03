@@ -8,13 +8,16 @@ initContactForm();
 
 
 // Home: the hero photo rises as you scroll, until the quote's centre reaches
-// the middle of the screen, then stays put.
+// the middle of the screen, then stays put. Where the browser can link an
+// animation to scrolling (style.css), it moves the photo in step with the
+// scroll and this only measures where the rise ends. Otherwise this moves it.
 function initPhotoRise() {
   const photo = document.querySelector('.hero__photo');
   const quote = document.querySelector('.hero__quote');
   if (!photo || !quote || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const PHOTO_RISE = 0.3;   // how far it rises, as a fraction of the photo's height
+  const scrollLinked = CSS.supports('animation-timeline: scroll()');
 
   let riseEnd = 1;          // scroll position where the rise finishes
   let riseDistance = 0;
@@ -29,7 +32,8 @@ function initPhotoRise() {
   function measureRise() {
     riseEnd = Math.max(1, pageTop(quote) + quote.offsetHeight / 2 - innerHeight / 2);
     riseDistance = photo.offsetHeight * PHOTO_RISE;
-    updateRise();
+    photo.style.setProperty('--rise-end', `${Math.round(riseEnd)}px`);
+    if (!scrollLinked) updateRise();
   }
 
   function updateRise() {
@@ -37,14 +41,24 @@ function initPhotoRise() {
     photo.style.setProperty('--photo-rise', `${(-progress * riseDistance).toFixed(1)}px`);
   }
 
-  let riseFrame = 0;
-  addEventListener('scroll', () => {
-    cancelAnimationFrame(riseFrame);
-    riseFrame = requestAnimationFrame(updateRise);
-  }, { passive: true });
+  if (!scrollLinked) {
+    photo.style.willChange = 'transform';
+    let riseFrame = 0;
+    addEventListener('scroll', () => {
+      cancelAnimationFrame(riseFrame);
+      riseFrame = requestAnimationFrame(updateRise);
+    }, { passive: true });
+  }
 
-  // Re-measure when the layout or the screen size changes (e.g. fonts loading).
-  addEventListener('resize', measureRise);
+  // Re-measure when the layout changes (e.g. fonts loading) or the screen gets
+  // wider or narrower. Not when only the height changes: on phones that's the
+  // address bar sliding away mid scroll, and re-measuring then made it jump.
+  let measuredWidth = innerWidth;
+  addEventListener('resize', () => {
+    if (innerWidth === measuredWidth) return;
+    measuredWidth = innerWidth;
+    measureRise();
+  });
   new ResizeObserver(measureRise).observe(document.body);
 }
 
