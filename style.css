@@ -2165,7 +2165,8 @@ cite {
 
 .site-footer__heading {
   margin: 0 0 1rem;
-  font-size: var(--nav-size);
+  font-size: calc(var(--nav-size) * 1.6);   /* clearly bigger than the links below */
+  line-height: 1;
   font-weight: 400;
 }
 
