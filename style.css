@@ -577,7 +577,7 @@ em {
 
 .about__title {
   margin: 0 0 0.4em;
-  font-size: clamp(3.75rem, 8vw, 8rem);
+  font-size: clamp(7.5rem, 16vw, 16rem);   /* sized so IMPAIRMENT fits its column */
   font-weight: 400;
   color: var(--pink);
   line-height: 0.95;
@@ -615,6 +615,10 @@ em {
       "label"
       "content"
       "photo";
+  }
+
+  .about__title {
+    font-size: calc((100vw - 32px) / 3.6);   /* IMPAIRMENT spans the width */
   }
 }
 
