@@ -511,7 +511,7 @@ em {
     calc(var(--photo-w) * 0.5 + clamp(3rem, 8svh, 6rem))
     16px
     clamp(4rem, 12svh, 8rem);
-  background: var(--pink);
+  background: var(--blue);
 }
 
 .hero__quote {
@@ -664,7 +664,7 @@ em {
    What I do
    ========================================================================== */
 
-/* Full screen in blue: the four services stack down the left in equal bands,
+/* Full screen in pink: the four services stack down the left in equal bands,
    and the right side fades between their descriptions as you hover them (main.js).
    Each one links to its own page. */
 .services {
@@ -672,7 +672,7 @@ em {
   grid-template-columns: 3fr 2fr;
   grid-template-areas: "list detail";
   min-height: var(--screen-h);
-  background: var(--blue);
+  background: var(--pink);
 }
 
 .services__list {
