@@ -1592,7 +1592,7 @@ cite {
   display: grid;
   justify-items: center;   /* everything under the photo is centred */
   justify-self: center;
-  gap: clamp(1rem, 3svh, 1.75rem);
+  gap: clamp(1.75rem, 4.5svh, 2.75rem);
   width: min(100%, (var(--screen-h) - 10rem) / 1.5);
 }
 
