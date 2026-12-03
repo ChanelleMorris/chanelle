@@ -4,13 +4,13 @@
 
 :root {
   --off-white: #F6F2EC;
-  --pink: #D44E9A;   /* sampled from the dress in the hero photo */
+  --pink: #DA5CA3;   /* sampled from the dress in the hero photo */
   --ink: #1A1416;
   --cream: #FFF8F4;
   --yellow: #F1E2A4;   /* her brand colours (from her previous site): */
   --blue: #9EDCF5;     /* one per section, all with black text */
   --blue-deep: #6EC6EC;   /* home page: Home and the quote band */
-  --pink-deep: #C23C88;   /* home page services band: white text reads clearly on it */
+  --pink-deep: #CB4591;   /* home page services band: white text reads clearly on it */
   --green: #A9C98D;
 
   --font: "League Gothic", "Arial Narrow", sans-serif;   /* the one typeface, used everywhere... */
