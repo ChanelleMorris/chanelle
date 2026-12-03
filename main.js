@@ -1,38 +1,8 @@
 // One script for every page. Each feature starts only if its part of the page
 // is there.
 
-initServices();
 initMenu();
 initContactForm();
-
-
-// Home, Speaker/MC: hovering, focusing or tapping a service fades its
-// description in. Leaving the section with the mouse brings the intro back.
-function initServices() {
-  const services = document.querySelector('.services');
-  if (!services) return;
-
-  const serviceItems = services.querySelectorAll('.services__item');
-  const servicePanels = services.querySelectorAll('.services__panel');
-
-  function showService(panelId) {
-    servicePanels.forEach((panel) => panel.classList.toggle('is-active', panel.id === panelId));
-    serviceItems.forEach((item) => {
-      item.classList.toggle('is-active', item.getAttribute('aria-describedby') === panelId);
-    });
-  }
-
-  serviceItems.forEach((item) => {
-    const show = () => showService(item.getAttribute('aria-describedby'));
-    item.addEventListener('pointerenter', show);
-    item.addEventListener('focus', show);
-    item.addEventListener('click', show);
-  });
-
-  services.addEventListener('pointerleave', (event) => {
-    if (event.pointerType === 'mouse') showService('service-intro');
-  });
-}
 
 
 // Every page, phones: the hamburger drops the menu bands down from the top.
