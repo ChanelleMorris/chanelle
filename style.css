@@ -10,9 +10,8 @@
   --yellow: #F1E2A4;   /* her brand colours (from her previous site): */
   --blue: #9EDCF5;     /* one per section, all with black text */
   --blue-deep: #6EC6EC;   /* home page: Home and the quote band */
-  --pink-deep: #D44E9A;   /* home page services band, with white text */
   --green: #A9C98D;
-  --purple: #CDB8E6;   /* pastel purple: the menu's Speaker/MC band */
+  --purple: #CDB8E6;   /* pastel purple: Speaker/MC, in the menu and on the home page */
 
   --font: "League Gothic", "Arial Narrow", sans-serif;   /* the one typeface, used everywhere... */
   --font-signature: "Mrs Saint Delafield", cursive;        /* ...except her signature */
@@ -639,7 +638,7 @@ cite {
    What I do
    ========================================================================== */
 
-/* Full screen in pink: the four services stack down the left in equal bands,
+/* Full screen in light purple: the four services stack down the left in equal bands,
    and the right side fades between their descriptions as you hover them (main.js).
    Each one links to its own page. */
 .services {
@@ -647,24 +646,20 @@ cite {
   grid-template-columns: 3fr 2fr;
   grid-template-areas: "list detail";
   min-height: var(--screen-h);
-  background: var(--pink-deep);
-  color: #FFFFFF;
-}
-
-/* White button with dark text; dark with white text on hover. */
-.services .button {
-  background: #FFFFFF;
+  background: var(--purple);
   color: var(--ink);
 }
 
-.services .button:hover,
-.services .button:focus-visible {
+/* Black button with white text; white with black text on hover. */
+.services .button {
   background: var(--ink);
   color: #FFFFFF;
 }
 
+.services .button:hover,
 .services .button:focus-visible {
-  outline-color: #FFFFFF;
+  background: #FFFFFF;
+  color: var(--ink);
 }
 
 .services__list {
@@ -674,11 +669,11 @@ cite {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-right: 1px solid rgb(255 255 255 / 0.4);
+  border-right: 1px solid rgb(26 20 22 / 0.2);
 }
 
 .services__list li + li {
-  border-top: 1px solid rgb(255 255 255 / 0.4);
+  border-top: 1px solid rgb(26 20 22 / 0.2);
 }
 
 /* Each service fills its whole band, so hovering anywhere in it works. */
@@ -714,7 +709,7 @@ cite {
 }
 
 .services__item:focus-visible {
-  outline: 2px solid #FFFFFF;
+  outline: 2px solid var(--ink);
   outline-offset: -6px;
 }
 
@@ -732,7 +727,7 @@ cite {
 
 .services__title {
   margin: 0;
-  font-size: var(--nav-size);
+  font-size: calc(var(--nav-size) * 2);
   font-weight: 400;
 }
 
@@ -783,7 +778,7 @@ cite {
 
   .services__list {
     grid-template-rows: repeat(4, minmax(5rem, 1fr));
-    border-top: 1px solid rgb(255 255 255 / 0.4);
+    border-top: 1px solid rgb(26 20 22 / 0.2);
     border-right: 0;
   }
 
