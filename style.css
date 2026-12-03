@@ -359,7 +359,7 @@ em {
 .menu__link:nth-child(1) { --i: 0; --band: var(--off-white); }   /* Home */
 .menu__link:nth-child(2) { --i: 1; --band: var(--yellow); }      /* About */
 .menu__link:nth-child(3) { --i: 2; --band: var(--blue); }        /* Speaker/MC */
-.menu__link:nth-child(4) { --i: 3; --band: var(--green); }       /* Content */
+.menu__link:nth-child(4) { --i: 3; --band: var(--green); }       /* Media */
 .menu__link:nth-child(5) { --i: 4; --band: var(--pink); }        /* Contact */
 
 /* The hero name's look: capitals trimmed to their height, stretched a little. */
