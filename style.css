@@ -638,7 +638,7 @@ cite {
    What I do
    ========================================================================== */
 
-/* Full screen in light purple: the four services stack down the left in equal bands,
+/* Full screen in light purple: the two services stack down the left in equal bands,
    and the right side fades between their descriptions as you hover them (main.js).
    Each one links to its own page. */
 .services {
@@ -665,7 +665,7 @@ cite {
 .services__list {
   grid-area: list;
   display: grid;
-  grid-template-rows: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -784,7 +784,7 @@ cite {
   }
 
   .services__list {
-    grid-template-rows: repeat(4, minmax(5rem, 1fr));
+    grid-template-rows: repeat(2, minmax(5rem, 1fr));
     border-top: 1px solid rgb(26 20 22 / 0.2);
     border-right: 0;
   }
