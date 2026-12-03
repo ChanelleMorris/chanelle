@@ -1600,6 +1600,53 @@ cite {
   width: 100%;
 }
 
+.contact-cta__statement {
+  margin: clamp(0.5rem, 2svh, 1rem) 0 0;
+  font-size: clamp(2.25rem, 4vw, 3.75rem);
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.contact-cta__email {
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  line-height: 1;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+}
+
+/* Social links in a row, underlined so they read clearly as links. */
+.contact-cta__follow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+}
+
+.contact-cta__follow a {
+  display: inline-block;
+  padding-block: 10px;   /* a comfortable tap target */
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+}
+
+.contact-cta__email:hover,
+.contact-cta__follow a:hover {
+  text-decoration-thickness: 4px;
+}
+
+.contact-cta__email:focus-visible,
+.contact-cta__follow a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
 @media (max-width: 700px) {
   .contact-cta {
     gap: 0.5rem;   /* the photo sits just under GET IN TOUCH */
@@ -2175,6 +2222,17 @@ cite {
 
 .site-footer__bottom p {
   margin: 0;
+}
+
+/* Home: just the page and service links above the small print, as the closing
+   line, email and social links sit in the pink section above. */
+.site-footer--compact {
+  grid-template-rows: auto auto;
+  min-height: 0;
+}
+
+.site-footer--compact .site-footer__columns {
+  grid-template-columns: 1fr 1fr;
 }
 
 /* Tablets and phones: two columns, with the contact block across the top. */
