@@ -180,6 +180,11 @@ em {
   color: var(--pink);
 }
 
+/* On the home page, Home shows in the light blue instead of pink. */
+.site-nav a[href="index.html"][aria-current] {
+  color: var(--blue);
+}
+
 /* Underline rather than an outline, which would be cut off at the page edge. */
 .site-nav a:focus-visible {
   outline: none;
