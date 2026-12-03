@@ -12,6 +12,7 @@
   --blue-deep: #6EC6EC;   /* home page: Home and the quote band */
   --pink-deep: #D44E9A;   /* home page services band, with white text */
   --green: #A9C98D;
+  --purple: #CDB8E6;   /* pastel purple: the menu's Contact band */
 
   --font: "League Gothic", "Arial Narrow", sans-serif;   /* the one typeface, used everywhere... */
   --font-signature: "Mrs Saint Delafield", cursive;        /* ...except her signature */
@@ -328,6 +329,11 @@ cite {
     background: transparent;
     touch-action: none;
   }
+
+  /* Home sits on the blue band while the menu is open, so it turns black. */
+  .is-menu-open .site-nav a[aria-current] {
+    color: var(--ink);
+  }
 }
 
 .menu__nav {
@@ -357,11 +363,11 @@ cite {
   padding-top: var(--header-h);
 }
 
-.menu__link:nth-child(1) { --i: 0; --band: var(--off-white); }   /* Home */
+.menu__link:nth-child(1) { --i: 0; --band: var(--blue-deep); }   /* Home */
 .menu__link:nth-child(2) { --i: 1; --band: var(--yellow); }      /* About */
-.menu__link:nth-child(3) { --i: 2; --band: var(--blue); }        /* Speaker/MC */
+.menu__link:nth-child(3) { --i: 2; --band: var(--pink); }        /* Speaker/MC */
 .menu__link:nth-child(4) { --i: 3; --band: var(--green); }       /* Media */
-.menu__link:nth-child(5) { --i: 4; --band: var(--pink); }        /* Contact */
+.menu__link:nth-child(5) { --i: 4; --band: var(--purple); }      /* Contact */
 
 /* The hero name's look: capitals trimmed to their height, stretched a little. */
 .menu__link span {
