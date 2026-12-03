@@ -2310,15 +2310,10 @@ em {
     transition-delay: 0.3s;
   }
 
-  /* Hero entrance. */
+  /* Hero entrance: the name and quote rise in; the photo stays still. */
   .hero__name,
-  .hero__photo,
   .hero__quote {
     animation: rise 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-
-  .hero__photo {
-    animation-delay: 0.25s;
   }
 
   .hero__quote {
