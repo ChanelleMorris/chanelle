@@ -774,7 +774,7 @@ cite {
   flex-direction: column;
   align-items: flex-start;
   gap: clamp(1rem, 3svh, 1.75rem);
-  margin-top: clamp(3rem, 9svh, 6rem);
+  margin-top: clamp(1.5rem, 4svh, 2.5rem);
 }
 
 .home-media__label {
@@ -1601,6 +1601,10 @@ cite {
 }
 
 @media (max-width: 700px) {
+  .contact-cta {
+    gap: 0.5rem;   /* the photo sits just under GET IN TOUCH */
+  }
+
   .contact-cta__side {
     width: min(100%, 22rem);
   }
