@@ -127,6 +127,11 @@ cite {
   color: var(--ink);
 }
 
+.button--yellow {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
 .button--outline {
   background: transparent;
   color: inherit;
@@ -742,6 +747,81 @@ cite {
 
   .services__item summary {
     font-size: 10.5vw;
+  }
+}
+
+
+/* ==========================================================================
+   Home: Media
+   ========================================================================== */
+
+/* Green: the Media heading and a few words on content creation, then the
+   newspaper article with its button below. */
+.home-media {
+  padding: clamp(1.5rem, 4svh, 3rem) var(--pad) clamp(2.5rem, 6svh, 4rem);
+  background: var(--green);
+  color: var(--ink);
+}
+
+/* The same size as the Speaker/MC heading. */
+.home-media__title {
+  margin: 0 0 clamp(1.25rem, 3svh, 2rem);
+  font-size: min(calc(var(--nav-size) * 5), 7.5vw);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.home-media__text {
+  max-width: 34ch;
+  font-size: clamp(1.5rem, 2.6vw, 2.75rem);
+  line-height: 1.1;
+}
+
+.home-media__text p {
+  margin: 0 0 0.75em;
+}
+
+.home-media__press {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(1rem, 3svh, 1.75rem);
+  margin-top: clamp(3rem, 9svh, 6rem);
+  padding-top: clamp(1.5rem, 4svh, 2.5rem);
+  border-top: 1px solid rgb(26 20 22 / 0.25);
+}
+
+.home-media__label {
+  margin: 0;
+  font-size: calc(var(--nav-size) * 1.5);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.home-media__article {
+  width: min(100%, 26rem);
+  margin: 0;
+}
+
+.home-media__article img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 1.5rem 3rem -1.5rem rgb(26 20 22 / 0.45);
+}
+
+.home-media__article figcaption {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+}
+
+.home-media .button:focus-visible {
+  outline-color: var(--ink);
+}
+
+@media (max-width: 700px) {
+  .home-media__title {
+    font-size: min(calc(var(--nav-size) * 5), (100vw - 32px) / 4.2);
   }
 }
 
@@ -1573,29 +1653,18 @@ cite {
   opacity: 0.75;
 }
 
-/* Home: a big Media heading above it. */
-.press__heading {
-  margin: 0 0 1.5rem;
-  font-size: calc(var(--nav-size) * 6);
-  font-weight: 400;
-  line-height: 1;
-}
-
 /* On Media it sits just above the ink call to action, so it takes the page's
    green instead. */
-.page--media .press,
-.press--green {
+.page--media .press {
   --page-colour: var(--green);
   color: var(--ink);
 }
 
-.page--media .press .page-hero__label,
-.press--green .page-hero__label {
+.page--media .press .page-hero__label {
   color: inherit;
 }
 
-.page--media .press .button:focus-visible,
-.press--green .button:focus-visible {
+.page--media .press .button:focus-visible {
   outline-color: var(--ink);
 }
 
