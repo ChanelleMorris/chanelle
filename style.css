@@ -2234,7 +2234,14 @@ cite {
 }
 
 .site-footer--compact .site-footer__columns {
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: auto auto;
+  justify-content: space-evenly;   /* equal space at both edges and between */
+}
+
+@media (max-width: 900px) {
+  .site-footer--compact .site-footer__columns {
+    grid-template-columns: auto auto;
+  }
 }
 
 /* Tablets and phones: two columns, with the contact block across the top. */
