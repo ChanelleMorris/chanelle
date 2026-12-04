@@ -511,7 +511,6 @@ cite {
   aspect-ratio: 2 / 3;
   /* A small gap below the name, allowing for the letters' stretch below it. */
   margin: calc(var(--name-overhang, var(--cap) * (var(--hero-stretch) - 1) / 2) + clamp(0.75rem, 2.5svh, 1.5rem)) 0 calc(var(--photo-w) * -0.5);
-  box-shadow: 0 2rem 4rem -1.5rem rgb(26 20 22 / 0.45);
 }
 
 .hero__photo img {
@@ -634,7 +633,6 @@ cite {
   align-self: center;
   margin: 0;
   aspect-ratio: 2 / 3;
-  box-shadow: 0 1.5rem 3rem -1.5rem rgb(26 20 22 / 0.45);
 }
 
 .about__photo img {
@@ -825,7 +823,6 @@ cite {
   display: block;
   width: 100%;
   height: auto;
-  box-shadow: 0 1.5rem 3rem -1.5rem rgb(26 20 22 / 0.45);
 }
 
 .home-media .button:focus-visible {
@@ -1094,7 +1091,6 @@ cite {
   width: min(100%, 15rem);
   margin: 1.5rem 0 0;
   aspect-ratio: 2 / 3;
-  box-shadow: 0 1.5rem 3rem -1.5rem rgb(26 20 22 / 0.45);
 }
 
 .contact__photo img {
@@ -1542,7 +1538,6 @@ cite {
   width: var(--thanks-photo-w);
   aspect-ratio: 2 / 3;
   margin: calc(var(--thanks-cap) * -0.3) 0 calc(var(--thanks-photo-w) * -0.5);
-  box-shadow: 0 2rem 4rem -1.5rem rgb(26 20 22 / 0.5);
   rotate: 3deg;
 }
 
@@ -1753,13 +1748,12 @@ cite {
   margin-bottom: 0;
 }
 
-/* Shared photo frame: 2:3 portrait with a soft shadow. */
+/* Shared photo frame: 2:3 portrait, no shadow. */
 .page-hero__photo,
 .chapter__photo,
 .community__photos figure {
   margin: 0;
   aspect-ratio: 2 / 3;
-  box-shadow: 0 1.5rem 3rem -1.5rem rgb(26 20 22 / 0.45);
 }
 
 .page-hero__photo img,
