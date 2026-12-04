@@ -195,6 +195,12 @@ cite {
   color: var(--purple);
 }
 
+/* On the other pages, Home takes that page's colour. */
+.page--about .site-nav a[href="index.html"]     { color: var(--yellow); }
+.page--what-i-do .site-nav a[href="index.html"] { color: var(--blue); }
+.page--media .site-nav a[href="index.html"]     { color: var(--green); }
+.page--contact .site-nav a[href="index.html"]   { color: var(--pink); }
+
 /* Underline rather than an outline, which would be cut off at the page edge. */
 .site-nav a:focus-visible {
   outline: none;
@@ -335,8 +341,9 @@ cite {
     touch-action: none;
   }
 
-  /* Home sits on the blue band while the menu is open, so it turns black. */
-  .is-menu-open .site-nav a[aria-current] {
+  /* Home sits on the purple band while the menu is open, so it turns black. */
+  .is-menu-open .site-nav a[aria-current],
+  .is-menu-open .site-nav a[href="index.html"] {
     color: var(--ink);
   }
 }
