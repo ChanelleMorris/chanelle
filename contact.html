@@ -14,9 +14,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Mrs+Saint+Delafield&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261204112258">
+  <link rel="stylesheet" href="style.css?v=20261204112705">
 
-  <script src="main.js?v=20261204112258" defer></script>
+  <script src="main.js?v=20261204112705" defer></script>
 </head>
 <body class="page page--contact">
   <header class="site-header">
@@ -99,7 +99,6 @@
           <label for="contact-message">Message</label>
           <textarea id="contact-message" name="message" rows="6" required minlength="10" aria-describedby="contact-message-error contact-reply-note"></textarea>
           <p class="contact__error" id="contact-message-error"></p>
-          <p class="contact__reply" id="contact-reply-note">Chanelle will reply within 48 hours.</p>
         </div>
 
         <!-- Spam trap: hidden from people, but bots fill it in. -->
@@ -109,6 +108,7 @@
         </div>
 
         <button class="button contact__submit" type="submit">Send enquiry</button>
+        <p class="contact__reply" id="contact-reply-note">Chanelle will reply within 48 hours.</p>
         <p class="contact__status" role="status" aria-live="polite"></p>
       </form>
 
