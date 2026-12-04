@@ -202,6 +202,13 @@ cite {
 .page--media-service .site-nav a[href="index.html"] { color: var(--green); }
 .page--contact .site-nav a[href="index.html"]   { color: var(--pink); }
 
+/* The Get in touch section at the foot of About, Speaker/MC and Media takes
+   that page's colour (set by each page's section rule); its title stands out
+   in another theme colour. */
+.page--about .contact-cta .page-hero__title   { color: var(--pink); }
+.page--speaker .contact-cta .page-hero__title { color: var(--green); }
+.page--media .contact-cta .page-hero__title   { color: var(--blue); }
+
 /* Underline rather than an outline, which would be cut off at the page edge. */
 .site-nav a:focus-visible {
   outline: none;
