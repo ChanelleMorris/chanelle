@@ -673,14 +673,14 @@ cite {
   color: var(--ink);
 }
 
-/* Each Learn more button takes the other section's colour, with black text. */
+/* The Learn more buttons: purple on Speaker/MC, yellow on Media, black text. */
 .services .button {
-  background: var(--green);
+  background: var(--purple);
   color: var(--ink);
 }
 
 .home-media .button {
-  background: var(--blue);
+  background: var(--yellow);
   color: var(--ink);
 }
 
@@ -694,7 +694,7 @@ cite {
 
 .services__title {
   margin: 0;
-  color: var(--green);
+  color: var(--purple);
   /* Big, with room to spare: SPEAKER/MC is about 3.4em wide. */
   font-size: min(calc(var(--nav-size) * 5), 7.5vw);
   font-weight: 400;
@@ -786,14 +786,14 @@ cite {
    then the newspaper article and a See more button. */
 .home-media {
   padding: clamp(1.5rem, 4svh, 3rem) var(--pad) clamp(2.5rem, 6svh, 4rem);
-  background: var(--green);
+  background: var(--pink);
   color: var(--ink);
 }
 
 /* The same size as the Speaker/MC heading. */
 .home-media__title {
   margin: 0 0 clamp(1.5rem, 4svh, 3rem);
-  color: var(--blue);
+  color: var(--yellow);
   font-size: min(calc(var(--nav-size) * 5), 7.5vw);
   font-weight: 400;
   line-height: 1;
@@ -1638,7 +1638,7 @@ cite {
 .page--what-i-do { --page-colour: var(--blue); }
 .page--media     { --page-colour: var(--green); }
 .page--media-service { --page-colour: var(--green); }   /* Content creation, Disability advocacy */
-.contact-cta     { --page-colour: var(--pink); }
+.contact-cta     { --page-colour: var(--green); }
 .press           { --page-colour: var(--ink); }
 
 /* Speaker/MC: the whole page is light blue with black text, and its buttons
