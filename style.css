@@ -666,6 +666,7 @@ cite {
 
 .services__title {
   margin: 0;
+  color: var(--yellow);
   /* Big, with room to spare: SPEAKER/MC is about 3.4em wide. */
   font-size: min(calc(var(--nav-size) * 5), 7.5vw);
   font-weight: 400;
@@ -764,6 +765,7 @@ cite {
 /* The same size as the Speaker/MC heading. */
 .home-media__title {
   margin: 0 0 clamp(1.5rem, 4svh, 3rem);
+  color: var(--blue-deep);
   font-size: min(calc(var(--nav-size) * 5), 7.5vw);
   font-weight: 400;
   line-height: 1;
@@ -1688,6 +1690,7 @@ cite {
 }
 
 .contact-cta .page-hero__title {
+  color: var(--purple);
   font-size: min(11vw, 24svh);
 }
 
