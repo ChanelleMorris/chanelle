@@ -1089,7 +1089,9 @@ cite {
 
 .contact__intro .contact__email {
   margin-top: clamp(2.5rem, 6svh, 3.75rem);
-  font-size: clamp(1.375rem, 2vw, 1.875rem);
+  font-size: calc(var(--nav-size) * 1.6);   /* the same size as the Enquiry form heading */
+  line-height: 1.1;
+  overflow-wrap: anywhere;
 }
 
 .contact__subheading {
