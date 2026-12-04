@@ -1627,6 +1627,29 @@ cite {
 .contact-cta     { --page-colour: var(--pink); }
 .press           { --page-colour: var(--ink); }
 
+/* Speaker/MC: the whole page is light blue with black text, and its buttons
+   are green with blue text (the footer stays black like every page). */
+.page--speaker main > section {
+  background: var(--blue);
+  color: var(--ink);
+}
+
+.page--speaker main .button {
+  background: var(--green);
+  color: var(--blue);
+  box-shadow: none;
+}
+
+.page--speaker main .button:hover,
+.page--speaker main .button:focus-visible {
+  background: var(--off-white);
+  color: var(--ink);
+}
+
+.page--speaker main .button:focus-visible {
+  outline-color: var(--ink);
+}
+
 /* About: the whole page is yellow with black text, top to bottom (the footer
    stays black like every page). */
 .page--about main > section {
