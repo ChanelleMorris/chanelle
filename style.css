@@ -1041,7 +1041,7 @@ cite {
 /* Same style as the logos title: the hero name's stretched capitals. */
 .contact__title {
   margin: 0 0 0.35em;
-  font-size: clamp(3.5rem, 8vw, 9rem);
+  font-size: clamp(4.5rem, 10vw, 12rem);   /* CONTACT ME fills its column */
   font-weight: 400;
   line-height: 1;
   text-box: trim-both cap alphabetic;
@@ -1073,6 +1073,47 @@ cite {
   color: inherit;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.15em;
+}
+
+.contact__intro .contact__email {
+  margin-top: clamp(1.5rem, 4svh, 2.5rem);
+  font-size: clamp(1.375rem, 2vw, 1.875rem);
+}
+
+.contact__subheading {
+  margin: clamp(1.25rem, 3svh, 2rem) 0 0.25rem;
+  font-size: calc(var(--nav-size) * 1.6);
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* Social links in a row, underlined so they read clearly as links. */
+.contact__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+}
+
+.contact__social a {
+  display: inline-block;
+  padding-block: 10px;   /* a comfortable tap target */
+}
+
+.contact__intro a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* The heading above the form, the same size as the hero title's label. */
+.contact__form-title {
+  margin: 0;
+  font-size: calc(var(--nav-size) * 1.6);
+  font-weight: 400;
+  line-height: 1;
 }
 
 .contact__form {
@@ -1229,15 +1270,8 @@ cite {
   background: var(--off-white);
 }
 
-.contact__meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-}
-
 .contact__error,
-.contact__count,
+.contact__reply,
 .contact__status {
   margin: 0;
   font-size: clamp(1rem, 1.3vw, 1.125rem);
@@ -1268,18 +1302,8 @@ cite {
   color: var(--ink);
 }
 
-.contact__count {
-  flex: none;
-  margin-left: auto;
-  padding: 0.45em 0;
-  line-height: 1.1;
-}
-
-/* Over the word limit: the count becomes an ink tag too. */
-.contact__count.is-over {
-  padding-inline: 0.75em;
-  background: var(--ink);
-  color: var(--off-white);
+.contact__reply {
+  line-height: 1.2;
 }
 
 /* Spam trap: moved off screen rather than hidden, as some bots skip hidden
@@ -1309,12 +1333,16 @@ cite {
 /* Phones: one column, title above the form. */
 @media (max-width: 700px) {
   .contact {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     align-content: center;
   }
 
   .contact__row {
     grid-template-columns: 1fr;
+  }
+
+  .contact__title {
+    font-size: calc((100vw - 32px) / 3.6);
   }
 }
 

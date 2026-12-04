@@ -2,9 +2,12 @@
 // The browser checks the form too, but anyone can bypass a browser, so every check is repeated here.
 
 const ALLOWED_ORIGINS = ['https://chanelle.au', 'https://www.chanelle.au'];
-const ENQUIRY_TYPES = ['Speaking', 'MC & event hosting', 'Brand partnership', 'Something else'];
-const MAX_BODY_BYTES = 10_000;
-const MAX_WORDS = 250;   // the form on the site counts the same way
+const ENQUIRY_TYPES = [
+  'Speaking', 'Workshops', 'MC & event hosting', 'Brand partnership',
+  'UGC content', 'Disability advocacy', 'Media opportunity', 'Something else',
+];
+const MAX_BODY_BYTES = 200_000;   // no word limit for people; this only stops abuse
+const MAX_MESSAGE_CHARS = 100_000;
 
 const CONTROL_CHARS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
 const EMAIL = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]{2,}$/;
@@ -44,12 +47,11 @@ function validate(body) {
     name: oneLine(body.name, 100),
     email: oneLine(body.email, 254),
     enquiry: ENQUIRY_TYPES.includes(body.enquiry) ? body.enquiry : 'Something else',
-    message: clean(body.message, 2000),
+    message: clean(body.message, MAX_MESSAGE_CHARS),
   };
-  if (data.name.length < 2) return { error: 'Please enter your name.' };
+  if (data.name.length < 2) return { error: 'Please enter your full name.' };
   if (!EMAIL.test(data.email)) return { error: 'Please enter a valid email address.' };
   if (data.message.length < 10) return { error: 'Please write a message of at least 10 characters.' };
-  if (data.message.split(/\s+/).filter(Boolean).length > MAX_WORDS) return { error: `Please keep your message to ${MAX_WORDS} words.` };
   return { data };
 }
 
@@ -59,9 +61,9 @@ function buildEmail({ name, email, enquiry, message }) {
   const text = [
     `New ${enquiry.toLowerCase()} enquiry from chanelle.au`,
     '',
-    `Name: ${name}`,
+    `Full name: ${name}`,
     `Email: ${email}`,
-    `About: ${enquiry}`,
+    `Reason: ${enquiry}`,
     '',
     message,
     '',
@@ -75,9 +77,9 @@ function buildEmail({ name, email, enquiry, message }) {
 <p style="margin:0 0 4px;color:#666;font-size:14px">New enquiry from chanelle.au</p>
 <h1 style="margin:0 0 20px;font-size:24px;line-height:1.25;color:#111">${esc(subject)}</h1>
 <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-bottom:20px">
-${row('Name', esc(name))}
+${row('Full name', esc(name))}
 ${row('Email', `<a href="mailto:${esc(email)}" style="color:#111">${esc(email)}</a>`)}
-${row('About', esc(enquiry))}
+${row('Reason', esc(enquiry))}
 </table>
 <div style="background:#f6f4f1;border-radius:12px;padding:16px 18px;color:#111">${esc(message).replace(/\n/g, '<br>')}</div>
 <p style="margin:20px 0 0;color:#666;font-size:14px">Reply to this email to answer ${esc(first)} directly.</p>

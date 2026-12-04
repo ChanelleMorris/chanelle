@@ -47,23 +47,20 @@ function initContactForm() {
   const contactFields = contactForm.elements;
   const contactStatus = contactForm.querySelector('.contact__status');
   const contactSubmit = contactForm.querySelector('.contact__submit');
-  const messageCount = document.getElementById('contact-message-count');
 
   const MIN_FILL_MS = 3000;          // people take longer than this to fill the form in
   const COOLDOWN_MS = 60 * 1000;     // one enquiry a minute from the same browser
   const SEND_TIMEOUT_MS = 15000;
   const COOLDOWN_KEY = 'contact-last-sent';
   const MIN_CHARS = 10;
-  const MAX_WORDS = 250;             // the Worker in _worker/ enforces the same limits
   const formShownAt = Date.now();
 
   // Invisible control characters (other than line breaks) have no place here.
   const CONTROL_CHARS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
   const clean = (value) => value.replace(CONTROL_CHARS, '').trim();
-  const countWords = (value) => value.split(/\s+/).filter(Boolean).length;
 
   const checks = {
-    name: (value) => (value.length >= 2 ? '' : 'Please enter your name.'),
+    name: (value) => (value.length >= 2 ? '' : 'Please enter your full name.'),
     email: (value) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value) ? '' : 'Please enter a valid email address.'),
     message: (value) => {
       if (!value) return 'Please write your message.';
@@ -71,8 +68,7 @@ function initContactForm() {
         const left = MIN_CHARS - value.length;
         return `Please write a little more, ${left} more ${left === 1 ? 'character' : 'characters'} to go.`;
       }
-      const words = countWords(value);
-      return words > MAX_WORDS ? `Please keep it to ${MAX_WORDS} words. You’re at ${words}.` : '';
+      return '';
     },
   };
 
@@ -88,12 +84,6 @@ function initContactForm() {
     void box.offsetWidth;   // restart the animation if it's already shaking
     box.classList.add('is-shaking');
     box.addEventListener('animationend', () => box.classList.remove('is-shaking'), { once: true });
-  }
-
-  function updateCount() {
-    const words = countWords(contactFields['message'].value);
-    messageCount.textContent = `${words} / ${MAX_WORDS} words`;
-    messageCount.classList.toggle('is-over', words > MAX_WORDS);
   }
 
   function lastSentAt() {
@@ -123,7 +113,6 @@ function initContactForm() {
 
   function resetForm() {
     contactForm.reset();
-    updateCount();
   }
 
   const thanks = initThanks(contactForm, () => { contactStatus.textContent = ''; });
@@ -188,14 +177,11 @@ function initContactForm() {
     }
   });
 
-  // Live word count. Errors clear as soon as they're fixed, and going over the
-  // word limit shows straight away.
+  // Errors clear as soon as they're fixed.
   contactForm.addEventListener('input', (event) => {
     const field = event.target;
     if (!checks[field.name]) return;
-    if (field.name === 'message') updateCount();
-    const overLimit = field.name === 'message' && countWords(field.value) > MAX_WORDS;
-    if (overLimit || field.getAttribute('aria-invalid') === 'true') {
+    if (field.getAttribute('aria-invalid') === 'true') {
       showError(field, checks[field.name](clean(field.value)));
     }
   });
@@ -212,7 +198,15 @@ function initContactForm() {
   enhanceSelect(contactFields['enquiry']);
 
   // Links like contact.html?enquiry=speaking pre-select the enquiry type.
-  const ENQUIRY_LINKS = { speaking: 'Speaking', hosting: 'MC & event hosting', brand: 'Brand partnership' };
+  const ENQUIRY_LINKS = {
+    speaking: 'Speaking',
+    workshops: 'Workshops',
+    hosting: 'MC & event hosting',
+    brand: 'Brand partnership',
+    ugc: 'UGC content',
+    advocacy: 'Disability advocacy',
+    media: 'Media opportunity',
+  };
   const fromLink = ENQUIRY_LINKS[new URLSearchParams(location.search).get('enquiry')];
   if (fromLink) {
     contactFields['enquiry'].value = fromLink;
