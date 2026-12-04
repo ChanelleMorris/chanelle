@@ -1071,7 +1071,8 @@ cite {
   object-fit: cover;
 }
 
-.contact__intro a {
+.contact__intro a,
+.contact__online a {
   color: inherit;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.15em;
@@ -1093,6 +1094,7 @@ cite {
 .contact__social {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0 1.25rem;
   margin: 0;
   padding: 0;
@@ -1105,7 +1107,8 @@ cite {
   padding-block: 10px;   /* a comfortable tap target */
 }
 
-.contact__intro a:focus-visible {
+.contact__intro a:focus-visible,
+.contact__online a:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
@@ -1330,6 +1333,54 @@ cite {
 .contact__status {
   min-height: 1.2em;
   font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+}
+
+/* Everything in one centred column: title, photo and email, then the form,
+   then the social links. Typed text in the fields stays left-aligned. */
+.contact {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: start;
+  text-align: center;
+}
+
+.contact__intro,
+.contact__online {
+  display: grid;
+  justify-items: center;
+}
+
+.contact__intro p {
+  margin-inline: auto;
+}
+
+.contact__title {
+  transform-origin: center bottom;
+}
+
+.contact__form {
+  width: min(100%, 44rem);
+  justify-items: center;
+}
+
+.contact__row,
+.contact__field {
+  width: 100%;
+}
+
+.contact__field input,
+.contact__field textarea,
+.select__button,
+.select__list {
+  text-align: left;
+}
+
+.contact__error:not(:empty) {
+  margin-inline: auto;
+}
+
+.contact__submit {
+  justify-self: center;
 }
 
 /* Phones: one column, title above the form. */
