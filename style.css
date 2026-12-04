@@ -1643,9 +1643,10 @@ cite {
   border-top-color: var(--ink);
 }
 
-.page--about main .button:not(.button--outline) {
+.page--about main .button {
   background: var(--pink);
-  color: var(--ink);
+  color: var(--yellow);
+  box-shadow: none;
 }
 
 .page--about main .button:hover,
