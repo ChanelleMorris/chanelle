@@ -4,16 +4,15 @@
 
 :root {
   --off-white: #F6F2EC;
-  --pink: #DE65A9;   /* sampled from the dress in the hero photo */
+  --pink: #DE65A9;   /* the fifth theme colour (see below) */
   --ink: #1A1416;
   --cream: #FFF8F4;
-  --yellow: #F1E2A4;   /* her brand colours (from her previous site): */
-  --blue: #9EDCF5;     /* one per section, all with black text */
-  --blue-deep: #A9DEF5;   /* home page: the Speaker/MC section, and Speaker/MC in the menu */
-  --purple-mid: #BFA6DE;   /* one shade deeper than --purple: Home and the quote band on the home page */
-  --green: #A9C98D;
-  --green-mid: #9ABE7B;   /* one shade deeper: the Media section on the home page */
-  --purple: #CDB8E6;   /* pastel purple */
+  /* The five theme colours. Each is used in exactly one shade across the whole
+     site (text, buttons, backgrounds and the menu), matching the home page. */
+  --yellow: #F1E2A4;
+  --blue: #A9DEF5;
+  --green: #9ABE7B;
+  --purple: #BFA6DE;   /* only on the home page: Home, the quote band and Home in the menu */
 
   --font: "League Gothic", "Arial Narrow", sans-serif;   /* the one typeface, used everywhere... */
   --font-signature: "Mrs Saint Delafield", cursive;        /* ...except her signature */
@@ -193,7 +192,7 @@ cite {
 
 /* On the home page, Home shows in the light blue instead of pink. */
 .site-nav a[href="index.html"][aria-current] {
-  color: var(--purple-mid);
+  color: var(--purple);
 }
 
 /* Underline rather than an outline, which would be cut off at the page edge. */
@@ -369,9 +368,9 @@ cite {
   padding-top: var(--header-h);
 }
 
-.menu__link:nth-child(1) { --i: 0; --band: var(--purple-mid); }   /* Home */
+.menu__link:nth-child(1) { --i: 0; --band: var(--purple); }   /* Home */
 .menu__link:nth-child(2) { --i: 1; --band: var(--yellow); }      /* About */
-.menu__link:nth-child(3) { --i: 2; --band: var(--blue-deep); }   /* Speaker/MC */
+.menu__link:nth-child(3) { --i: 2; --band: var(--blue); }   /* Speaker/MC */
 .menu__link:nth-child(4) { --i: 3; --band: var(--green); }       /* Media */
 .menu__link:nth-child(5) { --i: 4; --band: var(--pink); }        /* Contact */
 
@@ -528,7 +527,7 @@ cite {
     calc(var(--photo-w) * 0.5 + clamp(3rem, 8svh, 6rem))
     16px
     clamp(4rem, 12svh, 8rem);
-  background: var(--purple-mid);
+  background: var(--purple);
 }
 
 .hero__quote {
@@ -652,18 +651,18 @@ cite {
   flex-direction: column;
   gap: clamp(1.5rem, 4svh, 3rem);
   padding: clamp(1.5rem, 4svh, 3rem) var(--pad) clamp(2.5rem, 6svh, 4rem);   /* only as tall as its content */
-  background: var(--blue-deep);
+  background: var(--blue);
   color: var(--ink);
 }
 
 /* Each Learn more button takes the other section's colour, with black text. */
 .services .button {
-  background: var(--green-mid);
+  background: var(--green);
   color: var(--ink);
 }
 
 .home-media .button {
-  background: var(--blue-deep);
+  background: var(--blue);
   color: var(--ink);
 }
 
@@ -677,7 +676,7 @@ cite {
 
 .services__title {
   margin: 0;
-  color: var(--green-mid);
+  color: var(--green);
   /* Big, with room to spare: SPEAKER/MC is about 3.4em wide. */
   font-size: min(calc(var(--nav-size) * 5), 7.5vw);
   font-weight: 400;
@@ -769,14 +768,14 @@ cite {
    then the newspaper article and a See more button. */
 .home-media {
   padding: clamp(1.5rem, 4svh, 3rem) var(--pad) clamp(2.5rem, 6svh, 4rem);
-  background: var(--green-mid);
+  background: var(--green);
   color: var(--ink);
 }
 
 /* The same size as the Speaker/MC heading. */
 .home-media__title {
   margin: 0 0 clamp(1.5rem, 4svh, 3rem);
-  color: var(--blue-deep);
+  color: var(--blue);
   font-size: min(calc(var(--nav-size) * 5), 7.5vw);
   font-weight: 400;
   line-height: 1;
