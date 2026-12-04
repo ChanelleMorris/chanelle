@@ -1720,7 +1720,7 @@ cite {
    black. */
 .page--about main :is(
   .page-hero__label, .page-hero__title,
-  .timeline__title, .timeline__when,
+  .story-start__title,
   .chapter__label, .chapter__title,
   .statement__label, .statement__quote, .statement__title,
   .cta-band__title
@@ -1731,10 +1731,6 @@ cite {
 /* Except the small ABOUT CHANELLE label at the top, which is black. */
 .page--about .page-hero:first-child .page-hero__label {
   color: var(--ink);
-}
-
-.page--about .timeline__item {
-  border-top-color: var(--ink);
 }
 
 .page--about main .button {
@@ -1985,50 +1981,17 @@ cite {
   outline-color: var(--ink);
 }
 
-/* --- Journey timeline ------------------------------------------------------- */
+/* --- Where it all began: a heading and a few paragraphs --------------------- */
 
-.timeline {
+.story-start {
   padding: clamp(3rem, 10svh, 6rem) var(--pad);
-  background: var(--ink);
-  color: var(--off-white);
 }
 
-.timeline__title {
-  margin: 0 0 clamp(1.5rem, 4svh, 2.5rem);
-  font-size: var(--nav-size);
+.story-start__title {
+  margin: 0 0 clamp(1.25rem, 3svh, 2rem);
+  font-size: calc(var(--nav-size) * 2.5);
   font-weight: 400;
-  color: var(--page-colour);
-}
-
-.timeline__list {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 1.5rem clamp(1rem, 2vw, 2rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.timeline__item {
-  padding-top: 1rem;
-  border-top: 3px solid var(--page-colour);
-}
-
-.timeline__when,
-.timeline__what {
-  margin: 0;
-}
-
-.timeline__when {
-  margin-bottom: 0.5rem;
-  font-size: clamp(1.5rem, 2.2vw, 2.25rem);
   line-height: 1;
-  color: var(--page-colour);
-}
-
-.timeline__what {
-  font-size: clamp(1.125rem, 1.4vw, 1.375rem);
-  line-height: 1.2;
 }
 
 /* --- Story chapters: text beside a photo, alternating sides ----------------- */
@@ -2387,10 +2350,6 @@ cite {
 
   .chapter--flip .chapter__photo {
     order: 0;
-  }
-
-  .timeline__list {
-    grid-template-columns: 1fr 1fr;
   }
 }
 
