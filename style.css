@@ -1620,6 +1620,37 @@ cite {
 .contact-cta     { --page-colour: var(--pink); }
 .press           { --page-colour: var(--ink); }
 
+/* About: the whole page is yellow with black text, top to bottom (the footer
+   stays black like every page). */
+.page--about main > section {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.page--about .timeline__title,
+.page--about .timeline__when {
+  color: var(--ink);
+}
+
+.page--about .timeline__item {
+  border-top-color: var(--ink);
+}
+
+.page--about main .button:not(.button--outline) {
+  background: var(--pink);
+  color: var(--ink);
+}
+
+.page--about main .button:hover,
+.page--about main .button:focus-visible {
+  background: var(--off-white);
+  color: var(--ink);
+}
+
+.page--about main .button:focus-visible {
+  outline-color: var(--ink);
+}
+
 /* Long reading text is in sentence case so it's easy to read; headings,
    labels and short lines stay in capitals. */
 .prose {
