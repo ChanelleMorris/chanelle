@@ -1691,9 +1691,16 @@ cite {
   color: var(--ink);
 }
 
-.page--about .timeline__title,
-.page--about .timeline__when {
-  color: var(--ink);
+/* Every heading, label and quote on the About page is pink; body text stays
+   black. */
+.page--about main :is(
+  .page-hero__label, .page-hero__title,
+  .timeline__title, .timeline__when,
+  .chapter__label, .chapter__title,
+  .statement__label, .statement__quote, .statement__title,
+  .cta-band__title
+) {
+  color: var(--pink);
 }
 
 .page--about .timeline__item {
