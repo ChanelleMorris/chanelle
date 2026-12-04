@@ -12,6 +12,7 @@
   --blue-deep: #6EC6EC;   /* home page: the Speaker/MC section, and Speaker/MC in the menu */
   --purple-mid: #BFA6DE;   /* one shade deeper than --purple: Home and the quote band on the home page */
   --green: #A9C98D;
+  --green-mid: #9ABE7B;   /* one shade deeper: the Media section on the home page */
   --purple: #CDB8E6;   /* pastel purple */
 
   --font: "League Gothic", "Arial Narrow", sans-serif;   /* the one typeface, used everywhere... */
@@ -764,7 +765,7 @@ cite {
    then the newspaper article and a See more button. */
 .home-media {
   padding: clamp(1.5rem, 4svh, 3rem) var(--pad) clamp(2.5rem, 6svh, 4rem);
-  background: var(--green);
+  background: var(--green-mid);
   color: var(--ink);
 }
 
