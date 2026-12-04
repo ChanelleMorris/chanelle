@@ -9,7 +9,7 @@
   --cream: #FFF8F4;
   --yellow: #F1E2A4;   /* her brand colours (from her previous site): */
   --blue: #9EDCF5;     /* one per section, all with black text */
-  --blue-deep: #6EC6EC;   /* home page: Home and the quote band */
+  --purple-mid: #BFA6DE;   /* one shade deeper than --purple: Home and the quote band on the home page */
   --green: #A9C98D;
   --purple: #CDB8E6;   /* pastel purple: Speaker/MC, in the menu and on the home page */
 
@@ -191,7 +191,7 @@ cite {
 
 /* On the home page, Home shows in the light blue instead of pink. */
 .site-nav a[href="index.html"][aria-current] {
-  color: var(--blue-deep);
+  color: var(--purple-mid);
 }
 
 /* Underline rather than an outline, which would be cut off at the page edge. */
@@ -367,7 +367,7 @@ cite {
   padding-top: var(--header-h);
 }
 
-.menu__link:nth-child(1) { --i: 0; --band: var(--blue-deep); }   /* Home */
+.menu__link:nth-child(1) { --i: 0; --band: var(--purple-mid); }   /* Home */
 .menu__link:nth-child(2) { --i: 1; --band: var(--yellow); }      /* About */
 .menu__link:nth-child(3) { --i: 2; --band: var(--purple); }      /* Speaker/MC */
 .menu__link:nth-child(4) { --i: 3; --band: var(--green); }       /* Media */
@@ -526,7 +526,7 @@ cite {
     calc(var(--photo-w) * 0.5 + clamp(3rem, 8svh, 6rem))
     16px
     clamp(4rem, 12svh, 8rem);
-  background: var(--blue-deep);
+  background: var(--purple-mid);
 }
 
 .hero__quote {
