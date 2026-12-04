@@ -656,11 +656,15 @@ cite {
   color: var(--ink);
 }
 
-/* Black button with white text; white with black text on hover. */
-.services .button,
+/* Each Learn more button takes the other section's colour, with black text. */
+.services .button {
+  background: var(--green-mid);
+  color: var(--ink);
+}
+
 .home-media .button {
-  background: var(--ink);
-  color: #FFFFFF;
+  background: var(--blue-deep);
+  color: var(--ink);
 }
 
 .services .button:hover,
