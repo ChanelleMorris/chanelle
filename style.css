@@ -11,7 +11,6 @@
   --blue: #9EDCF5;     /* one per section, all with black text */
   --blue-deep: #6EC6EC;   /* home page: Home and the quote band */
   --green: #A9C98D;
-  --purple-deep: #7457A8;   /* home page: the Media heading on green */
   --purple: #CDB8E6;   /* pastel purple: Speaker/MC, in the menu and on the home page */
 
   --font: "League Gothic", "Arial Narrow", sans-serif;   /* the one typeface, used everywhere... */
@@ -672,13 +671,7 @@ cite {
 
 .services__title {
   margin: 0;
-  color: var(--green);
-  /* A faint black outline so the light green stands out on the purple. */
-  text-shadow:
-    1px 0 0 rgb(26 20 22 / 0.7), -1px 0 0 rgb(26 20 22 / 0.7),
-    0 1px 0 rgb(26 20 22 / 0.7), 0 -1px 0 rgb(26 20 22 / 0.7),
-    1px 1px 0 rgb(26 20 22 / 0.7), -1px -1px 0 rgb(26 20 22 / 0.7),
-    1px -1px 0 rgb(26 20 22 / 0.7), -1px 1px 0 rgb(26 20 22 / 0.7);
+  color: var(--ink);
   /* Big, with room to spare: SPEAKER/MC is about 3.4em wide. */
   font-size: min(calc(var(--nav-size) * 5), 7.5vw);
   font-weight: 400;
@@ -777,7 +770,7 @@ cite {
 /* The same size as the Speaker/MC heading. */
 .home-media__title {
   margin: 0 0 clamp(1.5rem, 4svh, 3rem);
-  color: var(--purple-deep);
+  color: var(--ink);
   font-size: min(calc(var(--nav-size) * 5), 7.5vw);
   font-weight: 400;
   line-height: 1;
