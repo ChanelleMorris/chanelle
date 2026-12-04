@@ -111,8 +111,8 @@ cite {
   display: inline-block;
   padding: 0.65em 1.1em;
   border: 0;
-  background: var(--ink);
-  color: var(--pink);
+  background: var(--pink);   /* every button has black text, whatever its colour */
+  color: var(--ink);
   font: inherit;
   font-size: var(--nav-size);
   line-height: 1;
@@ -134,9 +134,8 @@ cite {
 }
 
 .button--outline {
-  background: transparent;
-  color: inherit;
-  box-shadow: inset 0 0 0 2px currentColor;
+  background: var(--pink);
+  color: var(--ink);
 }
 
 .button:hover,
@@ -1648,7 +1647,7 @@ cite {
 .press           { --page-colour: var(--ink); }
 
 /* Speaker/MC: the whole page is light blue with black text, and its buttons
-   are green with blue text (the footer stays black like every page). */
+   are green with black text (the footer stays black like every page). */
 .page--speaker main > section {
   background: var(--blue);
   color: var(--ink);
@@ -1656,7 +1655,7 @@ cite {
 
 .page--speaker main .button {
   background: var(--green);
-  color: var(--blue);
+  color: var(--ink);
   box-shadow: none;
 }
 
@@ -1671,7 +1670,7 @@ cite {
 }
 
 /* Media: the whole page is green with black text, and its buttons are light
-   blue with green text (the footer stays black like every page). */
+   blue with black text (the footer stays black like every page). */
 .page--media main > section {
   background: var(--green);
   color: var(--ink);
@@ -1683,7 +1682,7 @@ cite {
 
 .page--media main .button {
   background: var(--blue);
-  color: var(--green);
+  color: var(--ink);
   box-shadow: none;
 }
 
@@ -1722,7 +1721,7 @@ cite {
 
 .page--about main .button {
   background: var(--pink);
-  color: var(--yellow);
+  color: var(--ink);
   box-shadow: none;
 }
 
