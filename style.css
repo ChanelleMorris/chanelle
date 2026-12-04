@@ -197,16 +197,16 @@ cite {
 /* On the other pages, Home takes that page's colour. */
 .page--about .site-nav a[href="index.html"]     { color: #E2CB72; }   /* two shades deeper than --yellow */
 .page--what-i-do .site-nav a[href="index.html"] { color: #7DCBEE; }   /* two shades deeper than --blue */
-.page--media .site-nav a[href="index.html"]     { color: var(--green); }
-.page--media-service .site-nav a[href="index.html"] { color: var(--green); }
-.page--contact .site-nav a[href="index.html"]   { color: var(--pink); }
+.page--media .site-nav a[href="index.html"]     { color: var(--pink); }
+.page--media-service .site-nav a[href="index.html"] { color: var(--pink); }
+.page--contact .site-nav a[href="index.html"]   { color: var(--green); }
 
 /* The Get in touch section at the foot of About, Speaker/MC and Media takes
    that page's colour (set by each page's section rule); its title stands out
    in another theme colour. */
 .page--about .contact-cta .page-hero__title   { color: var(--pink); }
-.page--speaker .contact-cta .page-hero__title { color: var(--green); }
-.page--media .contact-cta .page-hero__title   { color: var(--blue); }
+.page--speaker .contact-cta .page-hero__title { color: var(--purple); }
+.page--media .contact-cta .page-hero__title   { color: var(--yellow); }
 
 /* Underline rather than an outline, which would be cut off at the page edge. */
 .site-nav a:focus-visible {
@@ -385,8 +385,8 @@ cite {
 .menu__link:nth-child(1) { --i: 0; --band: var(--purple); }   /* Home */
 .menu__link:nth-child(2) { --i: 1; --band: var(--yellow); }      /* About */
 .menu__link:nth-child(3) { --i: 2; --band: var(--blue); }   /* Speaker/MC */
-.menu__link:nth-child(4) { --i: 3; --band: var(--green); }       /* Media */
-.menu__link:nth-child(5) { --i: 4; --band: var(--pink); }        /* Contact */
+.menu__link:nth-child(4) { --i: 3; --band: var(--pink); }        /* Media */
+.menu__link:nth-child(5) { --i: 4; --band: var(--green); }       /* Contact */
 
 /* The hero name's look: capitals trimmed to their height, stretched a little. */
 .menu__link span {
@@ -1064,7 +1064,7 @@ cite {
   min-height: var(--screen-h);
   /* Room above CONTACT ME (its stretch grows upwards) and above the footer. */
   padding: clamp(3.5rem, 9svh, 6rem) clamp(16px, 4vw, 4rem) clamp(4rem, 10svh, 6.5rem);
-  background: var(--pink);
+  background: var(--green);
   color: var(--ink);
 }
 
@@ -1285,7 +1285,7 @@ cite {
 }
 
 .select__option[aria-selected="true"] {
-  background: color-mix(in oklab, var(--pink) 30%, var(--off-white));
+  background: color-mix(in oklab, var(--green) 30%, var(--off-white));
 }
 
 .select__option.is-active {
@@ -1558,7 +1558,7 @@ cite {
     calc(var(--thanks-photo-w) * 0.5 + clamp(1rem, 3svh, 2.5rem))
     var(--pad)
     clamp(1.5rem, 5svh, 3.5rem);
-  background: var(--pink);
+  background: var(--green);
   text-align: center;
   overflow: hidden;
 }
@@ -1636,20 +1636,20 @@ cite {
 /* Each page has its own colour (Home's "Get in touch" section is pink). */
 .page--about     { --page-colour: var(--yellow); }
 .page--what-i-do { --page-colour: var(--blue); }
-.page--media     { --page-colour: var(--green); }
-.page--media-service { --page-colour: var(--green); }   /* Content creation, Disability advocacy */
+.page--media     { --page-colour: var(--pink); }
+.page--media-service { --page-colour: var(--pink); }   /* Content creation, Disability advocacy */
 .contact-cta     { --page-colour: var(--green); }
 .press           { --page-colour: var(--ink); }
 
 /* Speaker/MC: the whole page is light blue with black text, and its buttons
-   are green with black text (the footer stays black like every page). */
+   are purple with black text (the footer stays black like every page). */
 .page--speaker main > section {
   background: var(--blue);
   color: var(--ink);
 }
 
 .page--speaker main .button {
-  background: var(--green);
+  background: var(--purple);
   color: var(--ink);
   box-shadow: none;
 }
@@ -1664,19 +1664,24 @@ cite {
   outline-color: var(--ink);
 }
 
-/* Media: the whole page is green with black text, and its buttons are light
-   blue with black text (the footer stays black like every page). */
+/* Media: the whole page is pink with black text; its headings are yellow and
+   its buttons yellow with black text (the footer stays black like every page). */
 .page--media main > section {
-  background: var(--green);
+  background: var(--pink);
   color: var(--ink);
 }
 
-.page--media main .page-hero__label {
-  color: inherit;
+.page--media main :is(
+  .page-hero__label, .page-hero__title,
+  .service-index__title, .cards__title,
+  .statement__label, .statement__title,
+  .logos__title, .cta-band__title
+) {
+  color: var(--yellow);
 }
 
 .page--media main .button {
-  background: var(--blue);
+  background: var(--yellow);
   color: var(--ink);
   box-shadow: none;
 }
@@ -1689,6 +1694,18 @@ cite {
 
 .page--media main .button:focus-visible {
   outline-color: var(--ink);
+}
+
+/* Content creation and Disability advocacy sit under Media, so their buttons
+   are yellow with black text (pink would vanish on their pink sections). */
+.page--media-service main .button {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.page--media-service main .button:hover,
+.page--media-service main .button:focus-visible {
+  background: var(--off-white);
 }
 
 /* About: the whole page is yellow with black text, top to bottom (the footer
@@ -1939,12 +1956,12 @@ cite {
 /* On Media it sits just above the ink call to action, so it takes the page's
    green instead. */
 .page--media .press {
-  --page-colour: var(--green);
+  --page-colour: var(--pink);
   color: var(--ink);
 }
 
 .page--media .press .page-hero__label {
-  color: inherit;
+  color: var(--yellow);
 }
 
 .page--media .press .button:focus-visible {
