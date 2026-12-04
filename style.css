@@ -195,7 +195,7 @@ cite {
 }
 
 /* On the other pages, Home takes that page's colour. */
-.page--about .site-nav a[href="index.html"]     { color: var(--yellow); }
+.page--about .site-nav a[href="index.html"]     { color: #E2CB72; }   /* two shades deeper than --yellow */
 .page--what-i-do .site-nav a[href="index.html"] { color: var(--blue); }
 .page--media .site-nav a[href="index.html"]     { color: var(--green); }
 .page--media-service .site-nav a[href="index.html"] { color: var(--green); }
