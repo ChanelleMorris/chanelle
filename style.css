@@ -1728,6 +1728,11 @@ cite {
   color: var(--pink);
 }
 
+/* Except the small ABOUT CHANELLE label at the top, which is black. */
+.page--about .page-hero:first-child .page-hero__label {
+  color: var(--ink);
+}
+
 .page--about .timeline__item {
   border-top-color: var(--ink);
 }
