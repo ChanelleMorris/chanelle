@@ -1051,6 +1051,7 @@ cite {
 /* Same style as the logos title: the hero name's stretched capitals. */
 .contact__title {
   margin: 0 0 0.35em;
+  color: var(--yellow);
   font-size: clamp(4.5rem, 10vw, 12rem);   /* CONTACT ME fills its column */
   font-weight: 400;
   line-height: 1;
