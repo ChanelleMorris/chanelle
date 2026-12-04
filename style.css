@@ -411,6 +411,8 @@ cite {
   position: relative;
   z-index: 5;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;   /* email and button centred */
   gap: 12px;
   padding: 18px 16px max(16px, env(safe-area-inset-bottom));
   background: var(--ink);
@@ -423,21 +425,25 @@ cite {
   font-size: min(15.6vw, 9svh);
   line-height: 1;
   text-box: trim-both cap alphabetic;
+  text-align: center;
   color: var(--off-white);
   text-decoration: none;
 }
 
 .menu .menu__cta {
-  display: block;
+  display: inline-block;
+  font-size: calc(var(--nav-size) * 1.4);
+  padding: 0.55em 1.4em;
 }
 
 .menu__social {
   display: flex;
   justify-content: space-between;
+  justify-self: stretch;   /* still spread across the full width */
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 1.125rem;
+  font-size: 1.375rem;
 }
 
 .menu__social a {
