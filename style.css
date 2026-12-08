@@ -2044,6 +2044,11 @@ cite {
   background: var(--off-white);
 }
 
+/* A chapter with no photo: the text takes the full width. */
+.chapter--text-only {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 /* A chapter that carries straight on from the section above, with only a
    small gap (About: Growing up, under the eye photos). */
 .chapter--follows {
