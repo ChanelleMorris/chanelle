@@ -3195,3 +3195,8 @@ cite {
 @media (prefers-reduced-motion: reduce) {
   .panel__summary::after { transition: none; }
 }
+.panels__label {
+  margin: 0 0 clamp(0.25rem, 1svh, 0.75rem);
+  font-size: var(--nav-size);
+}
+.panels--portfolio { padding-top: clamp(1rem, 3svh, 2rem); }

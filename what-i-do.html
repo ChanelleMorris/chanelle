@@ -14,9 +14,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Mrs+Saint+Delafield&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261208195232">
+  <link rel="stylesheet" href="style.css?v=20261208195342">
 
-  <script src="main.js?v=20261208195232" defer></script>
+  <script src="main.js?v=20261208195342" defer></script>
 </head>
 <body class="page page--what-i-do page--speaker">
   <header class="site-header">
@@ -70,7 +70,8 @@
       <div class="page-hero__photo photo-slot photo-slot--hero" aria-hidden="true">Image coming soon</div>
     </section>
 
-    <section class="panels" aria-label="What I offer">
+    <section class="panels" aria-labelledby="services-title">
+      <p class="panels__label" id="services-title">Services</p>
       <details class="panel" id="motivational-speaking">
         <summary class="panel__summary">
           <span class="panel__icon"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="17" y="5" width="14" height="24" rx="7"/><path d="M10 22a14 14 0 0 0 28 0M24 36v7M16 43h16"/></svg></span>
@@ -120,6 +121,20 @@
             </li>
           </ul>
         </div>
+        </div>
+      </details>
+      <details class="panel" id="workshops">
+        <summary class="panel__summary">
+          <span class="panel__icon"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M17 30c-3-2.6-5-6.4-5-10.5a12 12 0 0 1 24 0c0 4.1-2 7.9-5 10.5v5H17z"/><path d="M18 41h12M21 46h6"/></svg></span>
+          <h2 class="panel__title">Workshops</h2>
+        </summary>
+        <div class="panel__body">
+          <div class="prose panel__intro">
+            <p>As a workshop host, I aim to deliver talks and engaging sessions around mindset, resilience, and overcoming self-doubt.</p>
+          </div>
+          <div class="page-hero__buttons">
+            <a class="button" href="contact.html?enquiry=workshops">Enquire about workshops</a>
+          </div>
         </div>
       </details>
       <details class="panel" id="mc-event-hosting">
@@ -176,6 +191,9 @@
         </div>
         </div>
       </details>
+    </section>
+
+    <section class="panels panels--portfolio" aria-label="Portfolio">
       <details class="panel" id="portfolio">
         <summary class="panel__summary">
           <span class="panel__icon"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="4" y="9" width="40" height="30" rx="5"/><path d="M20 17l11 7-11 7z"/></svg></span>
@@ -264,7 +282,7 @@
         <h2 class="site-footer__heading">Services</h2>
         <ul>
           <li><a href="what-i-do.html#motivational-speaking">Motivational speaking</a></li>
-          <li><a href="what-i-do.html">Workshops</a></li>
+          <li><a href="what-i-do.html#workshops">Workshops</a></li>
           <li><a href="what-i-do.html#mc-event-hosting">MC & event hosting</a></li>
           <li><a href="media.html#content-creation">Content creation</a></li>
           <li><a href="media.html#disability-advocacy">Disability advocacy</a></li>
