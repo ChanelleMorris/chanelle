@@ -1037,7 +1037,6 @@ cite {
   display: grid;
   place-items: center;
   min-width: 0;
-  overflow-wrap: anywhere;   /* never runs under the arrow on narrow phones */
 }
 
 /* Each logo links to its organisation (new tab). The link fills the whole
@@ -1460,7 +1459,6 @@ cite {
   justify-items: center;
   grid-template-columns: minmax(0, 1fr);   /* never wider than the screen */
   min-width: 0;
-  overflow-wrap: anywhere;   /* never runs under the arrow on narrow phones */
   max-width: 100%;
 }
 
