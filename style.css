@@ -1984,7 +1984,8 @@ cite {
 /* --- Where it all began: a heading and a few paragraphs --------------------- */
 
 .story-start {
-  padding: clamp(3rem, 10svh, 6rem) var(--pad);
+  /* Sits just under the photo above it, with a small gap. */
+  padding: clamp(0.5rem, 1.5svh, 1rem) var(--pad) clamp(3rem, 10svh, 6rem);
 }
 
 .story-start__title {
