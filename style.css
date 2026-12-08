@@ -2044,8 +2044,8 @@ cite {
   background: var(--off-white);
 }
 
-/* Two photos laid over each other like prints: the first top left, the second
-   bottom right, overlapping at the corner. A cream border keeps them apart. */
+/* Two photos laid over each other: the first top left, the second bottom
+   right, overlapping at the corner. */
 .photo-pair {
   position: relative;
   width: min(100%, 40rem);
@@ -2057,7 +2057,6 @@ cite {
   position: absolute;
   width: 62%;
   margin: 0;
-  border: clamp(5px, 1vw, 8px) solid var(--off-white);
 }
 
 .photo-pair__photo img {
