@@ -2080,7 +2080,7 @@ cite {
 
 /* A pulled-out quote under a chapter heading. */
 .chapter__quote {
-  margin: 0 0 1.25em;
+  margin: 1.25em 0 0;
   font-size: clamp(1.6rem, 2.6vw, 2.5rem);
   line-height: 1.1;
 }
