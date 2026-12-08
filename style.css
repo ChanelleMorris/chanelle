@@ -3322,3 +3322,7 @@ cite {
 /* Portfolio: one video per box. */
 .cards--single .cards__list { grid-template-columns: minmax(0, 1fr); max-width: 40rem; }
 .page--speaker .panels--portfolio { padding-top: clamp(1rem, 3svh, 2rem); }
+
+/* Speaking: the big headings in purple. */
+.page--speaker .page-hero__title,
+.page--speaker .panels__heading { color: var(--purple); }
