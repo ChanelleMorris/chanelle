@@ -207,10 +207,29 @@ cite {
 .page--about .contact-cta .page-hero__title   { color: var(--pink); }
 
 /* On About, Speaker/MC and Media the Get in touch section shares the page's
-   colour, so a full-width line marks where it starts. */
-.page--about .contact-cta   { border-top: 4px solid var(--pink); }
-.page--speaker .contact-cta { border-top: 4px solid var(--purple); }
-.page--media .contact-cta   { border-top: 4px solid var(--yellow); }
+   colour, so a dotted line across the page marks where it starts. */
+.page--about .contact-cta   { --line-colour: var(--pink); }
+.page--speaker .contact-cta { --line-colour: var(--purple); }
+.page--media .contact-cta   { --line-colour: var(--yellow); }
+
+/* A row of small round dots across the full width. */
+.page--about .contact-cta,
+.page--speaker .contact-cta,
+.page--media .contact-cta {
+  position: relative;
+}
+
+.page--about .contact-cta::before,
+.page--speaker .contact-cta::before,
+.page--media .contact-cta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: radial-gradient(circle, var(--line-colour) 2.4px, transparent 3px) 0 0 / 14px 6px repeat-x;
+}
 
 /* About: the same clear space above the line as below it. */
 .chapter--before-line {
