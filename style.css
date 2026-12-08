@@ -3244,3 +3244,18 @@ cite {
   border: 3px solid var(--ink);
 }
 .page--media .panel__body .logos__title { color: var(--ink); }
+
+/* Speaker/MC: the heading and button first, then a wide stage photo
+   underneath at its own landscape shape. */
+.page-hero--stack {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  padding-top: clamp(3rem, 8svh, 5rem);
+  padding-bottom: clamp(3rem, 8svh, 5rem);
+}
+.page-hero__wide-photo { margin: 0; }
+.page-hero__wide-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
