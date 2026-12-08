@@ -3259,3 +3259,24 @@ cite {
   width: 100%;
   height: auto;
 }
+
+/* Home: what Chanelle does, on one line between her photo and her quote,
+   in the same tall stretched capitals as her name. */
+.hero__band { flex-direction: column; align-items: center; }
+.hero__roles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28em;
+  margin: 0 0 clamp(2.5rem, 7svh, 4.5rem);
+  font-size: min(9vw, 7.5rem);   /* fits one line on a phone in League Gothic */
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--ink);
+  text-box: trim-both cap alphabetic;
+  transform: scaleY(var(--hero-stretch, 1.15));
+}
+.hero__roles-dot {
+  font-size: 0.6em;
+  color: var(--off-white);
+}
