@@ -205,6 +205,12 @@ cite {
    that page's colour (set by each page's section rule); its title stands out
    in another theme colour. */
 .page--about .contact-cta .page-hero__title   { color: var(--pink); }
+
+/* On About, Speaker/MC and Media the Get in touch section shares the page's
+   colour, so a full-width line marks where it starts. */
+.page--about .contact-cta   { border-top: 4px solid var(--pink); }
+.page--speaker .contact-cta { border-top: 4px solid var(--purple); }
+.page--media .contact-cta   { border-top: 4px solid var(--yellow); }
 .page--about .contact-cta {   /* a comfortable gap below the story above */
   min-height: 0;
   align-items: start;
