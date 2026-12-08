@@ -1923,10 +1923,18 @@ cite {
   font-size: min(11vw, 24svh);
 }
 
-/* WORK WITH ME / GET IN TOUCH sit centred above the photo. */
+/* GET IN TOUCH, then WORK WITH ME under it, centred above the photo. */
 .contact-cta .page-hero__text {
   justify-self: center;
   text-align: center;
+}
+
+.contact-cta .page-hero__title {
+  margin-bottom: 0.15em;
+}
+
+.contact-cta .page-hero__label {
+  margin-top: 0.75rem;   /* clear of the stretched letters above */
 }
 
 /* Service names are longer still, so they take two lines, sized so the
