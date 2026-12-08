@@ -2068,6 +2068,7 @@ cite {
 .photo-pair__photo--first {
   top: 0;
   left: 0;
+  z-index: 1;   /* sits over the second photo where they meet */
 }
 
 .photo-pair__photo--second {
