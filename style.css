@@ -3272,11 +3272,13 @@ cite {
   font-size: min(9vw, 7.5rem);   /* fits one line on a phone in League Gothic */
   line-height: 1;
   white-space: nowrap;
-  color: #FFFFFF;
+  color: var(--ink);
   text-box: trim-both cap alphabetic;
   transform: scaleY(var(--hero-stretch, 1.15));
 }
 .hero__roles-dot {
   font-size: 0.6em;
-  color: var(--ink);
+  color: #FFFFFF;
 }
+/* The quote's words in white; her signature stays black. */
+.hero__quote p { color: #FFFFFF; }
