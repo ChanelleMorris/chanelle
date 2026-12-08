@@ -1260,7 +1260,7 @@ cite {
 .contact__field textarea {
   width: 100%;
   padding: 0.55em 0.75em;
-  border: 1px solid rgb(26 20 22 / 0.45);
+  border: 2px solid var(--ink);   /* clearly a box to type in */
   border-radius: 0;
   background: var(--field-colour);
   color: var(--ink);
@@ -1283,7 +1283,7 @@ cite {
   position: relative;
   width: 100%;
   padding: 0.55em 2.5em 0.55em 0.75em;
-  border: 1px solid rgb(26 20 22 / 0.45);
+  border: 2px solid var(--ink);   /* clearly a box to type in */
   border-radius: 0;
   background: var(--field-colour);
   color: var(--ink);
@@ -1470,8 +1470,8 @@ cite {
 }
 
 .contact__form {
-  /* Its own panel: yellow, with green boxes and a green button inside. */
-  --field-colour: var(--green);   /* the page green */
+  /* Its own panel: all yellow, boxes outlined in black, a green button. */
+  --field-colour: var(--yellow);   /* the boxes share the panel's yellow */
   width: min(100%, 44rem);
   justify-items: center;
   padding: clamp(1.5rem, 5vw, 3rem) clamp(1.25rem, 4vw, 2.75rem);
