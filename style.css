@@ -1992,6 +1992,58 @@ cite {
   line-height: 1;
 }
 
+/* Her two retina photos, cut into circles with pink rings, overlapping on the
+   diagonal: left eye top left, right eye bottom right. */
+.eye-scans {
+  position: relative;
+  width: min(100%, 38rem);
+  aspect-ratio: 1;
+  margin: clamp(1.5rem, 4svh, 2.5rem) auto 0;
+}
+
+.eye-scans__eye {
+  position: absolute;
+  width: 60%;
+  margin: 0;
+}
+
+.eye-scans__eye--left {
+  top: 0;
+  left: 0;
+}
+
+.eye-scans__eye--right {
+  right: 0;
+  bottom: 0;
+}
+
+.eye-scans__eye img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 0 0 clamp(6px, 1.2vw, 10px) var(--pink);
+}
+
+.eye-scans__eye figcaption {
+  position: absolute;
+  font-size: var(--nav-size);
+  line-height: 1;
+  color: var(--pink);
+  white-space: nowrap;
+}
+
+/* Each label sits in the space the other circle leaves free. */
+.eye-scans__eye--left figcaption {
+  top: calc(100% + 0.75rem);
+  left: 0;
+}
+
+.eye-scans__eye--right figcaption {
+  bottom: calc(100% + 0.75rem);
+  right: 0;
+}
+
 /* --- Story chapters: text beside a photo, alternating sides ----------------- */
 
 .chapter {
