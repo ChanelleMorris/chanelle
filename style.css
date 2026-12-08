@@ -3282,3 +3282,4 @@ cite {
 }
 /* The quote's words in white; her signature stays black. */
 .hero__quote p { color: #FFFFFF; }
+.page-hero--stack > .page-hero__buttons { margin-top: 0; }
