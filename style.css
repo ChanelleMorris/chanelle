@@ -3200,3 +3200,47 @@ cite {
   font-size: var(--nav-size);
 }
 .panels--portfolio { padding-top: clamp(1rem, 3svh, 2rem); }
+
+/* Media page boxes: yellow like the page's buttons. */
+.page--media .panel__summary { background: var(--yellow); }
+.page--media .panel__summary:hover { background: var(--off-white); }
+.panel__body .statement,
+.panel__body .press {
+  padding: clamp(2rem, 6svh, 3.5rem) 0 0;
+  min-height: 0;
+  background: none;
+}
+.panel__body .logos__title { font-size: clamp(2.5rem, 6vw, 5rem); }
+.panel__body .statement__quote { margin-block: 0; }
+.panel__body .press .page-hero__title { font-size: clamp(2.5rem, 7vw, 5rem); }
+
+/* News articles: one row per article, with boxes waiting for new links. */
+.articles {
+  display: grid;
+  gap: 1rem;
+  margin: clamp(2rem, 6svh, 3.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.article {
+  padding: 1.25rem 1.5rem;
+  border: 3px solid var(--ink);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1.1;
+}
+.article a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+.article__source { display: block; margin-top: 0.35rem; font-size: 0.7em; }
+.article--empty {
+  border-style: dashed;
+  text-align: center;
+}
+
+/* Logos keep their light background so every brand colour stays clear. */
+.panel__body .logos {
+  min-height: 0;
+  margin-top: clamp(2rem, 6svh, 3.5rem);
+  padding: clamp(1.5rem, 4svh, 2.5rem) clamp(1rem, 3vw, 2rem);
+  background: var(--off-white);
+  border: 3px solid var(--ink);
+}
+.page--media .panel__body .logos__title { color: var(--ink); }
