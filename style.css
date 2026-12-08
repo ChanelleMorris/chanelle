@@ -2089,6 +2089,19 @@ cite {
   margin: 0;
 }
 
+.chapter__quote ul {
+  margin: 0.5em 0 0;
+  padding-left: 1.1em;
+}
+
+.chapter__quote li {
+  margin-bottom: 0.35em;
+}
+
+.chapter__quote li::marker {
+  color: var(--pink);
+}
+
 .chapter__title {
   margin: 0 0 0.6em;
   font-size: clamp(2.5rem, 4.8vw, 5rem);
