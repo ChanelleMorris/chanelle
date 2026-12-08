@@ -1918,11 +1918,6 @@ cite {
   text-align: center;
 }
 
-/* Home: the email is yellow, like the heading and button. */
-.page--home .contact-cta__email {
-  color: var(--yellow);
-}
-
 /* Service names are longer still, so they take two lines, sized so the
    longest word ("Motivational", 3.97em) fits the column. */
 .page-hero__title--long {
