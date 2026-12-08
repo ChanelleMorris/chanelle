@@ -1905,6 +1905,15 @@ cite {
   text-wrap: balance;
 }
 
+/* The pun in the closing line: "see" in her handwriting font. */
+.pun {
+  font-family: var(--font-signature);
+  font-size: 1.45em;
+  line-height: 0;
+  text-transform: none;
+  padding-inline: 0.08em;
+}
+
 .contact-cta__email {
   font-size: clamp(1.5rem, 2.6vw, 2.25rem);
   line-height: 1;
