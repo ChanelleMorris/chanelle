@@ -2061,6 +2061,12 @@ cite {
   padding-bottom: clamp(1rem, 3svh, 2rem);
 }
 
+/* A smaller, landscape placeholder. */
+.photo-slot--wide {
+  width: min(100%, 30rem);
+  aspect-ratio: 3 / 2;
+}
+
 /* A chapter with no photo: the text takes the full width. */
 .chapter--text-only {
   grid-template-columns: minmax(0, 1fr);
