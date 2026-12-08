@@ -1992,11 +1992,14 @@ cite {
   line-height: 1;
 }
 
-/* Her two retina photos, cut into circles, side by side with a clear gap and
-   each labelled above. */
+/* Three retina photos, cut into circles and labelled above, in a triangle: a
+   healthy eye centred on top for comparison, her left and right eyes below. */
 .eye-scans {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "normal normal"
+    "left   right";
   gap: clamp(1.25rem, 5vw, 4rem);
   width: min(100%, 48rem);
   margin: clamp(1.5rem, 4svh, 2.5rem) auto 0;
@@ -2005,6 +2008,15 @@ cite {
 .eye-scans__eye {
   margin: 0;
 }
+
+.eye-scans__eye--normal {
+  grid-area: normal;
+  justify-self: center;
+  width: calc((100% - clamp(1.25rem, 5vw, 4rem)) / 2);   /* the same size as one eye below */
+}
+
+.eye-scans__eye--left  { grid-area: left; }
+.eye-scans__eye--right { grid-area: right; }
 
 .eye-scans__eye img {
   display: block;
