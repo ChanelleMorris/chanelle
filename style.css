@@ -1905,12 +1905,13 @@ cite {
   text-wrap: balance;
 }
 
-/* The pun in the closing line: "see" in her handwriting font. */
+/* The pun in the closing line: SEE in capitals in her handwriting font,
+   about as tall as the letters around it. */
 .pun {
   font-family: var(--font-signature);
-  font-size: 1.45em;
+  font-size: 1.05em;
   line-height: 0;
-  text-transform: none;
+  text-transform: uppercase;
   padding-inline: 0.08em;
 }
 
