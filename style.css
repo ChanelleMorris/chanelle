@@ -2181,6 +2181,17 @@ cite {
   height: auto;
 }
 
+/* A placeholder in a page's top section: takes the photo's place and size. */
+.photo-slot--hero {
+  margin: 0;
+  justify-self: center;
+}
+
+.page--speaker .photo-slot {
+  border-color: var(--purple);
+  color: var(--ink);
+}
+
 .story-photo--square {
   width: min(100%, 32rem);   /* the whole photo, close to square */
 }
@@ -2611,7 +2622,7 @@ cite {
 @media (max-width: 700px) {
   .page-hero,
   .chapter {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);   /* never wider than the screen */
   }
 
   .page-hero__title {
