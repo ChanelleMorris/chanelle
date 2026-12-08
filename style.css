@@ -212,6 +212,11 @@ cite {
 .page--speaker .contact-cta { border-top: 4px solid var(--purple); }
 .page--media .contact-cta   { border-top: 4px solid var(--yellow); }
 
+/* About: the same clear space above the line as below it. */
+.chapter--before-line {
+  padding-bottom: clamp(4.5rem, 11svh, 6.5rem);
+}
+
 /* Clear space between that line and GET IN TOUCH. */
 .page--about .contact-cta,
 .page--speaker .contact-cta,
