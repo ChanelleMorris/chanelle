@@ -3041,3 +3041,19 @@ cite {
     translate: 0 -0.5rem;
   }
 }
+
+/* Speaker/MC page: big headings that open the Motivational speaking and
+   MC & event hosting parts of the page. */
+.service-intro {
+  padding: clamp(3.5rem, 9svh, 6rem) var(--pad) clamp(1.5rem, 4svh, 2.5rem);
+  text-align: center;
+  scroll-margin-top: 5rem;
+}
+.service-intro__title {
+  margin: 0 0 clamp(1rem, 2.5svh, 1.75rem);
+  font-size: clamp(3rem, 11vw, 7rem);
+  font-weight: 400;
+  line-height: 1;
+}
+.service-intro .prose { max-width: 42rem; margin-inline: auto; }
+.service-intro .page-hero__buttons { justify-content: center; margin-top: 1.5rem; }
