@@ -2110,6 +2110,19 @@ cite {
   padding-top: clamp(1rem, 3svh, 2rem);
 }
 
+/* A closing line and buttons, one under the other, at the end of a chapter. */
+.chapter__next {
+  margin: 1.5rem 0 1rem;
+  font-size: var(--nav-size);
+  line-height: 1.1;
+}
+
+.chapter__links {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+}
+
 /* A pulled-out quote under a chapter heading. */
 .chapter__quote {
   margin: 1.25em 0 0;
