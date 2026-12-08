@@ -3057,3 +3057,55 @@ cite {
 }
 .service-intro .prose { max-width: 42rem; margin-inline: auto; }
 .service-intro .page-hero__buttons { justify-content: center; margin-top: 1.5rem; }
+
+/* Photo under a service heading (Media page). */
+.service-intro__photo {
+  margin: clamp(2rem, 5svh, 3rem) auto 0;
+  max-width: 26rem;
+}
+.service-intro__photo img { display: block; width: 100%; height: auto; }
+
+/* Media page: Podcasts and News articles open and close when tapped,
+   with a large heading and an arrow that flips when open. */
+.dropdown {
+  padding: clamp(1.5rem, 4svh, 2.5rem) var(--pad);
+}
+.dropdown__item {
+  border-top: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+}
+.dropdown__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1.25rem, 3svh, 2rem) 0;
+  list-style: none;
+  cursor: pointer;
+}
+.dropdown__item summary::-webkit-details-marker { display: none; }
+.dropdown__item summary::after {
+  content: "";
+  flex: none;
+  width: clamp(1.25rem, 4vw, 2.5rem);
+  height: clamp(1.25rem, 4vw, 2.5rem);
+  border-right: 5px solid var(--ink);
+  border-bottom: 5px solid var(--ink);
+  rotate: 45deg;
+  translate: 0 -25%;
+  transition: rotate 0.3s ease, translate 0.3s ease;
+}
+.dropdown__item[open] summary::after { rotate: 225deg; translate: 0 25%; }
+.dropdown__item summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.dropdown__title {
+  margin: 0;
+  font-size: clamp(3rem, 11vw, 7rem);
+  font-weight: 400;
+  line-height: 1;
+}
+.dropdown__body { padding: 0 0 clamp(1.5rem, 4svh, 2.5rem); }
+.dropdown__body.cards, .dropdown__body .page-hero { padding-inline: 0; background: none; }
+@media (prefers-reduced-motion: reduce) {
+  .dropdown__item summary::after { transition: none; }
+}
+.dropdown__body .page-hero__title { font-size: clamp(2.5rem, 7vw, 5rem); }
