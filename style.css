@@ -1243,7 +1243,9 @@ cite {
 }
 
 .contact__field label {
-  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  line-height: 1.1;
+  text-align: left;   /* each label sits at the left, just above its box */
 }
 
 /* Typed text isn't forced to capitals, so emails and messages read as written. */
