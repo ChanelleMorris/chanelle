@@ -1248,7 +1248,7 @@ cite {
   padding: 0.55em 0.75em;
   border: 1px solid rgb(26 20 22 / 0.45);
   border-radius: 0;
-  background: rgb(255 255 255 / 0.22);
+  background: var(--field-colour);
   color: var(--ink);
   font: inherit;
   font-size: clamp(1.125rem, 1.4vw, 1.375rem);
@@ -1271,7 +1271,7 @@ cite {
   padding: 0.55em 2.5em 0.55em 0.75em;
   border: 1px solid rgb(26 20 22 / 0.45);
   border-radius: 0;
-  background: rgb(255 255 255 / 0.22);
+  background: var(--field-colour);
   color: var(--ink);
   font: inherit;
   font-size: clamp(1.125rem, 1.4vw, 1.375rem);
@@ -1456,8 +1456,12 @@ cite {
 }
 
 .contact__form {
+  /* Its own panel: cream, with light green boxes and the button inside. */
+  --field-colour: color-mix(in oklab, var(--green) 40%, #FFFFFF);
   width: min(100%, 44rem);
   justify-items: center;
+  padding: clamp(1.5rem, 5vw, 3rem) clamp(1.25rem, 4vw, 2.75rem);
+  background: var(--off-white);
 }
 
 .contact__row,
