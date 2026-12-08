@@ -2089,6 +2089,10 @@ cite {
   height: auto;
 }
 
+.story-photo--wide {
+  width: min(100%, 30rem);
+}
+
 /* A placeholder where a photo will go: a 2:3 box with a dashed pink edge. */
 .photo-slot {
   display: grid;
