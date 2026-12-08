@@ -3335,3 +3335,28 @@ cite {
   white-space: nowrap;
   overflow-wrap: normal;
 }
+
+/* Speaking: every heading section sits close to the one before it. */
+.page--speaker .panels { padding-top: clamp(1rem, 3svh, 2rem); }
+
+/* Dashed space waiting for Chanelle's bio. */
+.text-slot {
+  display: grid;
+  place-items: center;
+  min-height: 8rem;
+  padding: 1.5rem;
+  border: 3px dashed #9774C6;
+  border-radius: 1.25rem;
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  text-align: center;
+}
+
+/* As seen at: the logos on a light rounded panel so every colour stays clear. */
+.logos--seen-at {
+  display: block;
+  min-height: 0;
+  padding: clamp(1.5rem, 4svh, 2.5rem) clamp(1rem, 3vw, 2rem);
+  background: var(--off-white);
+  border-radius: 1.25rem;
+}
+.page--speaker main > section.panels--seen-at .logos { background: var(--off-white); }
