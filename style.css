@@ -1461,12 +1461,12 @@ cite {
 }
 
 .contact__form {
-  /* Its own panel: light green, with page-green boxes and the button inside. */
+  /* Its own panel: yellow, with green boxes and a green button inside. */
   --field-colour: var(--green);   /* the page green */
   width: min(100%, 44rem);
   justify-items: center;
   padding: clamp(1.5rem, 5vw, 3rem) clamp(1.25rem, 4vw, 2.75rem);
-  background: color-mix(in oklab, var(--green) 55%, #FFFFFF);   /* light green */
+  background: var(--yellow);
 }
 
 .contact__row,
@@ -1483,6 +1483,16 @@ cite {
 
 .contact__error:not(:empty) {
   margin-inline: auto;
+}
+
+.contact__form .contact__submit {
+  background: var(--green);
+  color: var(--ink);
+}
+
+.contact__form .contact__submit:hover,
+.contact__form .contact__submit:focus-visible {
+  background: var(--off-white);
 }
 
 .contact__submit {
