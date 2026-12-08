@@ -2114,6 +2114,11 @@ cite {
   text-align: center;
 }
 
+/* A statement that runs straight into the next section. */
+.statement--lead-in {
+  padding-bottom: clamp(1rem, 3svh, 2rem);
+}
+
 /* A statement that follows straight on from the section above. */
 .statement--follows {
   padding-top: clamp(1.5rem, 4svh, 2.5rem);
