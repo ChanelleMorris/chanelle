@@ -205,6 +205,11 @@ cite {
    that page's colour (set by each page's section rule); its title stands out
    in another theme colour. */
 .page--about .contact-cta .page-hero__title   { color: var(--pink); }
+.page--about .contact-cta {   /* close to the story above */
+  min-height: 0;
+  align-items: start;
+  padding-top: clamp(1.5rem, 4svh, 2.5rem);
+}
 .page--speaker .contact-cta .page-hero__title { color: var(--purple); }
 .page--media .contact-cta .page-hero__title   { color: var(--yellow); }
 
@@ -1722,7 +1727,7 @@ cite {
    black. */
 .page--about main :is(
   .page-hero__label, .page-hero__title,
-  .story-start__title,
+  .story-start__title, .story-quote,
   .chapter__label, .chapter__title, .chapter__quote,
   .statement__label, .statement__quote, .statement__title,
   .cta-band__title
@@ -2129,16 +2134,27 @@ cite {
 
 /* A closing line and buttons, one under the other, at the end of a chapter. */
 .chapter__next {
-  margin: 1.5rem 0 1rem;
+  margin: clamp(2rem, 5svh, 3rem) 0 1rem;
   text-align: center;
   font-size: var(--nav-size);
   line-height: 1.1;
 }
 
 .chapter__links {
-  display: grid;
-  justify-items: center;
-  gap: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 1.5rem;   /* side by side, wrapping only on very narrow screens */
+}
+
+/* A short pink quote from her story, centred beside a photo. */
+.story-quote {
+  max-width: 26ch;
+  margin: clamp(1.5rem, 4svh, 2.5rem) auto 0;
+  font-size: clamp(1.6rem, 2.8vw, 2.6rem);
+  line-height: 1.05;
+  text-align: center;
+  text-wrap: balance;
 }
 
 /* A pulled-out quote under a chapter heading. */
