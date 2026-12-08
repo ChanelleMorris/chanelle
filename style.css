@@ -2188,6 +2188,15 @@ cite {
   text-wrap: balance;
 }
 
+/* A quote set on its own lines, one per span. */
+.story-quote--lines {
+  max-width: none;
+}
+
+.story-quote--lines span {
+  display: block;
+}
+
 /* A pulled-out quote under a chapter heading. */
 .chapter__quote {
   margin: 1.25em 0 0;
