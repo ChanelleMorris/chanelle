@@ -742,7 +742,7 @@ cite {
 
 .services__title {
   margin: 0;
-  color: #A383CE;   /* one shade deeper than --purple, like the Home link */
+  color: #9774C6;   /* one shade deeper than the Home link, matching the Speaking page headings */
   /* Big, with room to spare: SPEAKER/MC is about 3.4em wide. */
   font-size: min(calc(var(--nav-size) * 5), 7.5vw);
   font-weight: 400;
