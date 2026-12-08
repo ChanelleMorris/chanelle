@@ -1723,7 +1723,7 @@ cite {
 .page--about main :is(
   .page-hero__label, .page-hero__title,
   .story-start__title,
-  .chapter__label, .chapter__title,
+  .chapter__label, .chapter__title, .chapter__quote,
   .statement__label, .statement__quote, .statement__title,
   .cta-band__title
 ) {
@@ -2072,6 +2072,17 @@ cite {
   padding-top: clamp(1rem, 3svh, 2rem);
 }
 
+/* A pulled-out quote under a chapter heading. */
+.chapter__quote {
+  margin: 0 0 1.25em;
+  font-size: clamp(1.6rem, 2.6vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.chapter__quote p {
+  margin: 0;
+}
+
 .chapter__title {
   margin: 0 0 0.6em;
   font-size: clamp(2.5rem, 4.8vw, 5rem);
@@ -2095,6 +2106,11 @@ cite {
   padding: clamp(4rem, 14svh, 9rem) var(--pad);
   background: var(--page-colour);
   text-align: center;
+}
+
+/* A statement that follows straight on from the section above. */
+.statement--follows {
+  padding-top: clamp(1.5rem, 4svh, 2.5rem);
 }
 
 .statement__quote {
