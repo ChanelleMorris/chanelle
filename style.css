@@ -1466,7 +1466,7 @@ cite {
   width: min(100%, 44rem);
   justify-items: center;
   padding: clamp(1.5rem, 5vw, 3rem) clamp(1.25rem, 4vw, 2.75rem);
-  background: color-mix(in oklab, var(--green) 40%, #FFFFFF);   /* light green */
+  background: color-mix(in oklab, var(--green) 55%, #FFFFFF);   /* light green */
 }
 
 .contact__row,
