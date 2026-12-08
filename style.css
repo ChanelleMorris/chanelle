@@ -3291,3 +3291,11 @@ cite {
   margin-inline: calc(var(--pad) * -1);
 }
 .page-hero--stack { align-content: start; min-height: 0; }
+
+/* "Services": a big heading above the clickable boxes. */
+.panels__heading {
+  margin: 0 0 clamp(0.5rem, 2svh, 1.25rem);
+  font-size: min(14vw, 22svh);
+  font-weight: 400;
+  line-height: 1;
+}
