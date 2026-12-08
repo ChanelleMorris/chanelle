@@ -1037,6 +1037,7 @@ cite {
   display: grid;
   place-items: center;
   min-width: 0;
+  overflow-wrap: anywhere;   /* never runs under the arrow on narrow phones */
 }
 
 /* Each logo links to its organisation (new tab). The link fills the whole
@@ -1459,6 +1460,7 @@ cite {
   justify-items: center;
   grid-template-columns: minmax(0, 1fr);   /* never wider than the screen */
   min-width: 0;
+  overflow-wrap: anywhere;   /* never runs under the arrow on narrow phones */
   max-width: 100%;
 }
 
@@ -3110,3 +3112,88 @@ cite {
   .dropdown__item summary::after { transition: none; }
 }
 .dropdown__body .page-hero__title { font-size: clamp(2.5rem, 7vw, 5rem); }
+
+/* --- Speaker/MC page: big boxes that open to show everything underneath --- */
+.panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.25rem, 3svh, 2rem);
+  padding: clamp(3rem, 8svh, 5rem) var(--pad);
+}
+.panel {
+  border: 3px solid var(--ink);
+  scroll-margin-top: 5rem;
+}
+.panel__summary {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  padding: clamp(1.25rem, 3.5vw, 2.25rem);
+  background: var(--purple);
+  color: var(--ink);
+  list-style: none;
+  cursor: pointer;
+}
+.panel__summary::-webkit-details-marker { display: none; }
+.panel__summary:hover { background: #C3ACE0; }
+.panel__summary:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
+.panel__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(3.5rem, 10vw, 5.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--off-white);
+  border: 3px solid var(--ink);
+}
+.panel__icon svg {
+  width: 58%;
+  height: 58%;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.panel__title {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;   /* never runs under the arrow on narrow phones */
+  margin: 0;
+  font-size: clamp(2.5rem, 8vw, 5.5rem);
+  font-weight: 400;
+  line-height: 0.95;
+}
+/* The arrow: points down when closed and flips up when open. */
+.panel__summary::after {
+  content: "";
+  flex: none;
+  width: clamp(1.1rem, 3vw, 2rem);
+  height: clamp(1.1rem, 3vw, 2rem);
+  margin-right: 0.5rem;
+  border-right: 5px solid var(--ink);
+  border-bottom: 5px solid var(--ink);
+  rotate: 45deg;
+  translate: 0 -25%;
+  transition: rotate 0.3s ease, translate 0.3s ease;
+}
+.panel[open] .panel__summary::after { rotate: 225deg; translate: 0 25%; }
+.panel[open] .panel__summary { border-bottom: 3px solid var(--ink); }
+
+.panel__body {
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+.panel__body .page-hero__buttons { margin-top: 1.5rem; }
+.panel__body .chapter,
+.panel__body .topics,
+.panel__body .cards {
+  padding: clamp(2rem, 6svh, 3.5rem) 0 0;
+  background: none;
+}
+.panel__body .chapter__photo.photo-slot { margin: 0 auto; }
+#portfolio .panel__body .cards { padding-top: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .panel__summary::after { transition: none; }
+}

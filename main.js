@@ -449,3 +449,20 @@ function enhanceSelect(select) {
   select.hidden = true;   // still part of the form, just not shown
   sync();
 }
+
+/* Open a dropdown when a link points straight to it (for example
+   what-i-do.html#mc-event-hosting), so visitors land on the right part. */
+(() => {
+  const openFromHash = () => {
+    if (!location.hash) return;
+    let target;
+    try { target = document.querySelector(location.hash); } catch (e) { return; }
+    const details = target && (target.tagName === 'DETAILS' ? target : target.closest('details'));
+    if (details && !details.open) {
+      details.open = true;
+      details.scrollIntoView({ block: 'start' });
+    }
+  };
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+})();
