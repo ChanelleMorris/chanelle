@@ -2075,6 +2075,19 @@ cite {
   bottom: 0;
 }
 
+/* A single photo centred under a chapter's text, the same size as a
+   placeholder box. */
+.story-photo {
+  width: min(100%, 24rem);
+  margin: clamp(1.5rem, 4svh, 2.5rem) auto 0;
+}
+
+.story-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* A placeholder where a photo will go: a 2:3 box with a dashed pink edge. */
 .photo-slot {
   display: grid;
