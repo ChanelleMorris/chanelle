@@ -2276,10 +2276,11 @@ cite {
   margin: 0;
 }
 
-.chapter__quote ul {
+.chapter__quote :is(ul, ol) {
   margin: 0.5em 0 0;
   padding-left: 1.1em;
 }
+.chapter__quote ol { padding-left: 1.4em; }
 
 .chapter__quote li {
   margin-bottom: 0.35em;
