@@ -1982,7 +1982,7 @@ cite {
 
 .story-start {
   /* Sits just under the photo above it, with a small gap. */
-  padding: clamp(0.5rem, 1.5svh, 1rem) var(--pad) clamp(3rem, 10svh, 6rem);
+  padding: clamp(0.5rem, 1.5svh, 1rem) var(--pad) clamp(1.5rem, 4svh, 2.5rem);
 }
 
 .story-start__title {
@@ -2053,6 +2053,12 @@ cite {
   gap: clamp(2rem, 6vw, 7rem);
   padding: clamp(3rem, 12svh, 8rem) var(--pad);
   background: var(--off-white);
+}
+
+/* A chapter that carries straight on from the section above, with only a
+   small gap (About: Growing up, under the eye photos). */
+.chapter--follows {
+  padding-top: clamp(1rem, 3svh, 2rem);
 }
 
 .chapter__title {
