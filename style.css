@@ -1923,16 +1923,6 @@ cite {
   text-wrap: balance;
 }
 
-/* The pun in the closing line: SEE in capitals in her handwriting font,
-   about as tall as the letters around it. */
-.pun {
-  font-family: var(--font-signature);
-  font-size: 1.05em;
-  line-height: 0;
-  text-transform: uppercase;
-  padding-inline: 0.08em;
-}
-
 .contact-cta__email {
   font-size: clamp(1.5rem, 2.6vw, 2.25rem);
   line-height: 1;
