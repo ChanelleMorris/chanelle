@@ -2044,6 +2044,38 @@ cite {
   background: var(--off-white);
 }
 
+/* Two photos laid over each other like prints: the first top left, the second
+   bottom right, overlapping at the corner. A cream border keeps them apart. */
+.photo-pair {
+  position: relative;
+  width: min(100%, 40rem);
+  aspect-ratio: 1 / 1.15;
+  margin: clamp(1.5rem, 4svh, 2.5rem) auto 0;
+}
+
+.photo-pair__photo {
+  position: absolute;
+  width: 62%;
+  margin: 0;
+  border: clamp(5px, 1vw, 8px) solid var(--off-white);
+}
+
+.photo-pair__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.photo-pair__photo--first {
+  top: 0;
+  left: 0;
+}
+
+.photo-pair__photo--second {
+  right: 0;
+  bottom: 0;
+}
+
 /* A placeholder where a photo will go: a 2:3 box with a dashed pink edge. */
 .photo-slot {
   display: grid;
