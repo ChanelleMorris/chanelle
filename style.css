@@ -3313,7 +3313,7 @@ cite {
 /* Speaking: centred heading at the top, the photo, then the centred line. */
 .page-hero--stack { padding-top: clamp(2rem, 6svh, 4rem); padding-bottom: clamp(1rem, 3svh, 2rem); }
 .page-hero__title--centred { margin: 0; text-align: left; }
-.page-hero__intro--centred { margin: 0 auto; max-width: 46rem; text-align: center; }
+.page-hero__intro--centred { margin: 0; max-width: 46rem; text-align: left; }
 .page--speaker .panels:not(.panels--portfolio) { padding-top: clamp(1rem, 3svh, 2rem); }
 .panels__buttons { display: flex; justify-content: center; margin-top: clamp(0.5rem, 2svh, 1.25rem); }
 .page-hero__intro--centred { font-size: clamp(1.2rem, 2vw, 1.75rem); }
