@@ -2056,6 +2056,11 @@ cite {
   font-size: var(--nav-size);
 }
 
+/* A chapter that runs straight into the next one, with only a small gap. */
+.chapter--lead-in {
+  padding-bottom: clamp(1rem, 3svh, 2rem);
+}
+
 /* A chapter with no photo: the text takes the full width. */
 .chapter--text-only {
   grid-template-columns: minmax(0, 1fr);
