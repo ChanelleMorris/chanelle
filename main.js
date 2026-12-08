@@ -62,6 +62,7 @@ function initContactForm() {
   const checks = {
     name: (value) => (value.length >= 2 ? '' : 'Please enter your full name.'),
     email: (value) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value) ? '' : 'Please enter a valid email address.'),
+    enquiry: (value) => (value ? '' : 'Please choose a reason for your enquiry.'),
     message: (value) => {
       if (!value) return 'Please write your message.';
       if (value.length < MIN_CHARS) {
@@ -144,7 +145,9 @@ function initContactForm() {
     }
     if (invalid.length) {
       invalid.forEach(shake);
-      invalid[0].focus();
+      // The reason list is shown as a custom dropdown; focus that instead.
+      const first = invalid[0];
+      (first.hidden ? document.getElementById(`${first.id}-button`) : first).focus();
       contactStatus.textContent = invalid.length === 1
         ? 'Almost there. Please fix the highlighted field.'
         : 'Almost there. Please fix the highlighted fields.';
@@ -196,6 +199,13 @@ function initContactForm() {
   });
 
   enhanceSelect(contactFields['enquiry']);
+
+  // Picking a reason clears its error straight away.
+  contactFields['enquiry'].addEventListener('change', () => {
+    if (contactFields['enquiry'].getAttribute('aria-invalid') === 'true') {
+      showError(contactFields['enquiry'], checks.enquiry(contactFields['enquiry'].value));
+    }
+  });
 
   // Links like contact.html?enquiry=speaking pre-select the enquiry type.
   const ENQUIRY_LINKS = {
@@ -324,15 +334,21 @@ function enhanceSelect(select) {
   list.setAttribute('aria-labelledby', label.id);
   list.hidden = true;
 
-  const items = options.map((option, i) => {
+  // A disabled option with no value (e.g. "Please choose an option") is only
+  // shown on the button until a choice is made; it isn't in the list.
+  const isPlaceholder = (option) => option.disabled && option.value === '';
+  const choices = options.map((option, i) => ({ option, i })).filter(({ option }) => !isPlaceholder(option));
+  const items = choices.map(({ option, i }) => {
     const item = document.createElement('li');
     item.id = `${select.id}-option-${i}`;
     item.className = 'select__option';
     item.setAttribute('role', 'option');
     item.textContent = option.textContent;
+    item.dataset.index = String(i);
     list.append(item);
     return item;
   });
+  const itemFor = (optionIndex) => Math.max(0, items.findIndex((item) => Number(item.dataset.index) === optionIndex));
 
   let active = 0;
   const isOpen = () => !list.hidden;
@@ -340,7 +356,8 @@ function enhanceSelect(select) {
   // Show the <select>'s current choice on the button and in the list.
   function sync() {
     button.textContent = options[select.selectedIndex].textContent;
-    items.forEach((item, i) => item.setAttribute('aria-selected', String(i === select.selectedIndex)));
+    button.classList.toggle('is-placeholder', isPlaceholder(options[select.selectedIndex]));
+    items.forEach((item) => item.setAttribute('aria-selected', String(Number(item.dataset.index) === select.selectedIndex)));
   }
 
   function setActive(index) {
@@ -352,7 +369,7 @@ function enhanceSelect(select) {
   function open() {
     list.hidden = false;
     button.setAttribute('aria-expanded', 'true');
-    setActive(select.selectedIndex);
+    setActive(itemFor(select.selectedIndex));
   }
 
   function close() {
@@ -361,7 +378,8 @@ function enhanceSelect(select) {
     button.removeAttribute('aria-activedescendant');
   }
 
-  function choose(index) {
+  function choose(itemIndex) {
+    const index = Number(items[itemIndex].dataset.index);
     if (select.selectedIndex !== index) {
       select.selectedIndex = index;
       select.dispatchEvent(new Event('change'));

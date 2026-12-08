@@ -14,9 +14,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Mrs+Saint+Delafield&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261208155251">
+  <link rel="stylesheet" href="style.css?v=20261208155947">
 
-  <script src="main.js?v=20261208155251" defer></script>
+  <script src="main.js?v=20261208155947" defer></script>
 </head>
 <body class="page page--contact">
   <header class="site-header">
@@ -83,7 +83,8 @@
 
         <div class="contact__field">
           <label for="contact-enquiry">Reason for enquiry</label>
-          <select id="contact-enquiry" name="enquiry">
+          <select id="contact-enquiry" name="enquiry" aria-describedby="contact-enquiry-error">
+            <option value="" disabled selected>Please choose an option</option>
             <option>Speaking</option>
             <option>Workshops</option>
             <option>MC &amp; event hosting</option>
@@ -93,6 +94,7 @@
             <option>Media opportunity</option>
             <option>Something else</option>
           </select>
+          <p class="contact__error" id="contact-enquiry-error"></p>
         </div>
 
         <div class="contact__field">
