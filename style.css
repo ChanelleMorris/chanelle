@@ -2049,13 +2049,13 @@ cite {
 .photo-pair {
   position: relative;
   width: min(100%, 40rem);
-  aspect-ratio: 1 / 1.15;
+  aspect-ratio: 1 / 1.45;   /* tall enough that only the corners overlap */
   margin: clamp(1.5rem, 4svh, 2.5rem) auto 0;
 }
 
 .photo-pair__photo {
   position: absolute;
-  width: 62%;
+  width: 60%;
   margin: 0;
 }
 
