@@ -3318,3 +3318,7 @@ cite {
 .panels__buttons { display: flex; justify-content: center; margin-top: clamp(0.5rem, 2svh, 1.25rem); }
 .page-hero__intro--centred { font-size: clamp(1.2rem, 2vw, 1.75rem); }
 .page--speaker .panels--topics { padding-top: clamp(1rem, 3svh, 2rem); }
+
+/* Portfolio: one video per box. */
+.cards--single .cards__list { grid-template-columns: minmax(0, 1fr); max-width: 40rem; }
+.page--speaker .panels--portfolio { padding-top: clamp(1rem, 3svh, 2rem); }
