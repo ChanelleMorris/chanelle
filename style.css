@@ -3284,3 +3284,10 @@ cite {
 /* The quote's words in white; her signature stays black. */
 .hero__quote p { color: #FFFFFF; }
 .page-hero--stack > .page-hero__buttons { margin-top: 0; }
+
+/* Speaking: the stage photo runs edge to edge at the very top of the page. */
+.page-hero--stack { padding-top: 0; }
+.page-hero--stack > .page-hero__wide-photo {
+  margin-inline: calc(var(--pad) * -1);
+}
+.page-hero--stack { align-content: start; min-height: 0; }
