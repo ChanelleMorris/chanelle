@@ -2044,6 +2044,18 @@ cite {
   background: var(--off-white);
 }
 
+/* A placeholder where a photo will go: a 2:3 box with a dashed pink edge. */
+.photo-slot {
+  display: grid;
+  place-items: center;
+  width: min(100%, 24rem);
+  aspect-ratio: 2 / 3;
+  margin: clamp(1.5rem, 4svh, 2.5rem) auto 0;
+  border: 3px dashed var(--pink);
+  color: var(--pink);
+  font-size: var(--nav-size);
+}
+
 /* A chapter with no photo: the text takes the full width. */
 .chapter--text-only {
   grid-template-columns: minmax(0, 1fr);
