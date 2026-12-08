@@ -1171,6 +1171,11 @@ cite {
   overflow-wrap: anywhere;
 }
 
+/* The address itself a little smaller than "Send me an email" above it. */
+.contact__intro .contact__email a {
+  font-size: 0.72em;
+}
+
 .contact__intro .contact__or {
   margin-top: clamp(1.25rem, 3svh, 2rem);
   font-size: calc(var(--nav-size) * 1.6);   /* the same size as the email above */
@@ -1456,12 +1461,12 @@ cite {
 }
 
 .contact__form {
-  /* Its own panel: cream, with light green boxes and the button inside. */
-  --field-colour: color-mix(in oklab, var(--green) 40%, #FFFFFF);
+  /* Its own panel: light green, with page-green boxes and the button inside. */
+  --field-colour: var(--green);   /* the page green */
   width: min(100%, 44rem);
   justify-items: center;
   padding: clamp(1.5rem, 5vw, 3rem) clamp(1.25rem, 4vw, 2.75rem);
-  background: var(--off-white);
+  background: color-mix(in oklab, var(--green) 40%, #FFFFFF);   /* light green */
 }
 
 .contact__row,
