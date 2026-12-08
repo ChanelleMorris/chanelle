@@ -3327,3 +3327,11 @@ cite {
 .page--speaker .page-hero__title,
 .page--speaker .panels__heading,
 .page--speaker .contact-cta .page-hero__title { color: #9774C6; }   /* one shade deeper than the theme purple, for headings only */
+
+/* Every box heading the same size, small enough that the longest
+   ("Core beliefs and mindset") stays on one line on a phone. */
+.panel__title {
+  font-size: min(7.5vw, 4.5rem);
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
