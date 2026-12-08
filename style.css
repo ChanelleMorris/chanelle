@@ -205,10 +205,14 @@ cite {
    that page's colour (set by each page's section rule); its title stands out
    in another theme colour. */
 .page--about .contact-cta .page-hero__title   { color: var(--pink); }
-.page--about .contact-cta {   /* close to the story above */
+.page--about .contact-cta {   /* a comfortable gap below the story above */
   min-height: 0;
   align-items: start;
-  padding-top: clamp(1.5rem, 4svh, 2.5rem);
+  padding-top: clamp(3rem, 9svh, 5.5rem);
+}
+
+.page--about .contact-cta .page-hero__label {
+  color: var(--ink);
 }
 .page--speaker .contact-cta .page-hero__title { color: var(--purple); }
 .page--media .contact-cta .page-hero__title   { color: var(--yellow); }
