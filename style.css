@@ -3360,3 +3360,4 @@ cite {
   border-radius: 1.25rem;
 }
 .page--speaker main > section.panels--seen-at .logos { background: var(--off-white); }
+.panels__heading { scroll-margin-top: 5rem; }   /* not hidden under the top menu when linked to */
