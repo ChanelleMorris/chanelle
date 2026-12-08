@@ -1070,10 +1070,14 @@ cite {
 }
 
 /* Same style as the logos title: the hero name's stretched capitals. */
+.contact {
+  --contact-title-size: clamp(4.5rem, 10vw, 12rem);
+}
+
 .contact__title {
   margin: 0 0 0.35em;
   color: var(--yellow);
-  font-size: clamp(4.5rem, 10vw, 12rem);   /* CONTACT ME fills its column */
+  font-size: var(--contact-title-size);
   font-weight: 400;
   line-height: 1;
   text-box: trim-both cap alphabetic;
@@ -1089,7 +1093,8 @@ cite {
 }
 
 .contact__photo {
-  width: min(100%, 15rem);
+  /* As wide as CONTACT ME above it (about 3.2em in League Gothic). */
+  width: min(100%, calc(var(--contact-title-size) * 3.2));
   margin: 1.5rem 0 0;
   aspect-ratio: 2 / 3;
 }
@@ -1450,8 +1455,8 @@ cite {
     grid-template-columns: 1fr;
   }
 
-  .contact__title {
-    font-size: calc((100vw - 32px) / 3.6);
+  .contact {
+    --contact-title-size: calc((100vw - 32px) / 3.6);
   }
 }
 
