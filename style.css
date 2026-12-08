@@ -2112,13 +2112,14 @@ cite {
 /* A closing line and buttons, one under the other, at the end of a chapter. */
 .chapter__next {
   margin: 1.5rem 0 1rem;
+  text-align: center;
   font-size: var(--nav-size);
   line-height: 1.1;
 }
 
 .chapter__links {
   display: grid;
-  justify-items: start;
+  justify-items: center;
   gap: 0.75rem;
 }
 
