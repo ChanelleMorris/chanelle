@@ -478,6 +478,7 @@ cite {
 
 .menu .menu__cta {
   display: inline-block;
+  margin-top: 26px;   /* same clear space under the email's underline as under the button */
   font-size: calc(var(--nav-size) * 1.4);
   padding: 0.55em 1.4em;
 }
