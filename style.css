@@ -3272,11 +3272,11 @@ cite {
   font-size: min(9vw, 7.5rem);   /* fits one line on a phone in League Gothic */
   line-height: 1;
   white-space: nowrap;
-  color: var(--ink);
+  color: #FFFFFF;
   text-box: trim-both cap alphabetic;
   transform: scaleY(var(--hero-stretch, 1.15));
 }
 .hero__roles-dot {
   font-size: 0.6em;
-  color: var(--off-white);
+  color: var(--ink);
 }
