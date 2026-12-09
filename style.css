@@ -3633,3 +3633,7 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 /* Speaking: Speaker bio sits straight under the photo. */
 .page--speaker .page-hero--stack { padding-bottom: 0; }
 .page--speaker .panels--bio { padding-top: clamp(1.5rem, 4svh, 2.5rem); }
+
+/* Speaking: a photo at the end of a section, at its own shape. */
+.panels__figure { margin: clamp(1rem, 3svh, 2rem) auto 0; width: min(100%, 30rem); }
+.panels__figure img { display: block; width: 100%; height: auto; }
