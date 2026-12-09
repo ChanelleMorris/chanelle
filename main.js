@@ -466,3 +466,40 @@ function enhanceSelect(select) {
   openFromHash();
   window.addEventListener('hashchange', openFromHash);
 })();
+
+/* Home: size Chanelle's name so its widest line fills the same share of the
+   width as before, whatever the typeface's letter widths. */
+(() => {
+  const name = document.querySelector('.hero__name');
+  const stage = name && name.closest('.hero__stage');
+  if (!name || !stage) return;
+  const fit = () => {
+    stage.style.removeProperty('--hero-name-size');
+    const base = parseFloat(getComputedStyle(name).fontSize);
+    // Measure the words themselves, line by line, and take the widest line.
+    const lines = new Map();
+    name.querySelectorAll('span').forEach((span) => {
+      const range = document.createRange();
+      range.selectNodeContents(span);
+      const r = range.getBoundingClientRect();
+      const key = Math.round(r.top / 4);
+      const line = lines.get(key) || { left: Infinity, right: -Infinity };
+      line.left = Math.min(line.left, r.left);
+      line.right = Math.max(line.right, r.right);
+      lines.set(key, line);
+    });
+    let lineWidth = 0;
+    lines.forEach((l) => { lineWidth = Math.max(lineWidth, l.right - l.left); });
+    const pad = getComputedStyle(stage);
+    const available = stage.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
+    if (!base || !lineWidth || !available) return;
+    stage.style.setProperty('--hero-name-size', (base * (available * 0.83) / lineWidth).toFixed(2) + 'px');
+  };
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  let frame;
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(fit);
+  });
+})();

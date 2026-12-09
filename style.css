@@ -31,7 +31,8 @@
      stretched tall. The photo is a 2:3 portrait (height 1.5x its width). */
   --stage-top: clamp(2.5rem, 9svh, 6rem);   /* room above the stretched name */
   --photo-w: clamp(220px, min(28vw, 46svh), 440px);
-  --hero-name-size: calc((100vw - 2 * var(--pad)) / 6);   /* a little narrower than the full width */
+  --hero-name-size: calc((100vw - 2 * var(--pad)) / 7.8);   /* starting size; main.js fits the name to the width */
+  --name-stretch: 1.1;
   --hero-stretch: 1.35;
 }
 
@@ -41,7 +42,8 @@
   :root {
     --header-h: 48px;   /* Home and the hamburger are inset, so the header is taller */
     --photo-w: 60vw;
-    --hero-name-size: calc((100vw - 32px) / 3.3);   /* a little narrower than the full width */
+    --hero-name-size: calc((100vw - 32px) / 4.3);   /* starting size; main.js fits the name to the width */
+    --name-stretch: 1.08;
     --hero-stretch: 1.25;
   }
 }
@@ -532,7 +534,7 @@ cite {
    photo's bottom third hangs into the blue band (a third of a 2:3 photo's
    height is half its width). */
 .hero__stage {
-  --cap: calc(var(--hero-name-size) * 0.735);   /* the name's cap height */
+  --cap: calc(var(--hero-name-size) * 0.81);   /* the name's cap height (Oswald) */
 
   display: flex;
   flex-direction: column;
@@ -549,7 +551,7 @@ cite {
   text-align: center;
   text-box: trim-both cap alphabetic;
   white-space: nowrap;
-  transform: scaleY(var(--hero-stretch));
+  transform: scaleY(var(--name-stretch));
 }
 
 .hero__photo {
@@ -558,7 +560,7 @@ cite {
   width: var(--photo-w);
   aspect-ratio: 2 / 3;
   /* A small gap below the name, allowing for the letters' stretch below it. */
-  margin: calc(var(--name-overhang, var(--cap) * (var(--hero-stretch) - 1) / 2) + clamp(0.75rem, 2.5svh, 1.5rem)) 0 calc(var(--photo-w) * -0.5);
+  margin: calc(var(--name-overhang, var(--cap) * (var(--name-stretch) - 1) / 2) + clamp(0.75rem, 2.5svh, 1.5rem)) 0 calc(var(--photo-w) * -0.5);
 }
 
 .hero__photo img {
@@ -3361,3 +3363,10 @@ cite {
 }
 .page--speaker main > section.panels--seen-at .logos { background: var(--off-white); }
 .panels__heading { scroll-margin-top: 5rem; }   /* not hidden under the top menu when linked to */
+
+/* Home: Chanelle's name in Oswald, a clearer, more open typeface than the
+   narrow headline font, with only a light stretch so the letters stay true. */
+.hero__name {
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-weight: 600;
+}
