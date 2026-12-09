@@ -3819,3 +3819,22 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 @media (min-width: 701px) {
   .bubbles { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 64rem; }   /* eight circles: two even rows */
 }
+
+/* Speaking: the audiences as a simple list of purple pills. */
+.audience-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.6rem, 1.5vw, 1rem);
+  margin: clamp(0.75rem, 2svh, 1.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.audience-list li {
+  padding: 0.7em 1.3em;
+  border-radius: 999px;
+  background: var(--purple);
+  color: var(--ink);
+  font-size: clamp(1.05rem, 1.8vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
