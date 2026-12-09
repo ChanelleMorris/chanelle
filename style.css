@@ -3593,3 +3593,43 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 /* Speaking: the speaker bio, easy to read. */
 .bio { max-width: 46rem; font-size: clamp(1.05rem, 1.5vw, 1.3rem); line-height: 1.55; }
 .bio p { margin: 0 0 1em; }
+
+/* About: My greatest discovery */
+.statement__label { font-weight: 700; }
+.statement__quote { font-size: clamp(1.75rem, 4vw, 3.75rem); line-height: 1.15; }
+
+/* About: To change your life, with bold numbers and smaller steps. */
+.chapter__quote > p { font-weight: 700; }
+.chapter__quote ol { font-size: 0.62em; line-height: 1.35; }
+.chapter__quote li::marker { font-weight: 700; }
+
+/* About: "I started achieving everything / I thought was impossible for me." on two lines. */
+.story-quote--lines { font-size: min(calc((100vw - 2 * var(--pad)) / 16), 2.4rem); line-height: 1.2; }
+.story-quote--lines span { white-space: nowrap; }
+
+/* About: Public speaking and Social media as two square pink tiles, side by side. */
+.chapter__links:has(.button--tile) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 13rem));
+  justify-content: center;
+  gap: clamp(1rem, 4vw, 2rem);
+}
+.button--tile {
+  display: grid;
+  place-content: center;
+  aspect-ratio: 1;
+  padding: 1rem;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  line-height: 1.15;
+  text-align: center;
+}
+.button--tile span { display: block; }
+
+/* Get in touch: the social links a little bigger, still on one line. */
+.contact-cta__follow { font-size: clamp(0.8rem, 1.6vw, 1.4rem); }
+@media (max-width: 700px) {
+  .contact-cta__follow { font-size: clamp(0.85rem, 3.8vw, 1.15rem); }
+}
+/* Speaking: Speaker bio sits straight under the photo. */
+.page--speaker .page-hero--stack { padding-bottom: 0; }
+.page--speaker .panels--bio { padding-top: clamp(1.5rem, 4svh, 2.5rem); }
