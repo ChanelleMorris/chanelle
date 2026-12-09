@@ -4064,3 +4064,6 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .media-pair--hero { max-width: 44rem; }
 .page-hero--media .page-hero__intro { font-size: clamp(1.1rem, 1.6vw, 1.5rem); line-height: 1.4; }
 .page--media .page-hero--media .page-hero__intro p { font-size: clamp(1.1rem, 1.6vw, 1.5rem); line-height: 1.4; }
+/* Media: Services a little closer under the top photos. */
+.page--media .page-hero--media { padding-bottom: clamp(1rem, 3svh, 2rem); }
+.page--media .panels[aria-labelledby="services-title"] { padding-top: clamp(1rem, 3svh, 2rem); }
