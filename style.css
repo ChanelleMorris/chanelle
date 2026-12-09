@@ -3683,3 +3683,4 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .panel__close:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .panel__summary { scroll-margin-top: 5rem; }
 .page--speaker .panels[aria-labelledby="services-title"] { padding-bottom: clamp(1.25rem, 3.5svh, 2.25rem); }   /* Topics sits a little closer */
+.page--speaker .panels:not(.panels--seen-at):not(.panels--bio) { padding-bottom: clamp(1.25rem, 3.5svh, 2.25rem); }   /* even, smaller gaps between sections */
