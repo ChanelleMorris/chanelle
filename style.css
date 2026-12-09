@@ -3639,3 +3639,4 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .panels__figure img { display: block; width: 100%; height: auto; }
 .page--speaker .panels--bio { padding-top: clamp(2.75rem, 7svh, 4.5rem); }   /* more room under the stage photo */
 .page--speaker .panels--bio { padding-top: clamp(4rem, 10svh, 6.5rem); }   /* extra room under the stage photo */
+.page--speaker .panels--bio { padding-bottom: clamp(1rem, 3svh, 2rem); }   /* Services sits closer under the bio photo */
