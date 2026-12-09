@@ -4009,3 +4009,14 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 }
 .media-pair figure { margin: 0; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 0.75rem; }
 .media-pair img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+
+/* Menu: even spacing between the email, the button and the social links;
+   the social links on one line, underlined so they read as links. */
+.menu .menu__cta { margin-top: 4px; white-space: nowrap; }
+.menu__social {
+  flex-wrap: nowrap;
+  justify-content: center;
+  column-gap: 0.75em;
+  font-size: min(3.4vw, 1.15rem);
+}
+.menu__social a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
