@@ -526,3 +526,78 @@ function enhanceSelect(select) {
     body.appendChild(close);
   });
 })();
+
+/* Topics tiles and Audience circles: tapping one shows its description in a
+   panel that opens just below that row. The tiles themselves never move, and
+   tapping another tile swaps the description. Close hides it again. */
+(() => {
+  document.querySelectorAll('.tiles, .bubbles').forEach((grid) => {
+    const items = [...grid.querySelectorAll(':scope > details.panel')];
+    if (!items.length) return;
+    const detail = document.createElement('div');
+    detail.className = 'tiles__detail';
+    detail.id = (grid.closest('section') || grid).getAttribute('aria-labelledby') + '-detail';
+    detail.setAttribute('role', 'region');
+    detail.hidden = true;
+    let active = null;
+
+    const place = () => {
+      if (!active) return;
+      const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length || 1;
+      const idx = items.indexOf(active);
+      const rowEnd = Math.min(items.length - 1, Math.floor(idx / cols) * cols + cols - 1);
+      items[rowEnd].after(detail);
+    };
+
+    const close = (focusTile) => {
+      if (!active) return;
+      const was = active;
+      was.classList.remove('is-active');
+      was.querySelector('summary').setAttribute('aria-expanded', 'false');
+      active = null;
+      detail.hidden = true;
+      if (focusTile) was.querySelector('summary').focus();
+    };
+
+    const open = (item) => {
+      if (active === item) { close(true); return; }
+      if (active) {
+        active.classList.remove('is-active');
+        active.querySelector('summary').setAttribute('aria-expanded', 'false');
+      }
+      active = item;
+      item.classList.add('is-active');
+      item.querySelector('summary').setAttribute('aria-expanded', 'true');
+      const title = item.querySelector('.panel__title').textContent.trim();
+      const text = item.querySelector('.panel__intro');
+      detail.innerHTML = '';
+      const h = document.createElement('p');
+      h.className = 'tiles__detail-title';
+      h.textContent = title;
+      detail.setAttribute('aria-label', title);
+      detail.append(h);
+      if (text) detail.append(text.cloneNode(true));
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'panel__close';
+      btn.setAttribute('aria-label', 'Close ' + title);
+      btn.innerHTML = 'Close <span aria-hidden="true">✕</span>';
+      btn.addEventListener('click', () => close(true));
+      detail.append(btn);
+      detail.hidden = false;
+      place();
+    };
+
+    items.forEach((item) => {
+      const summary = item.querySelector('summary');
+      summary.setAttribute('aria-expanded', 'false');
+      summary.setAttribute('aria-controls', detail.id);
+      summary.addEventListener('click', (e) => { e.preventDefault(); open(item); });
+      // A link straight to a tile (for example #topic-mindset) shows it too.
+      item.addEventListener('toggle', () => { if (item.open) { item.open = false; if (active !== item) open(item); } });
+    });
+
+    let frame;
+    window.addEventListener('resize', () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(place); });
+  });
+})();
