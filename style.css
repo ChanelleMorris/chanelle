@@ -3997,3 +3997,15 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .page--media .site-nav a[href="index.html"],
 .page--media-service .site-nav a[href="index.html"] { color: #CF4593; }
 .page--contact .site-nav a[href="index.html"]       { color: #74A052; }
+
+/* Media: two photos side by side, the same height so they line up. */
+.media-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.6rem, 1.5vw, 1rem);
+  max-width: 48rem;
+  margin: clamp(1rem, 3svh, 2rem) auto 0;
+  width: 100%;
+}
+.media-pair figure { margin: 0; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 0.75rem; }
+.media-pair img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
