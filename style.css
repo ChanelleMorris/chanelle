@@ -14,7 +14,7 @@
   --green: #8BB36B;
   --purple: #B194D6;   /* only on the home page: Home, the quote band and Home in the menu */
 
-  --font: "League Gothic", "Arial Narrow", sans-serif;   /* the one typeface, used everywhere... */
+  --font: Arial, "Helvetica Neue", Helvetica, sans-serif;   /* the one typeface, used everywhere... */
   --font-signature: "Mrs Saint Delafield", cursive;        /* ...except her signature */
 
   /* Nav text size, reused for small labels. The fixed header is a touch taller,
@@ -72,7 +72,6 @@ body {
   background: var(--off-white);
   color: var(--ink);
   font-family: var(--font);
-  text-transform: uppercase;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -3372,7 +3371,6 @@ cite {
 }
 
 /* Home page: every word in Arial, for easy reading (her signature stays a script). */
-.page--home { --font: Arial, "Helvetica Neue", Helvetica, sans-serif; }
 
 /* Arial is about twice as wide as the headline font, so the home page's
    full-width text is resized to fit the same space. */
@@ -3380,21 +3378,100 @@ cite {
   font-size: min(calc((100vw - 2 * var(--pad)) * 0.92 / 16.5), 7.5rem);
 }
 @media (min-width: 701px) {
-  .page--home {
+  :root {
     --header-nav-size: calc(var(--nav-size) * 1.7);
     --header-h: calc(var(--header-nav-size) * 0.716);
   }
 }
-.page--home .menu__link { font-size: min((100vw - 32px) / 5.8, 11svh); }
-.page--home .menu__email { font-size: min(8.2vw, 6svh); }
+.menu__link { font-size: min((100vw - 32px) / 5.8, 11svh); }
+.menu__email { font-size: min(8.2vw, 6svh); }
 @media (max-width: 700px) {
   .page--home .about__title { font-size: calc((100vw - 32px) / 4.4); }
 }
 /* Social links in the menu: wrap onto two lines instead of running off a phone. */
-.page--home .menu__social {
+.menu__social {
   flex-wrap: wrap;
   justify-content: center;
   column-gap: 1.25rem;
   font-size: 1.2rem;
 }
 .page--home .logos__title { font-size: min(10vw, 11rem); }   /* "Collaborations" fits a phone in Arial */
+
+
+/* ==========================================================================
+   Arial across the whole site
+   Headings, menus and buttons stay in capitals; everything else reads in
+   normal sentence case. Sizes are set so nothing runs off a phone.
+   ========================================================================== */
+
+h1, h2, h3, h4,
+.site-nav, .menu__link, .button, button,
+.page-hero__label, .chapter__label, .statement__label, .about__label,
+.card__type, .logos__wordmark, .site-footer__heading {
+  text-transform: uppercase;
+}
+/* Drop-down names read in normal case. */
+.services__item summary, .panel__title { text-transform: none; }
+
+/* Home: Speaker • Creator • Advocate a touch bigger, still on one line;
+   the quote smaller than it, in normal case. */
+.hero__band { --roles-size: min(calc((100vw - 2 * var(--pad)) * 0.97 / 16.5), 8rem); }
+.page--home .hero__roles { font-size: var(--roles-size); }
+.hero__quote { font-size: min(calc(var(--roles-size) * 0.8), 2.5rem); line-height: 1.25; max-width: 34ch; }
+
+/* Home: Severe vision loss a little smaller, one word per line. */
+.page--home .about__title { font-size: clamp(4.5rem, 11vw, 11rem); }
+@media (max-width: 700px) {
+  .page--home .about__title { font-size: calc((100vw - 32px) / 5.2); }
+}
+
+/* Home: the Speaking and Media headings the same size, and fitting a phone. */
+.services__title, .home-media__title { font-size: min(calc(var(--nav-size) * 4), 7vw); }
+@media (max-width: 700px) {
+  .services__title, .home-media__title { font-size: calc((100vw - 32px) / 6.2); }
+}
+/* Home drop-downs: smaller than the headings, one line each where possible. */
+.services__item summary,
+.services__item summary span { font-size: min(calc((100vw - 2 * var(--pad) - 2.5rem) / 11.5), 3rem); }
+@media (max-width: 700px) {
+  .services__item summary { font-size: calc((100vw - 32px - 2.5rem) / 11.5); }
+}
+.services__text { font-size: clamp(1.1rem, 1.8vw, 1.6rem); line-height: 1.35; }
+
+/* Collaborations: a little smaller, and bold so it reads as a heading. */
+.logos__title { font-size: min(7vw, 6rem); font-weight: 700; }
+.page--home .logos__title { font-size: min(7vw, 6rem); }
+
+/* Get in touch: smaller, with space before Work with me. */
+.contact-cta .page-hero__title { font-size: min(9vw, 18svh); }
+.contact-cta .page-hero__label { margin-top: clamp(1.25rem, 3svh, 2rem); }
+.contact-cta__statement { font-size: clamp(1.4rem, 2.6vw, 2.4rem); line-height: 1.15; }
+.contact-cta__email { font-size: clamp(1.1rem, 1.9vw, 1.6rem); }
+.contact-cta__side .button { font-size: calc(var(--nav-size) * 1.15); }
+.contact-cta__follow { flex-wrap: nowrap; gap: 0 clamp(0.6rem, 2.5vw, 1.25rem); font-size: clamp(0.85rem, 3.3vw, 1.25rem); }
+
+/* Footer: everything a little smaller. */
+.site-footer__statement { font-size: clamp(2.25rem, 6vw, 6rem); }
+.site-footer__columns { font-size: clamp(0.95rem, 1.3vw, 1.2rem); }
+.site-footer__heading { font-size: calc(var(--nav-size) * 1.15); }
+.site-footer__email { font-size: clamp(1.4rem, 2.6vw, 2.4rem); }
+.site-footer__bottom { font-size: clamp(0.85rem, 1.1vw, 1rem); }
+
+/* Other pages: big headings sized for Arial. */
+.page-hero__title { font-size: min(13vw, 24svh); }
+.page-hero__title--long { font-size: min(8.5vw, 16svh); }
+.panels__heading { font-size: min(11vw, 18svh); }
+.panel__title { font-size: min(5.6vw, 3rem); }
+.contact-cta__side { min-width: 0; }
+.contact-cta__follow { font-size: clamp(0.8rem, 1.5vw, 1.25rem); }
+@media (max-width: 700px) {
+  .contact-cta__follow { font-size: clamp(0.8rem, 3.3vw, 1.1rem); }
+  :root .contact__intro, .contact { --contact-title-size: calc((100vw - 32px) / 6.6); }
+}
+.hero__name, .hero__roles { text-transform: uppercase; }
+@media (max-width: 700px) {
+  .contact-cta__follow { font-size: clamp(0.85rem, 3.7vw, 1.1rem); }
+}
+/* Spoony's name in bold Arial, sized like the logos beside it. */
+.logos__wordmark { font-size: calc(var(--logo-h) * 0.7); font-weight: 700; letter-spacing: 0.02em; }
+.logos__title, .page--home .logos__title { font-size: min(6vw, 4.25rem); }
