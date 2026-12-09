@@ -3953,3 +3953,16 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 @media (prefers-reduced-motion: reduce) {
   .video__thumb img, .video__play { transition: none; }
 }
+
+/* Speaking: gallery photos two side by side, each at its own shape. */
+.gallery {
+  display: block;
+  columns: 2;
+  column-gap: clamp(0.6rem, 1.5vw, 1rem);
+  max-width: 62rem;
+}
+.gallery__item {
+  break-inside: avoid;
+  margin: 0 0 clamp(0.6rem, 1.5vw, 1rem);
+}
+.gallery__item img { display: block; width: 100%; height: auto; object-fit: initial; border-radius: 0.75rem; }
