@@ -503,3 +503,26 @@ function enhanceSelect(select) {
     frame = requestAnimationFrame(fit);
   });
 })();
+
+/* Every drop-down box gets a Close button at the bottom, so visitors don't
+   have to scroll back up to close it. */
+(() => {
+  document.querySelectorAll('details.panel').forEach((panel) => {
+    const body = panel.querySelector('.panel__body');
+    const summary = panel.querySelector('summary');
+    if (!body || !summary || body.querySelector('.panel__close')) return;
+    const title = (panel.querySelector('.panel__title') || summary).textContent.trim();
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'panel__close';
+    close.setAttribute('aria-label', 'Close ' + title);
+    close.innerHTML = 'Close <span aria-hidden="true">✕</span>';
+    close.addEventListener('click', () => {
+      panel.open = false;
+      const top = summary.getBoundingClientRect().top;
+      if (top < 0) summary.scrollIntoView({ block: 'start' });
+      summary.focus();
+    });
+    body.appendChild(close);
+  });
+})();
