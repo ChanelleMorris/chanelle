@@ -534,7 +534,7 @@ cite {
    photo's bottom third hangs into the blue band (a third of a 2:3 photo's
    height is half its width). */
 .hero__stage {
-  --cap: calc(var(--hero-name-size) * 0.81);   /* the name's cap height (Oswald) */
+  --cap: calc(var(--hero-name-size) * 0.716);   /* the name's cap height (Arial) */
 
   display: flex;
   flex-direction: column;
@@ -3364,9 +3364,9 @@ cite {
 .page--speaker main > section.panels--seen-at .logos { background: var(--off-white); }
 .panels__heading { scroll-margin-top: 5rem; }   /* not hidden under the top menu when linked to */
 
-/* Home: Chanelle's name in Oswald, a clearer, more open typeface than the
-   narrow headline font, with only a light stretch so the letters stay true. */
+/* Home: Chanelle's name in bold Arial, chosen for easy reading, with only a
+   light stretch so the letters stay true. */
 .hero__name {
-  font-family: "Oswald", "Arial Narrow", sans-serif;
-  font-weight: 600;
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  font-weight: 700;
 }
