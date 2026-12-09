@@ -394,10 +394,10 @@ cite {
     touch-action: none;
   }
 
-  /* Home sits on the purple band while the menu is open, so it turns black. */
-  .is-menu-open .site-nav a[aria-current],
+  /* While the menu is open, the small Home in the corner is hidden
+     (the menu itself lists Home). */
   .is-menu-open .site-nav a[href="index.html"] {
-    color: var(--ink);
+    visibility: hidden;
   }
 }
 
@@ -3475,3 +3475,14 @@ h1, h2, h3, h4,
 /* Spoony's name in bold Arial, sized like the logos beside it. */
 .logos__wordmark { font-size: calc(var(--logo-h) * 0.7); font-weight: 700; letter-spacing: 0.02em; }
 .logos__title, .page--home .logos__title { font-size: min(6vw, 4.25rem); }
+
+/* Speaking: a space for a photo at the end of each section. */
+.panels__photo.photo-slot {
+  width: 100%;
+  max-width: 48rem;
+  aspect-ratio: 3 / 2;
+  margin: clamp(1rem, 3svh, 2rem) auto 0;
+  border-color: #9774C6;
+  border-radius: 1.25rem;
+  color: var(--ink);
+}
