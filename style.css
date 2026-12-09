@@ -3684,3 +3684,17 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .panel__summary { scroll-margin-top: 5rem; }
 .page--speaker .panels[aria-labelledby="services-title"] { padding-bottom: clamp(1.25rem, 3.5svh, 2.25rem); }   /* Topics sits a little closer */
 .page--speaker .panels:not(.panels--seen-at):not(.panels--bio) { padding-bottom: clamp(1.25rem, 3.5svh, 2.25rem); }   /* even, smaller gaps between sections */
+
+/* Speaking: the portfolio videos laid out like the gallery, each with its title underneath. */
+.cards--portfolio { padding: clamp(1rem, 3svh, 2rem) 0 0; background: none; }
+.card__heading {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.cards--portfolio .card__watch { font-size: clamp(0.95rem, 1.3vw, 1.1rem); }
+@media (min-width: 701px) {
+  .cards--portfolio .cards__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
