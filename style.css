@@ -3721,3 +3721,8 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .testimonial__by { font-size: clamp(0.95rem, 1.3vw, 1.1rem); line-height: 1.35; }
 .testimonial__name { display: block; font-weight: 700; }
 .testimonial__role { display: block; }
+/* Speaking: bio text close under its heading, the button just below the bio. */
+.panels--bio .panels__heading { margin-bottom: 0; }
+.panels--bio .bio { margin-top: 0.25rem; }
+.panels--bio .bio p:last-child { margin-bottom: 0; }
+.panels__buttons--bio { justify-content: flex-start; margin-top: clamp(1.25rem, 3svh, 2rem); }
