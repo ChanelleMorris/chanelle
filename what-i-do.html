@@ -14,9 +14,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261209174059">
+  <link rel="stylesheet" href="style.css?v=20261209191429">
 
-  <script src="main.js?v=20261209174059" defer></script>
+  <script src="main.js?v=20261209191429" defer></script>
 </head>
 <body class="page page--what-i-do page--speaker">
   <header class="site-header">
@@ -120,6 +120,7 @@
           </div>
         </div>
       </details>
+      <div class="panels__photo photo-slot" aria-hidden="true">Image coming soon</div>
     </section>
 
     <section class="panels panels--topics" aria-labelledby="topics-heading">
@@ -166,6 +167,7 @@
           <p class="topic-card__text">Facing fear, managing anxiety and stepping forward even when it feels uncomfortable.</p>
         </li>
       </ul>
+      <div class="panels__photo photo-slot" aria-hidden="true">Image coming soon</div>
     </section>
 
     <section class="panels panels--audience" aria-labelledby="audience-heading">
@@ -180,38 +182,60 @@
         <li>Expos and Conferences</li>
         <li>Private Events</li>
       </ul>
+      <div class="panels__photo photo-slot" aria-hidden="true">Image coming soon</div>
     </section>
 
     <section class="panels panels--portfolio" aria-labelledby="portfolio-heading">
       <h2 class="panels__heading" id="portfolio-heading">Speeches</h2>
-      <div class="cards cards--portfolio">
-        <ul class="cards__list">
-          <li class="card">
-            <a class="card__link" href="https://www.youtube.com/watch?v=G9UPn_Iv_8U" target="_blank" rel="noopener">
-              <img class="card__image" src="images/media/keynote-negative-beliefs.jpg" width="960" height="540" alt="" loading="lazy" decoding="async">
-              <span class="card__heading">Keynote Speech</span>
-            </a>
-          </li>
-          <li class="card">
-            <a class="card__link" href="https://www.youtube.com/watch?v=1B1BJWkIKDg" target="_blank" rel="noopener">
-              <img class="card__image" src="images/media/speech-ndis.jpg" width="960" height="540" alt="" loading="lazy" decoding="async">
-              <span class="card__heading">Disability and the NDIS</span>
-            </a>
-          </li>
-          <li class="card">
-            <a class="card__link" href="https://www.youtube.com/watch?v=p5HOG5auIwg" target="_blank" rel="noopener">
-              <img class="card__image" src="images/media/speech-mindset.jpg" width="960" height="540" alt="" loading="lazy" decoding="async">
-              <span class="card__heading">Mindset and Disability</span>
-            </a>
-          </li>
-          <li class="card">
-            <a class="card__link" href="https://www.youtube.com/watch?v=tAR2N0TZ9Ik" target="_blank" rel="noopener">
-              <img class="card__image" src="https://i.ytimg.com/vi/tAR2N0TZ9Ik/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async">
-              <span class="card__heading">Core Beliefs: Evidence Bank</span>
-            </a>
-          </li>
-        </ul>
-      </div>
+      <ul class="videos">
+        <li class="video">
+          <a class="video__link" href="https://www.youtube.com/watch?v=G9UPn_Iv_8U" target="_blank" rel="noopener" aria-label="Watch Keynote Speech on YouTube (opens in a new tab)">
+            <h3 class="video__title">Keynote Speech</h3>
+            <span class="video__thumb">
+              <img src="images/media/keynote-negative-beliefs.jpg" width="960" height="540" alt="" loading="lazy" decoding="async">
+              <span class="video__play" aria-hidden="true"></span>
+              <span class="video__time">9 min</span>
+            </span>
+            <span class="video__desc">Motivation and overcoming negative beliefs</span>
+            <span class="video__meta">Keynote · 9 min <span class="video__watch">▶ Watch on YouTube</span></span>
+          </a>
+        </li>
+        <li class="video">
+          <a class="video__link" href="https://www.youtube.com/watch?v=1B1BJWkIKDg" target="_blank" rel="noopener" aria-label="Watch Disability and the NDIS on YouTube (opens in a new tab)">
+            <h3 class="video__title">Disability and the NDIS</h3>
+            <span class="video__thumb">
+              <img src="images/media/speech-ndis.jpg" width="960" height="540" alt="" loading="lazy" decoding="async">
+              <span class="video__play" aria-hidden="true"></span>
+              <span class="video__time">23 min</span>
+            </span>
+            <span class="video__desc">My NDIS journey, with five tips for providers</span>
+            <span class="video__meta">Speech · 23 min <span class="video__watch">▶ Watch on YouTube</span></span>
+          </a>
+        </li>
+        <li class="video">
+          <a class="video__link" href="https://www.youtube.com/watch?v=p5HOG5auIwg" target="_blank" rel="noopener" aria-label="Watch Mindset and Disability on YouTube (opens in a new tab)">
+            <h3 class="video__title">Mindset and Disability</h3>
+            <span class="video__thumb">
+              <img src="images/media/speech-mindset.jpg" width="960" height="540" alt="" loading="lazy" decoding="async">
+              <span class="video__play" aria-hidden="true"></span>
+              <span class="video__time">16 min</span>
+            </span>
+            <span class="video__desc">My disability never held me back, my mindset about it did</span>
+            <span class="video__meta">Speech · 16 min <span class="video__watch">▶ Watch on YouTube</span></span>
+          </a>
+        </li>
+        <li class="video">
+          <a class="video__link" href="https://www.youtube.com/watch?v=tAR2N0TZ9Ik" target="_blank" rel="noopener" aria-label="Watch Core Beliefs: Evidence Bank on YouTube (opens in a new tab)">
+            <h3 class="video__title">Core Beliefs: Evidence Bank</h3>
+            <span class="video__thumb">
+              <img src="https://i.ytimg.com/vi/tAR2N0TZ9Ik/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async">
+              <span class="video__play" aria-hidden="true"></span>
+            </span>
+            <span class="video__desc">Evidence Bank workshop at the IMPACT Youth Summit</span>
+            <span class="video__meta">Workshop <span class="video__watch">▶ Watch on YouTube</span></span>
+          </a>
+        </li>
+      </ul>
     </section>
 
     <section class="panels panels--gallery" aria-labelledby="gallery-heading">

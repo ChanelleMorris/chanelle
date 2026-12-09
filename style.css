@@ -3872,3 +3872,84 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   text-transform: none;
 }
 .topic-card__text { margin: 0; font-size: clamp(0.85rem, 1.1vw, 1rem); line-height: 1.35; }
+
+/* ==========================================================================
+   Speaking: Speeches look like videos to play
+   Title on top, the video picture with a big play button and its length,
+   then a short description and "Watch on YouTube".
+   ========================================================================== */
+.videos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  margin: clamp(0.75rem, 2svh, 1.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 701px) {
+  .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.video__link {
+  display: grid;
+  gap: 0.6rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.video__title {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: none;
+}
+.video__thumb {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 1rem;
+  background: var(--ink);
+}
+.video__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.3s ease; }
+/* The play button: a purple circle with a white triangle. */
+.video__play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: clamp(3.5rem, 9vw, 5rem);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #6F4FA0;
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.9);
+  transition: scale 0.2s ease, background 0.2s ease;
+}
+.video__play::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 54%;
+  translate: -50% -50%;
+  border-style: solid;
+  border-width: 0.8em 0 0.8em 1.35em;
+  border-color: transparent transparent transparent #FFFFFF;
+  font-size: clamp(0.8rem, 1.6vw, 1rem);
+}
+.video__time {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  padding: 0.2em 0.55em;
+  border-radius: 0.4rem;
+  background: rgb(26 20 22 / 0.85);
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.video__desc { font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.35; }
+.video__meta { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; align-items: center; font-size: 0.95rem; }
+.video__watch { font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+.video__link:hover .video__play, .video__link:focus-visible .video__play { scale: 1.12; background: var(--pink); }
+.video__link:hover .video__thumb img { scale: 1.04; }
+.video__link:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; border-radius: 1rem; }
+@media (prefers-reduced-motion: reduce) {
+  .video__thumb img, .video__play { transition: none; }
+}
