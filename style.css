@@ -3659,7 +3659,7 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .page--speaker .panels--gallery { padding-top: clamp(1rem, 3svh, 2rem); }
 
 /* Speaking: clear space between the stage photo and Speaker bio. */
-.page--speaker .panels.panels--bio.panels--bio { padding-top: clamp(4rem, 10svh, 6.5rem); }
+.page--speaker .panels.panels--bio.panels--bio { padding-top: clamp(2.5rem, 6svh, 4rem); }
 
 /* The Close button at the bottom of each drop-down box. */
 .panel__close {
