@@ -3726,3 +3726,67 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .panels--bio .bio { margin-top: 0.25rem; }
 .panels--bio .bio p:last-child { margin-bottom: 0; }
 .panels__buttons--bio { justify-content: flex-start; margin-top: clamp(1.25rem, 3svh, 2rem); }
+
+/* ==========================================================================
+   Speaking: Topics as square tiles, Audience as purple circles.
+   Tap one and it opens across the full width with its description.
+   ========================================================================== */
+.tiles, .bubbles {
+  display: grid;
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  margin-top: clamp(0.5rem, 2svh, 1.25rem);
+}
+.tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bubbles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 701px) {
+  .tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .bubbles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.tiles .panel[open], .bubbles .panel[open] { grid-column: 1 / -1; }
+
+/* Shared: centred names that can wrap, and a small plus that turns into a cross. */
+.tiles .panel__title, .bubbles .panel__title {
+  flex: none;
+  white-space: normal;
+  text-align: center;
+  font-size: clamp(1.05rem, 1.9vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.tiles .panel__summary, .bubbles .panel__summary {
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem;
+}
+.tiles .panel__summary::after, .bubbles .panel__summary::after {
+  content: "+";
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: none;
+  rotate: 0deg;
+  translate: none;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.tiles .panel[open] .panel__summary::after, .bubbles .panel[open] .panel__summary::after { rotate: 45deg; translate: none; }
+.tiles .panel[open] .panel__summary, .bubbles .panel[open] .panel__summary { aspect-ratio: auto; padding-block: 1.25rem 0.5rem; }
+
+/* Topics: light square tiles with purple names. */
+.tiles .panel { background: var(--off-white); border-radius: 1.25rem; }
+.tiles .panel__summary { aspect-ratio: 1; background: var(--off-white); color: #6F4FA0; }
+.tiles .panel__summary:hover { background: #FFFFFF; }
+.tiles .panel[open] { background: var(--off-white); }
+.tiles .panel[open] .panel__summary { background: var(--off-white); }
+
+/* Audience: purple circles; an open one becomes a rounded card. */
+.bubbles .panel { border-radius: 50%; background: var(--purple); }
+.bubbles .panel__summary { aspect-ratio: 1; border-radius: 50%; }
+.bubbles .panel[open] { border-radius: 1.25rem; background: rgb(255 255 255 / 0.35); }
+.bubbles .panel[open] .panel__summary { border-radius: 0; }
+.tiles .panel__body, .bubbles .panel__body { text-align: center; }
+.tiles .panel__close, .bubbles .panel__close { margin-inline: auto; }
+.tiles, .bubbles { grid-auto-flow: row dense; }   /* closed ones fill any gap left by an open one */
+.tiles .panel__intro, .bubbles .panel__intro { margin-inline: auto; text-align: center; }
