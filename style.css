@@ -3790,3 +3790,10 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .tiles .panel__close, .bubbles .panel__close { margin-inline: auto; }
 .tiles, .bubbles { grid-auto-flow: row dense; }   /* closed ones fill any gap left by an open one */
 .tiles .panel__intro, .bubbles .panel__intro { margin-inline: auto; text-align: center; }
+@media (min-width: 701px) {
+  .bubbles { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 60rem; margin-inline: auto; }
+}
+@media (max-width: 700px) {
+  /* An odd last circle sits centred on its own row. */
+  .bubbles .panel:last-child:nth-child(odd):not([open]) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 0.4rem); }
+}
