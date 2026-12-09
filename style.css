@@ -3971,3 +3971,13 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .testimonial-video { margin: clamp(1rem, 3svh, 2rem) 0 0; max-width: 46rem; }
 .testimonial-video video { display: block; width: 100%; height: auto; border-radius: 1rem; background: var(--ink); }
 .testimonial-video figcaption { margin-top: 0.6rem; }
+
+/* Gallery: an even grid, two across, every photo the same shape so the rows line up. */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.6rem, 1.5vw, 1rem);
+  columns: auto;
+}
+.gallery__item { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 0.75rem; }
+.gallery__item img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: 0; }
