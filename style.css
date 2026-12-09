@@ -3838,3 +3838,37 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   font-weight: 700;
   line-height: 1.2;
 }
+
+/* Speaking: Topics as square cards, each with its name and a short line. */
+.topic-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  margin: clamp(0.5rem, 2svh, 1.25rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 701px) {
+  .topic-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+.topic-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+  aspect-ratio: 1;
+  padding: clamp(0.9rem, 1.6vw, 1.5rem);
+  border-radius: 1.25rem;
+  background: var(--off-white);
+  text-align: center;
+  scroll-margin-top: 5rem;
+}
+.topic-card__title {
+  margin: 0;
+  color: #6F4FA0;
+  font-size: clamp(1.05rem, 1.7vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: none;
+}
+.topic-card__text { margin: 0; font-size: clamp(0.85rem, 1.1vw, 1rem); line-height: 1.35; }
