@@ -3589,3 +3589,7 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   .page-hero--top .page-hero__title { margin-bottom: 0; }
 }
 .contact-cta .page-hero__title { display: grid; row-gap: 0.22em; }
+
+/* Speaking: the speaker bio, easy to read. */
+.bio { max-width: 46rem; font-size: clamp(1.05rem, 1.5vw, 1.3rem); line-height: 1.55; }
+.bio p { margin: 0 0 1em; }
