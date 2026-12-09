@@ -3370,3 +3370,31 @@ cite {
   font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
   font-weight: 700;
 }
+
+/* Home page: every word in Arial, for easy reading (her signature stays a script). */
+.page--home { --font: Arial, "Helvetica Neue", Helvetica, sans-serif; }
+
+/* Arial is about twice as wide as the headline font, so the home page's
+   full-width text is resized to fit the same space. */
+.page--home .hero__roles {
+  font-size: min(calc((100vw - 2 * var(--pad)) * 0.92 / 16.5), 7.5rem);
+}
+@media (min-width: 701px) {
+  .page--home {
+    --header-nav-size: calc(var(--nav-size) * 1.7);
+    --header-h: calc(var(--header-nav-size) * 0.716);
+  }
+}
+.page--home .menu__link { font-size: min((100vw - 32px) / 5.8, 11svh); }
+.page--home .menu__email { font-size: min(8.2vw, 6svh); }
+@media (max-width: 700px) {
+  .page--home .about__title { font-size: calc((100vw - 32px) / 4.4); }
+}
+/* Social links in the menu: wrap onto two lines instead of running off a phone. */
+.page--home .menu__social {
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 1.25rem;
+  font-size: 1.2rem;
+}
+.page--home .logos__title { font-size: min(10vw, 11rem); }   /* "Collaborations" fits a phone in Arial */
