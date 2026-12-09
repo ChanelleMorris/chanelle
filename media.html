@@ -14,9 +14,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261210105503">
+  <link rel="stylesheet" href="style.css?v=20261210105849">
 
-  <script src="main.js?v=20261210105503" defer></script>
+  <script src="main.js?v=20261210105849" defer></script>
 </head>
 <body class="page page--media">
   <header class="site-header">
@@ -185,84 +185,58 @@
       </figure>
     </section>
 
-    <section class="panels panels--portfolio" aria-label="Podcasts and news articles">
-      <details class="panel" id="podcasts">
-        <summary class="panel__summary">
-          <h2 class="panel__title">Podcasts</h2>
-        </summary>
-        <div class="panel__body">
-          <div class="cards">
-            <ul class="cards__list">
-                  <li class="card">
-                    <a class="card__link" href="https://www.youtube.com/watch?v=zX71jr0fkV8" target="_blank" rel="noopener">
-                      <img class="card__image" src="images/media/spoony-episode-11.jpg" width="960" height="540" alt="" loading="lazy" decoding="async">
-                      <span class="card__type">Podcast · 40 min</span>
-                      <span class="card__show">Spoony · Episode 11</span>
-                      <span class="card__title">Navigating life with low vision</span>
-                      <span class="card__watch">Watch on YouTube</span>
-                    </a>
-                  </li>
-                  <li class="card">
-                    <a class="card__link" href="https://www.youtube.com/watch?v=YmX7a8defS8" target="_blank" rel="noopener">
-                      <img class="card__image" src="images/media/navigating-disability.jpg" width="960" height="540" alt="" loading="lazy" decoding="async">
-                      <span class="card__type">Podcast · 44 min</span>
-                      <span class="card__show">Navigating Disability</span>
-                      <span class="card__title">The reality of invisible disability: Chanelle’s journey to self-love</span>
-                      <span class="card__watch">Watch on YouTube</span>
-                    </a>
-                  </li>
-                  <li class="card">
-                    <a class="card__link" href="https://www.youtube.com/watch?v=S1gNTzDsEFc" target="_blank" rel="noopener">
-                      <img class="card__image" src="images/media/chats-from-a-chair.jpg" width="960" height="540" alt="" loading="lazy" decoding="async">
-                      <span class="card__type">Podcast · 44 min</span>
-                      <span class="card__show">Chats From A Chair</span>
-                      <span class="card__title">Day-to-day life, dating and a change in mindset</span>
-                      <span class="card__watch">Watch on YouTube</span>
-                    </a>
-                  </li>
-                  <li class="card">
-                    <a class="card__link" href="https://www.youtube.com/watch?v=awF90AjRHGo" target="_blank" rel="noopener">
-                      <img class="card__image" src="images/media/cusp-podcast-28.jpg" width="960" height="540" alt="" loading="lazy" decoding="async">
-                      <span class="card__type">Podcast · 25 min</span>
-                      <span class="card__show">The CUSP Podcast · #28</span>
-                      <span class="card__title">Seeing beyond limits: Chanelle’s path to purpose and success</span>
-                      <span class="card__watch">Watch on YouTube</span>
-                    </a>
-                  </li>
-                </ul>
-          </div>
-        </div>
-      </details>
-      <details class="panel" id="press">
-        <summary class="panel__summary">
-          <h2 class="panel__title">News Articles</h2>
-        </summary>
-        <div class="panel__body">
-          <!-- News articles: replace an "Article link coming soon" box with
-               <li class="article"><a href="LINK" target="_blank" rel="noopener">Article title</a> <span class="article__source">Publication</span></li> -->
-          <div class="page-hero press">
-            <div class="page-hero__text">
-              <p class="page-hero__label">In the press</p>
-              <h3 class="page-hero__title page-hero__title--long"><span>Clear vision</span> <span>for a future</span></h3>
-              <blockquote class="prose page-hero__intro">
-                <p>“One of Queensland’s clearest voices on disability, dating, independence and the everyday challenges most people never see.”</p>
-              </blockquote>
-              <div class="page-hero__buttons">
-                <a class="button button--pink" href="images/press/clear-vision-article.jpg" target="_blank" rel="noopener">Read the article<span class="visually-hidden"> (opens the newspaper page as an image)</span></a>
-              </div>
-              <p class="press__credit">Picture: Steve Pohlner</p>
-            </div>
-            <figure class="page-hero__photo">
-              <img src="images/press/clear-vision-article.jpg" width="1056" height="1584" alt="The newspaper article ‘Clear vision for a future’, with a photo of Chanelle in a blue suit" loading="lazy" decoding="async">
-            </figure>
-          </div>
-          <ul class="articles" aria-label="More news articles">
-            <li class="article article--empty"><span>Article link coming soon</span></li>
-            <li class="article article--empty"><span>Article link coming soon</span></li>
-            <li class="article article--empty"><span>Article link coming soon</span></li>
-          </ul>
-        </div>
-      </details>
+    <section class="panels panels--podcasts" id="podcasts" aria-labelledby="podcasts-heading">
+      <h2 class="panels__heading" id="podcasts-heading">Podcasts</h2>
+      <ul class="videos">
+        <li class="video">
+          <a class="video__link" href="https://www.youtube.com/watch?v=zX71jr0fkV8" target="_blank" rel="noopener" aria-label="Watch Spoony · Episode 11 on YouTube (opens in a new tab)">
+            <h3 class="video__title">Spoony · Episode 11</h3>
+            <span class="video__thumb">
+              <img src="images/media/spoony-episode-11.jpg" width="960" height="540" alt="" loading="lazy" decoding="async">
+              <span class="video__play" aria-hidden="true"></span>
+              <span class="video__time">40 min</span>
+            </span>
+            <span class="video__desc">Navigating life with low vision</span>
+            <span class="video__meta">Podcast · 40 min <span class="video__watch">▶ Watch on YouTube</span></span>
+          </a>
+        </li>
+        <li class="video">
+          <a class="video__link" href="https://www.youtube.com/watch?v=YmX7a8defS8" target="_blank" rel="noopener" aria-label="Watch Navigating Disability on YouTube (opens in a new tab)">
+            <h3 class="video__title">Navigating Disability</h3>
+            <span class="video__thumb">
+              <img src="images/media/navigating-disability.jpg" width="960" height="540" alt="" loading="lazy" decoding="async">
+              <span class="video__play" aria-hidden="true"></span>
+              <span class="video__time">44 min</span>
+            </span>
+            <span class="video__desc">The reality of invisible disability: Chanelle’s journey to self-love</span>
+            <span class="video__meta">Podcast · 44 min <span class="video__watch">▶ Watch on YouTube</span></span>
+          </a>
+        </li>
+        <li class="video">
+          <a class="video__link" href="https://www.youtube.com/watch?v=S1gNTzDsEFc" target="_blank" rel="noopener" aria-label="Watch Chats From A Chair on YouTube (opens in a new tab)">
+            <h3 class="video__title">Chats From A Chair</h3>
+            <span class="video__thumb">
+              <img src="images/media/chats-from-a-chair.jpg" width="960" height="540" alt="" loading="lazy" decoding="async">
+              <span class="video__play" aria-hidden="true"></span>
+              <span class="video__time">44 min</span>
+            </span>
+            <span class="video__desc">Day-to-day life, dating and a change in mindset</span>
+            <span class="video__meta">Podcast · 44 min <span class="video__watch">▶ Watch on YouTube</span></span>
+          </a>
+        </li>
+        <li class="video">
+          <a class="video__link" href="https://www.youtube.com/watch?v=awF90AjRHGo" target="_blank" rel="noopener" aria-label="Watch The CUSP Podcast · #28 on YouTube (opens in a new tab)">
+            <h3 class="video__title">The CUSP Podcast · #28</h3>
+            <span class="video__thumb">
+              <img src="images/media/cusp-podcast-28.jpg" width="960" height="540" alt="" loading="lazy" decoding="async">
+              <span class="video__play" aria-hidden="true"></span>
+              <span class="video__time">25 min</span>
+            </span>
+            <span class="video__desc">Seeing beyond limits: Chanelle’s path to purpose and success</span>
+            <span class="video__meta">Podcast · 25 min <span class="video__watch">▶ Watch on YouTube</span></span>
+          </a>
+        </li>
+      </ul>
       <div class="media-pair">
         <figure>
           <img src="images/photos/podcast-studio-1024.jpg?v=202612091952" srcset="images/photos/podcast-studio-640.jpg?v=202612091952 640w, images/photos/podcast-studio-1024.jpg?v=202612091952 1024w, images/photos/podcast-studio-full.jpg?v=202612091952 2165w" sizes="(max-width: 700px) 50vw, 24rem" width="1024" height="1218" alt="Chanelle smiling in a podcast studio, sitting in an armchair beside a microphone" loading="lazy" decoding="async">
@@ -271,6 +245,44 @@
           <img src="images/photos/abc-radio-1024.jpg?v=202612091952" srcset="images/photos/abc-radio-640.jpg?v=202612091952 640w, images/photos/abc-radio-1024.jpg?v=202612091952 1024w, images/photos/abc-radio-full.jpg?v=202612091952 1932w" sizes="(max-width: 700px) 50vw, 24rem" width="1024" height="1365" alt="Chanelle wearing headphones in an ABC radio studio, smiling beside ABC microphones" loading="lazy" decoding="async">
         </figure>
       </div>
+    </section>
+
+    <section class="panels panels--articles" id="press" aria-labelledby="articles-heading">
+      <h2 class="panels__heading" id="articles-heading">Articles</h2>
+      <!-- More articles: replace an "Article link coming soon" box with
+           <li class="article"><a href="LINK" target="_blank" rel="noopener">Article title</a> <span class="article__source">Publication</span></li> -->
+      <div class="page-hero press">
+        <div class="page-hero__text">
+          <p class="page-hero__label">In the press</p>
+          <h3 class="page-hero__title page-hero__title--long"><span>Clear vision</span> <span>for a future</span></h3>
+          <blockquote class="prose page-hero__intro">
+            <p>“One of Queensland’s clearest voices on disability, dating, independence and the everyday challenges most people never see.”</p>
+          </blockquote>
+          <div class="page-hero__buttons">
+            <a class="button button--pink" href="images/press/clear-vision-article.jpg" target="_blank" rel="noopener">Read the article<span class="visually-hidden"> (opens the newspaper page as an image)</span></a>
+          </div>
+          <p class="press__credit">Picture: Steve Pohlner</p>
+        </div>
+        <figure class="page-hero__photo">
+          <img src="images/press/clear-vision-article.jpg" width="1056" height="1584" alt="The newspaper article ‘Clear vision for a future’, with a photo of Chanelle in a blue suit" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <ul class="articles" aria-label="More news articles">
+        <li class="article article--empty"><span>Article link coming soon</span></li>
+        <li class="article article--empty"><span>Article link coming soon</span></li>
+        <li class="article article--empty"><span>Article link coming soon</span></li>
+      </ul>
+    </section>
+
+    <section class="panels panels--content" id="content" aria-labelledby="content-heading">
+      <h2 class="panels__heading" id="content-heading">Content</h2>
+      <!-- Examples of Chanelle's content go here. -->
+      <ul class="gallery">
+        <li class="gallery__item photo-slot content-slot" aria-hidden="true">Content coming soon</li>
+        <li class="gallery__item photo-slot content-slot" aria-hidden="true">Content coming soon</li>
+        <li class="gallery__item photo-slot content-slot" aria-hidden="true">Content coming soon</li>
+        <li class="gallery__item photo-slot content-slot" aria-hidden="true">Content coming soon</li>
+      </ul>
     </section>
 
     <section class="page-hero contact-cta" aria-labelledby="contact-cta-title">

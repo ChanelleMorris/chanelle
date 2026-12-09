@@ -4067,3 +4067,14 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 /* Media: Services a little closer under the top photos. */
 .page--media .page-hero--media { padding-bottom: clamp(1rem, 3svh, 2rem); }
 .page--media .panels[aria-labelledby="services-title"] { padding-top: clamp(1rem, 3svh, 2rem); }
+
+/* Media: Podcasts, Articles and Content as their own headed sections. */
+.page--media .panels--podcasts,
+.page--media .panels--articles,
+.page--media .panels--content { padding-top: clamp(1rem, 3svh, 2rem); padding-bottom: clamp(1.25rem, 3.5svh, 2.25rem); }
+.page--media .panels__heading { color: var(--yellow); }
+.panels--articles .press { padding: 0; min-height: 0; background: none; }
+.panels--articles .press .page-hero__title { font-size: clamp(2.5rem, 7vw, 5rem); }
+.content-slot { border-color: var(--yellow); }
+.page--media .gallery__item.photo-slot { display: grid; place-items: center; text-align: center; }
+.panels--articles .press .page-hero__title { font-weight: 700; }
