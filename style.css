@@ -3988,3 +3988,12 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .panels > .videos,
 .panels > .gallery,
 .panels > .testimonial-video { margin-top: 0; }
+
+/* Home in the top corner: bold, and one shade deeper on every page so it isn't faded. */
+.site-nav a[href="index.html"] { font-weight: 700; }
+.site-nav a[href="index.html"][aria-current]        { color: #8F6CC0; }
+.page--about .site-nav a[href="index.html"]         { color: #D4B84F; }
+.page--what-i-do .site-nav a[href="index.html"]     { color: #55B6E3; }
+.page--media .site-nav a[href="index.html"],
+.page--media-service .site-nav a[href="index.html"] { color: #CF4593; }
+.page--contact .site-nav a[href="index.html"]       { color: #74A052; }
