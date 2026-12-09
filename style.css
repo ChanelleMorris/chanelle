@@ -4027,3 +4027,19 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 /* About: "My greatest discovery" larger than the quote beneath it; quote a touch smaller but still easy to read. */
 .statement__label { font-size: clamp(1.9rem, 4.6vw, 3.75rem); line-height: 1.1; }
 .statement__quote { font-size: clamp(1.45rem, 3.1vw, 2.85rem); line-height: 1.2; }
+
+/* Get in touch sits closer under its dotted line on every page (still with a clear gap). */
+.page--about .contact-cta,
+.page--speaker .contact-cta,
+.page--media .contact-cta {
+  padding-top: clamp(2.75rem, 7svh, 4rem);
+  min-height: 0;
+  align-items: start;
+}
+
+/* About: the Public speaking and Social media tiles a little smaller. */
+.chapter__links:has(.button--tile) { grid-template-columns: repeat(2, minmax(0, 8.5rem)); }
+.button--tile { font-size: clamp(1.15rem, 2.4vw, 1.6rem); padding: 0.75rem; }
+
+/* Speaking: its title a touch larger, with letters set slightly closer so it still fits. */
+.page--speaker h1.page-hero__title { font-size: min(calc((100vw - 2 * var(--pad)) / 5.12), 32svh); letter-spacing: -0.02em; }
