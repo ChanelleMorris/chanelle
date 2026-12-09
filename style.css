@@ -3522,3 +3522,70 @@ h1, h2, h3, h4,
 @media (max-width: 700px) {
   .hero__quote { font-size: 1.3rem; }
 }
+
+/* ==========================================================================
+   One heading scale for the inner pages
+   - Page titles (My story, Speaking, Media): large, bold, all the same size.
+   - Section headings (My diagnosis… Unstoppable, Speaker bio, Services…):
+     bold, all the same smaller size, each on one line.
+   ========================================================================== */
+:root {
+  --page-title-size: min(calc((100vw - 2 * var(--pad)) / 6.3), 26svh);
+  --section-title-size: min(calc((100vw - 2 * var(--pad)) / 9.6), 6.5rem);
+}
+h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
+.story-start__title,
+.panels__heading { font-size: var(--section-title-size); font-weight: 700; white-space: nowrap; }
+
+/* About and Media: on wider screens the title runs across the top, with the
+   intro and photo side by side beneath it, so it can be big. */
+@media (min-width: 701px) {
+  .page-hero--top .page-hero__text { display: contents; }
+  .page-hero--top .page-hero__title { grid-column: 1 / -1; }
+  .page-hero--top .page-hero__intro { grid-column: 1; align-self: center; }
+  .page-hero--top .page-hero__photo { grid-column: 2; grid-row: 2; }
+}
+
+/* Get in touch: "Get in" over "touch", bigger and bold. */
+.contact-cta .page-hero__title { font-size: calc((100vw - 32px) / 4.4); }
+@media (min-width: 701px) {
+  .contact-cta .page-hero__title { font-size: min(calc((100vw - 2 * var(--pad) - 5vw) * 0.545 / 4.5), 24svh); }
+}
+
+/* Menu: everything bold, sized so the bold words still fit. */
+.menu__link, .menu__email, .menu__social { font-weight: 700; }
+.menu__link { font-size: min((100vw - 32px) / 6.5, 11svh); }
+.menu__email { font-size: min(7.4vw, 6svh); }
+
+/* Home: Collaborations back on its light background, heading in purple. */
+.page--home .logos { background: var(--cream); }
+.page--home .logos__title { color: #9774C6; }
+
+/* Contact page */
+.contact__title {
+  font-size: min(calc((100vw - 2 * var(--pad)) / 5.4), 9rem);
+  font-weight: 700;
+  white-space: normal;
+  text-wrap: balance;
+}
+.contact__intro .contact__lead { font-size: calc(var(--nav-size) * 1.15); }
+.contact__intro .contact__email,
+.contact__intro .contact__or { font-size: calc(var(--nav-size) * 1.05); }
+.contact__intro .contact__email-button {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+  text-transform: none;
+}
+.contact__submit { font-size: calc(var(--nav-size) * 1.05); padding: 0.6em 1.4em; white-space: nowrap; }
+.contact__subheading { font-weight: 700; }
+.contact__social { flex-wrap: nowrap; gap: 0 clamp(0.6rem, 2.5vw, 1.25rem); font-weight: 700; font-size: clamp(0.85rem, 1.6vw, 1.4rem); }
+@media (max-width: 700px) {
+  .contact__social { font-size: clamp(0.8rem, 3.4vw, 1.05rem); }
+  .contact__title { font-size: calc((100vw - 32px) / 5.2); }
+}
+@media (min-width: 701px) {
+  .page-hero--top { align-content: start; align-items: center; row-gap: clamp(1rem, 3svh, 2rem); min-height: 0; }
+  .page-hero--top .page-hero__title { margin-bottom: 0; }
+}
+.contact-cta .page-hero__title { display: grid; row-gap: 0.22em; }
