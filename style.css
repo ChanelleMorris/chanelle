@@ -4990,3 +4990,7 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   #gallery .gallery__item:nth-child(2) img { object-position: 50% 70%; }
   #gallery .gallery__item:nth-child(11) img { object-position: 50% 75%; }
 }
+@media (min-width: 900px) {
+  /* Home: Speaker • Creator • Advocate in plain Arial, not stretched taller. */
+  .page--home .hero__roles { transform: none; }
+}
