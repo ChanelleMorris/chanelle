@@ -4794,3 +4794,21 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   .page--about .statement { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); column-gap: clamp(2.5rem, 5vw, 5rem); padding-inline: var(--pad); }
   .page--about .statement > .story-photo { margin: 0 auto; }
 }
+@media (min-width: 900px) {
+  /* About: all paragraphs a little bigger. */
+  .page--about main .prose p { font-size: clamp(1.3rem, 1.7vw, 1.65rem); line-height: 1.45; }
+  .page--about section[aria-labelledby="awareness-title"] .prose p { font-size: clamp(1.4rem, 1.9vw, 1.8rem); }
+
+  /* Unstoppable: bigger words, with the graduation photo exactly as tall as them. */
+  .page--about section[aria-labelledby="unstoppable-title"] .chapter__text { align-items: stretch; }
+  .page--about section[aria-labelledby="unstoppable-title"] .prose { grid-column: 1; grid-row: 2; align-self: start; }
+  .page--about section[aria-labelledby="unstoppable-title"] .prose p { font-size: clamp(1.45rem, 2vw, 1.9rem); }
+  .page--about section[aria-labelledby="unstoppable-title"] .prose p:last-child { margin-bottom: 0; }
+  .page--about section[aria-labelledby="unstoppable-title"] .prose p:first-child { margin-top: 0; }
+  .page--about section[aria-labelledby="unstoppable-title"] .chapter__text > .story-photo {
+    grid-column: 2; grid-row: 2; align-self: stretch; position: relative; margin: 0 auto; width: min(100%, 28rem); height: auto;
+  }
+  .page--about section[aria-labelledby="unstoppable-title"] .chapter__text > .story-photo img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
+  }
+}
