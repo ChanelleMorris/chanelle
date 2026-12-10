@@ -4322,3 +4322,110 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .contact-page__social-play { fill: #F8EFCB; }
 .contact-page__social a:hover .contact-page__social-play,
 .contact-page__social a:focus-visible .contact-page__social-play { fill: var(--ink); }
+
+/* =====================================================================
+   Desktop and iPad landscape only (900px and wider). Phones and iPad
+   portrait are untouched: every rule below sits inside this block.
+   ===================================================================== */
+@media (min-width: 900px) {
+
+  /* --- About: each chapter's words on the left, its photo on the right --- */
+  .chapter__text {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    column-gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: start;
+  }
+  .chapter__text > * { grid-column: 1; }
+  .chapter__text > .story-start__title { grid-column: 1 / -1; }
+  .chapter__text > .story-photo,
+  .chapter__text > .photo-pair {
+    grid-column: 2;
+    grid-row: 2 / span 3;
+    align-self: center;
+    width: min(100%, 26rem);
+    margin: 0 auto;
+  }
+  .chapter__text > .chapter__next,
+  .chapter__text > .chapter__links { grid-column: 1 / -1; }
+  .chapter__text > .story-quote { text-align: left; }
+
+  /* My diagnosis: words left, the three eye scans right. */
+  .story-start {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    column-gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .story-start > * { grid-column: 1; }
+  .story-start > .story-start__title { grid-column: 1 / -1; }
+  .story-start > .eye-scans { grid-column: 2; grid-row: 2; margin-top: 0; }
+
+  /* My greatest discovery: the quote beside its photo. */
+  .statement {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .statement > * { grid-column: 1; }
+  .statement > .statement__label { align-self: end; margin-bottom: 0; }
+  .statement > .statement__quote { align-self: start; margin-inline: auto; }
+  .statement > .story-photo { grid-column: 2; grid-row: 1 / span 2; margin: 0 auto; width: min(100%, 24rem); }
+
+  /* --- Speaking: the bio beside its photo --- */
+  .panels--bio {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    column-gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: start;
+  }
+  .panels--bio > * { grid-column: 1; }
+  .panels--bio > .panels__heading { grid-column: 1 / -1; }
+  .panels--bio > .panels__figure { grid-column: 2; grid-row: 2 / span 2; align-self: center; margin: 0 auto; width: min(100%, 26rem); }
+
+  /* --- Media: the two studio photos beside the intro --- */
+  .page-hero--media {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    column-gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .page-hero--media > * { grid-column: 1 / -1; }
+  .page-hero--media > .media-pair--hero { grid-column: 1; width: 100%; max-width: none; }
+  .page-hero--media > .page-hero__intro { grid-column: 2; grid-row: 2; margin: 0; font-size: clamp(1.2rem, 1.6vw, 1.5rem); line-height: 1.45; }
+
+  /* --- Galleries: four across, so the rows are full and even --- */
+  .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; }
+
+  /* --- Single videos sit in the middle --- */
+  .testimonial-video,
+  .videos--content { margin-inline: auto; }
+  .testimonial-video figcaption { text-align: center; }
+
+  /* --- Logo panels: tighter rows, centred --- */
+  .logos__grid { grid-auto-rows: clamp(90px, 13svh, 130px); }
+  .logos--seen-at .logos__grid,
+  .panels > .logos--seen-at .logos__grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .logos--seen-at .logos__grid li { flex: 0 0 12.5%; height: clamp(80px, 11svh, 110px); }
+
+  /* --- Get in touch: title and side column centred against each other --- */
+  .contact-cta { align-items: center; }
+}
+@media (min-width: 900px) {
+  main .contact-cta.contact-cta { align-items: center; }
+  .statement > .statement__label { margin-bottom: clamp(1rem, 2.5svh, 1.5rem); }
+}
+@media (min-width: 900px) {
+  .videos--content { width: min(100%, 48rem); }
+  .logos__grid { display: flex; flex-wrap: wrap; justify-content: center; }
+  .logos__grid li { flex: 0 0 12.5%; height: clamp(90px, 13svh, 130px); }
+  .logos--seen-at .logos__grid li { height: clamp(80px, 11svh, 110px); }
+}
+@media (min-width: 900px) {
+  main > section.logos { min-height: 0; padding-block: clamp(3rem, 8svh, 5rem); gap: clamp(1.5rem, 4svh, 2.5rem); }
+}
