@@ -4761,3 +4761,17 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   /* Home: a little breathing room between the name and the photo. */
   .hero__photo { margin-top: clamp(1.75rem, 3.5vw, 3rem); }
 }
+@media (min-width: 900px) {
+  /* Get in touch on one line, sized to fit beside the photo. */
+  main .contact-cta .page-hero__title { display: block; white-space: nowrap; font-size: min(4.4vw, 5.25rem); }
+  main .contact-cta .page-hero__title span { display: inline; }
+  main .contact-cta .page-hero__title span + span::before { content: " "; }
+}
+@media (min-width: 900px) {
+  main .contact-cta .page-hero__title { font-size: min(5.4vw, 6.5rem); }
+  main .contact-cta.contact-cta { row-gap: clamp(1.5rem, 3.6svh, 2.4rem); }
+  main .contact-cta .contact-cta__side > .page-hero__photo img { object-position: 50% 20%; }
+}
+@media (min-width: 900px) {
+  main .contact-cta.contact-cta { padding-inline: max(var(--pad), (100vw - 76rem) / 2); }
+}
