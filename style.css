@@ -4757,3 +4757,7 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   .page--about section[aria-labelledby="changed-title"] .chapter__text { display: block; }
   .page--about section[aria-labelledby="changed-title"] .chapter__text > .story-photo { width: min(100%, 24rem); margin: clamp(2rem, 5svh, 3rem) auto 0; }
 }
+@media (min-width: 900px) {
+  /* Home: a little breathing room between the name and the photo. */
+  .hero__photo { margin-top: clamp(1.75rem, 3.5vw, 3rem); }
+}
