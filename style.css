@@ -4429,3 +4429,62 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 @media (min-width: 900px) {
   main > section.logos { min-height: 0; padding-block: clamp(3rem, 8svh, 5rem); gap: clamp(1.5rem, 4svh, 2.5rem); }
 }
+
+/* ===== Desktop only (900px and wider): requests of 10 Dec, 6:42pm ===== */
+@media (min-width: 900px) {
+  /* Menu: each page's word always in that page's colour, in bold. */
+  .site-nav a { font-weight: 700; }
+  .site-nav a[href="index.html"],
+  .page--about .site-nav a[href="index.html"],
+  .page--what-i-do .site-nav a[href="index.html"],
+  .page--media .site-nav a[href="index.html"],
+  .page--contact .site-nav a[href="index.html"] { color: #A383CE; }
+  .site-nav a[href="about.html"]     { color: #E2CB72; }
+  .site-nav a[href="what-i-do.html"] { color: #7DCBEE; }
+  .site-nav a[href="media.html"]     { color: var(--pink); }
+  .site-nav a[href="contact.html"]   { color: var(--green); }
+  .site-nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
+  .site-nav a:hover, .site-nav a:focus-visible { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
+
+  /* Home, Severe vision loss: a larger photo. */
+  .about { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .about__photo { width: min(100%, 29rem); justify-self: center; }
+
+  /* Home, Media: the press article and its button centred. */
+  .home-media__press { align-items: center; text-align: center; }
+  .home-media .button { background: var(--yellow); color: var(--ink); }
+
+  /* Get in touch: the heading on one line across the top, Work with me
+     under it, then the photo on the left and the details on the right. */
+  main .contact-cta.contact-cta {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    align-items: start;
+    row-gap: clamp(2rem, 5svh, 3.25rem);
+    min-height: 0;
+  }
+  main .contact-cta .page-hero__text { grid-column: 1; justify-self: center; text-align: center; }
+  main .contact-cta .page-hero__title { display: block; white-space: nowrap; font-size: min(8.5vw, 9rem); }
+  main .contact-cta .page-hero__title span { display: inline; }
+  main .contact-cta .page-hero__title span + span { margin-left: 0.25em; }
+  main .contact-cta .contact-cta__side {
+    grid-column: 1;
+    justify-self: center;
+    width: min(100%, 62rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto auto auto 1fr;
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    row-gap: clamp(1.25rem, 3svh, 2rem);
+    align-items: center;
+  }
+  main .contact-cta .contact-cta__side > .page-hero__photo { grid-column: 1; grid-row: 1 / -1; }
+  main .contact-cta .contact-cta__side > :not(.page-hero__photo) { grid-column: 2; }
+  main .contact-cta .contact-cta__side > .contact-cta__statement { grid-row: 2; }
+  main .contact-cta .contact-cta__side > .contact-cta__email { grid-row: 3; }
+  main .contact-cta .contact-cta__side > .button { grid-row: 4; }
+  main .contact-cta .contact-cta__side > .contact-cta__follow { grid-row: 5; }
+}
+@media (min-width: 900px) {
+  .site-nav a[aria-current], .site-nav a:hover, .site-nav a:focus-visible { text-decoration: none; }
+  .site-nav a:hover { opacity: 0.75; }
+}
