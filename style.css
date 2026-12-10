@@ -4315,3 +4315,10 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .contact-page__social a:focus-visible { box-shadow: 0 0 0 3px var(--green); }
 .contact-page__title { font-size: min(calc((100vw - 32px) / 4.6), 11.5rem); }
 .contact-page__title { font-size: min(calc((100vw - 2 * var(--pad)) / 5), 11.5rem); }
+/* Find me online: a row of round icon buttons. */
+.contact-page__social { flex-wrap: nowrap; gap: clamp(0.5rem, 2vw, 0.85rem); }
+.contact-page__social a { display: grid; place-items: center; width: clamp(2.9rem, 12vw, 3.5rem); aspect-ratio: 1; padding: 0; border-radius: 50%; }
+.contact-page__social svg { width: 55%; height: auto; }
+.contact-page__social-play { fill: #F8EFCB; }
+.contact-page__social a:hover .contact-page__social-play,
+.contact-page__social a:focus-visible .contact-page__social-play { fill: var(--ink); }
