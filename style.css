@@ -4519,3 +4519,69 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   main .contact-cta .contact-cta__side > .page-hero__photo + *,
   main .contact-cta .contact-cta__side > .contact-cta__follow { margin: 0; }
 }
+
+/* ===== About page, desktop only (900px and wider): layout of 10 Dec, 7:06pm ===== */
+@media (min-width: 900px) {
+  /* My story: photo on the left, the sentence large on the right. */
+  .page--about .page-hero--top { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: clamp(2.5rem, 5vw, 5rem); }
+  .page--about .page-hero--top .page-hero__photo { grid-column: 1; grid-row: 2; width: min(100%, 26rem); justify-self: center; }
+  .page--about .page-hero--top .page-hero__intro { grid-column: 2; grid-row: 2; max-width: 17em; font-size: clamp(1.75rem, 3vw, 2.75rem); line-height: 1.2; }
+  .page--about .page-hero--top .page-hero__intro p { font-size: inherit; line-height: inherit; }
+
+  /* Every heading a little smaller and centred (Unstoppable included). */
+  .page--about .story-start__title { font-size: calc(var(--section-title-size) * 0.8); text-align: center; justify-self: center; }
+
+  /* My diagnosis: paragraphs across the page, the three eyes in a row below. */
+  .page--about .story-start { display: block; }
+  .page--about .story-start > .story-start__title { margin-bottom: 24px; }
+  .page--about .story-start > .eye-scans {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas: "normal left right";
+    width: min(100%, 60rem);
+    margin: clamp(2rem, 5svh, 3rem) auto 0;
+  }
+  .page--about .eye-scans__eye--normal { width: auto; justify-self: stretch; }
+
+  /* Growing up: paragraphs across the page, the two photos side by side below. */
+  .page--about section[aria-labelledby="growing-up-title"] .chapter__text { display: block; }
+  .page--about section[aria-labelledby="growing-up-title"] .photo-pair {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 2.5vw, 2rem);
+    align-items: start;
+    width: min(100%, 48rem);
+    aspect-ratio: auto;
+    margin: clamp(2rem, 5svh, 3rem) auto 0;
+  }
+  .page--about section[aria-labelledby="growing-up-title"] .photo-pair__photo { position: static; width: 100%; }
+
+  /* Evidence Bank: a smaller golf photo, level with the three paragraphs. */
+  .page--about section[aria-labelledby="awareness-title"] .chapter__text > .story-photo { width: min(100%, 19rem); }
+
+  /* My greatest discovery: the photo on the left (the golf photo's size), the words on the right. */
+  .page--about .statement { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+  .page--about .statement > .story-photo { grid-column: 1; grid-row: 1 / span 2; width: min(100%, 19rem); }
+  .page--about .statement > .statement__label,
+  .page--about .statement > .statement__quote { grid-column: 2; }
+
+  /* Turning point: paragraphs across the page, then the steps beside a smaller snowboard photo. */
+  .page--about section[aria-labelledby="changed-title"] .chapter__text { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); }
+  .page--about section[aria-labelledby="changed-title"] .chapter__text > .prose { grid-column: 1 / -1; }
+  .page--about section[aria-labelledby="changed-title"] .chapter__text > .chapter__quote { grid-column: 1; grid-row: 3; align-self: center; margin-top: 0; }
+  .page--about section[aria-labelledby="changed-title"] .chapter__text > .story-photo { grid-column: 2; grid-row: 3; width: min(100%, 17rem); margin-top: clamp(1.5rem, 4svh, 2.5rem); }
+  .page--about section[aria-labelledby="changed-title"] .chapter__quote > p { font-size: clamp(1.75rem, 2.6vw, 2.4rem); }
+  .page--about section[aria-labelledby="changed-title"] .chapter__quote ol { font-size: clamp(1.15rem, 1.6vw, 1.45rem); }
+  .page--about section[aria-labelledby="changed-title"] .chapter__quote li { margin-bottom: 0.6em; }
+}
+@media (min-width: 900px) {
+  .page--about .story-start > .prose p,
+  .page--about section[aria-labelledby="growing-up-title"] .prose p,
+  .page--about section[aria-labelledby="changed-title"] .prose p { max-width: none; }
+  .page--about .page-hero--top .page-hero__intro { max-width: 12.5em; font-size: clamp(2rem, 3.4vw, 3.1rem); line-height: 1.15; }
+  .page--about section[aria-labelledby="changed-title"] .chapter__quote ol { font-size: clamp(1.25rem, 1.8vw, 1.6rem); }
+}
+@media (min-width: 900px) {
+  .page--about .page-hero--top .page-hero__intro { max-width: 14.5em; }
+  .page--about .story-start > .eye-scans { width: min(100%, 50rem); }
+}
