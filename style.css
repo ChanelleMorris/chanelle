@@ -4644,3 +4644,27 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   .page--about section[aria-labelledby="changed-title"] .chapter__text > .chapter__quote { grid-column: 1; grid-row: 3; margin-top: clamp(1.25rem, 3svh, 2rem); }
   .page--about section[aria-labelledby="changed-title"] .chapter__text > .story-photo { grid-column: 2; grid-row: 2 / span 2; align-self: center; width: min(100%, 28rem); margin: 0 auto; }
 }
+
+/* ===== About, desktop only (900px and wider): requests of 10 Dec, 7:24pm ===== */
+@media (min-width: 900px) {
+  /* My story: slightly smaller, still large. */
+  .page--about h1.page-hero__title { font-size: calc(var(--page-title-size) * 0.88); }
+
+  /* Paragraphs a little bigger throughout the page. */
+  .page--about main .prose p { font-size: clamp(1.15rem, 1.45vw, 1.4rem); line-height: 1.45; }
+
+  /* Unstoppable: the quote on one line across the page, then the links below. */
+  .page--about .chapter__text > .story-quote {
+    grid-column: 1 / -1;
+    max-width: none;
+    margin: clamp(2rem, 5svh, 3rem) 0 0;
+    text-align: center;
+    font-size: min(calc((100vw - 2 * var(--pad)) / 30), 2.6rem);
+  }
+  .page--about .chapter__text > .story-quote span { display: inline; white-space: normal; }
+  .page--about .chapter__text > .story-quote span + span::before { content: " "; }
+}
+@media (min-width: 900px) {
+  .page--about h1.page-hero__title { justify-self: center; text-align: center; }
+  .page--about .page-hero--top .page-hero__intro p { font-size: inherit; line-height: inherit; }
+}
