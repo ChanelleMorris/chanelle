@@ -4174,3 +4174,4 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .press-item__slot { width: 100%; max-width: none; margin: 0; }
 .press-item__snippet { margin-top: 0; padding-top: clamp(1.25rem, 3svh, 1.75rem); }
 .press-item__title { color: var(--ink); }
+.panel .panels__buttons .button { white-space: nowrap; font-size: min(1.25rem, 5.4vw); }
