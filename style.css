@@ -4301,3 +4301,17 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .contact-page .contact-page__email { text-transform: none; }
 .contact-page__social { gap: 0.5rem; }
 .contact-page__social a { padding: 0.5em 0.85em; font-size: clamp(0.9rem, 1.2vw, 1rem); }
+.contact-page__title { font-size: min(calc(var(--page-title-size) * 1.18), calc((100vw - 32px) / 4.3)); }
+.contact-page__form-title { text-align: center; }
+/* Email and socials: a light yellow card with black writing and a green email button. */
+.contact-page__card--details { background: #F8EFCB; color: var(--ink); }
+.contact-page__card--details .contact-page__label { color: var(--ink); }
+.contact-page .contact-page__email { background: var(--green); color: var(--ink); }
+.contact-page .contact-page__email:hover,
+.contact-page .contact-page__email:focus-visible { background: var(--ink); color: var(--yellow); }
+.contact-page__social a { border-color: var(--ink); color: var(--ink); }
+.contact-page__social a:hover,
+.contact-page__social a:focus-visible { background: var(--ink); color: var(--yellow); }
+.contact-page__social a:focus-visible { box-shadow: 0 0 0 3px var(--green); }
+.contact-page__title { font-size: min(calc((100vw - 32px) / 4.6), 11.5rem); }
+.contact-page__title { font-size: min(calc((100vw - 2 * var(--pad)) / 5), 11.5rem); }
