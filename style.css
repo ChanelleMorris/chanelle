@@ -4161,3 +4161,15 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .panel__slot { display: grid; place-items: center; text-align: center; margin: clamp(1.5rem, 4svh, 2.25rem) 0 0; aspect-ratio: 3 / 4; border: 3px dashed var(--ink); border-radius: 1rem; font-weight: 700; }
 .panel__slot { color: var(--ink); }
 .page--media .panels--services { padding-bottom: clamp(1.25rem, 3.5svh, 2.25rem); }
+
+/* Media Articles: headline, publication, button, then a snippet of the article. */
+.press-list { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(3.5rem, 9svh, 5rem) clamp(2rem, 5vw, 4rem); }
+@media (min-width: 760px) { .press-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.press-item { display: flex; flex-direction: column; align-items: flex-start; }
+.press-item__title { margin: 0; color: var(--yellow); font-size: clamp(1.5rem, 3.2vw, 2.25rem); line-height: 1.1; font-weight: 700; text-transform: uppercase; }
+.press-item__source { margin: 0.6rem 0 1.25rem; font-weight: 700; font-size: clamp(1.05rem, 1.6vw, 1.25rem); }
+.press-item__snippet { margin: clamp(1.25rem, 3svh, 1.75rem) 0 0; width: 100%; margin-top: auto; padding-top: clamp(1.25rem, 3svh, 1.75rem); }
+.press-item__snippet img { display: block; width: 100%; height: auto; border-radius: 1rem; }
+.press-item__slot { display: grid; place-items: center; text-align: center; aspect-ratio: 3 / 4; border: 3px dashed var(--yellow); border-radius: 1rem; font-weight: 700; color: var(--ink); }
+.press-item__slot { width: 100%; max-width: none; margin: 0; }
+.press-item__snippet { margin-top: 0; padding-top: clamp(1.25rem, 3svh, 1.75rem); }
