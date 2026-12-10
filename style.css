@@ -4893,3 +4893,43 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   /* Home, Speaking: a small Learn more button, centred, like the Media one. */
   .services .services__more { width: auto; max-width: max-content; align-self: center; justify-self: center; margin-inline: auto; }
 }
+@media (min-width: 900px) {
+  /* Media top: a layered pair. The podcast photo large at the back, the ABC
+     photo smaller in front, overlapping its lower left corner. */
+  .page-hero--media { align-items: center; row-gap: clamp(1rem, 3svh, 2rem); }
+  .page-hero--media > .media-pair--hero {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: repeat(12, auto);
+    gap: 0;
+    width: min(100%, 36rem);
+    justify-self: center;
+    padding-bottom: clamp(1.5rem, 4svh, 3rem);
+  }
+  .page-hero--media > .media-pair--hero > figure { margin: 0; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 1.25rem; }
+  .page-hero--media > .media-pair--hero > figure img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+  .page-hero--media > .media-pair--hero > figure:first-child { grid-column: 4 / 13; grid-row: 1 / 10; }
+  .page-hero--media > .media-pair--hero > figure:last-child {
+    grid-column: 1 / 7; grid-row: 6 / 13;
+    z-index: 1;
+    align-self: end;
+    outline: clamp(6px, 0.8vw, 10px) solid var(--pink);
+    translate: 0 clamp(1.5rem, 4svh, 3rem);
+  }
+}
+@media (min-width: 900px) {
+  /* Heading and words stacked on the left; the layered photos beside both. */
+  .page-hero--media { grid-template-rows: auto 1fr; align-items: start; }
+  .page-hero--media > h1.page-hero__title { grid-column: 1; grid-row: 1; align-self: end; }
+  .page-hero--media > .page-hero__intro { grid-column: 1; grid-row: 2; align-self: start; }
+  .page-hero--media > .media-pair--hero { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .page--media h1.page-hero__title { font-size: min(calc((100vw - 2 * var(--pad)) / 7), 24svh); }
+}
+@media (min-width: 900px) {
+  /* Centre the heading and words against the layered photos. */
+  .page-hero--media { grid-template-rows: 1fr auto auto 1fr; row-gap: 0; }
+  .page-hero--media > h1.page-hero__title { grid-row: 2; margin-bottom: clamp(1rem, 2.5svh, 1.75rem); }
+  .page-hero--media > .page-hero__intro { grid-row: 3; }
+  .page-hero--media > .media-pair--hero { grid-row: 1 / -1; }
+}
+@media (min-width: 900px) { .page--media .page-hero--media > h1.page-hero__title.page-hero__title { margin-bottom: clamp(1.25rem, 3svh, 2rem); } }
