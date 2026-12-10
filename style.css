@@ -4623,3 +4623,24 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .chapter__links .button.button--tile { gap: 0; }
 .chapter__links .button.button--tile::after { margin-left: 0.5em; font-size: 1.25em; font-weight: 700; line-height: 1; }
 .chapter__links .button.button--tile { display: inline-block; }
+
+/* ===== Desktop only (900px and wider): requests of 10 Dec, 7:22pm ===== */
+@media (min-width: 900px) {
+  /* Menu: a little space above the words so they aren't cut off at the top. */
+  .site-header { height: calc(var(--header-h) + clamp(8px, 1.2vw, 16px)); padding-top: clamp(8px, 1.2vw, 16px); }
+
+  /* My story: the photo a little lower and larger. */
+  .page--about .page-hero--top .page-hero__photo { width: min(100%, 31rem); margin-top: clamp(1rem, 3svh, 2rem); }
+
+  /* Evidence Bank: paragraphs across the page, the golf photo centred below (like Growing up). */
+  .page--about section[aria-labelledby="awareness-title"] .chapter__text { display: block; }
+  .page--about section[aria-labelledby="awareness-title"] .prose p { max-width: none; }
+  .page--about section[aria-labelledby="awareness-title"] .chapter__text > .story-photo { width: min(100%, 24rem); margin: clamp(2rem, 5svh, 3rem) auto 0; }
+
+  /* Turning point: all the words on the left, a large snowboard photo on the right, level with them. */
+  .page--about section[aria-labelledby="changed-title"] .chapter__text { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: center; }
+  .page--about section[aria-labelledby="changed-title"] .chapter__text > .prose { grid-column: 1; grid-row: 2; }
+  .page--about section[aria-labelledby="changed-title"] .chapter__text > .prose p { max-width: none; }
+  .page--about section[aria-labelledby="changed-title"] .chapter__text > .chapter__quote { grid-column: 1; grid-row: 3; margin-top: clamp(1.25rem, 3svh, 2rem); }
+  .page--about section[aria-labelledby="changed-title"] .chapter__text > .story-photo { grid-column: 2; grid-row: 2 / span 2; align-self: center; width: min(100%, 28rem); margin: 0 auto; }
+}
