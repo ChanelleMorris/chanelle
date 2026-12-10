@@ -4998,3 +4998,7 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   /* Speaking: the page heading centred, like the other pages. */
   .page--speaker h1.page-hero__title.page-hero__title { justify-self: center; align-self: center; text-align: center; margin-inline: auto; width: 100%; }
 }
+
+/* Drop-down tabs keep their colour when tapped, clicked or hovered (all screens). */
+.panel__summary:hover { background: var(--purple); }
+.page--media .panel__summary:hover { background: var(--yellow); }
