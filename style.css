@@ -4150,3 +4150,7 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .social-button:hover, .social-button:focus-visible { background: var(--ink); color: var(--yellow); }
 .social-button:hover .social-button__play, .social-button:focus-visible .social-button__play { fill: var(--ink); }
 .panels--interviews .articles { margin-top: 0; }
+.panels--articles:not(.panels--interviews) .article { background: var(--off-white); border-radius: 1rem; border: 0; }
+.article a { font-weight: 700; }
+.article__source { font-weight: 700; color: #6F4FA0; font-size: 0.6em; margin-top: 0.6rem; }
+.article__desc { margin: 0.5rem 0 0; font-size: 0.6em; line-height: 1.4; }
