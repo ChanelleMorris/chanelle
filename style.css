@@ -4775,3 +4775,22 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 @media (min-width: 900px) {
   main .contact-cta.contact-cta { padding-inline: max(var(--pad), (100vw - 76rem) / 2); }
 }
+@media (min-width: 900px) {
+  /* Evidence Bank: larger words on the left, golf photo on the right; then
+     My greatest discovery flips it: New Zealand photo left, quote right.
+     Both photos the same size. */
+  .page--about section[aria-labelledby="awareness-title"] .chapter__text {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    column-gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .page--about section[aria-labelledby="awareness-title"] .chapter__text > .story-start__title { grid-column: 1 / -1; }
+  .page--about section[aria-labelledby="awareness-title"] .chapter__text > .prose { grid-column: 1; grid-row: 2; }
+  .page--about section[aria-labelledby="awareness-title"] .prose p { font-size: clamp(1.25rem, 1.7vw, 1.6rem); line-height: 1.45; }
+  .page--about section[aria-labelledby="awareness-title"] .chapter__text > .story-photo,
+  .page--about .statement > .story-photo { width: min(100%, 22rem); }
+  .page--about section[aria-labelledby="awareness-title"] .chapter__text > .story-photo { grid-column: 2; grid-row: 2; margin: 0 auto; }
+  .page--about .statement { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); column-gap: clamp(2.5rem, 5vw, 5rem); padding-inline: var(--pad); }
+  .page--about .statement > .story-photo { margin: 0 auto; }
+}
