@@ -6,7 +6,7 @@
   <!-- Security: only load code, styles and fonts from this site and Google Fonts;
        no plugins, no framing tricks; the contact form only sends to its Cloudflare
        Worker (source in _worker/). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://chanelle-contact.blue-haze-0983.workers.dev; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://chanelle-contact.blue-haze-0983.workers.dev; form-action 'self'; base-uri 'self'; object-src 'none'; frame-src https://www.youtube-nocookie.com">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Media · Chanelle Morris</title>
   <meta name="description" content="Podcasts, videos, press and brand collaborations featuring Chanelle Morris.">
@@ -14,9 +14,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261210160604">
+  <link rel="stylesheet" href="style.css?v=20261210161415">
 
-  <script src="main.js?v=20261210160604" defer></script>
+  <script src="main.js?v=20261210161415" defer></script>
 </head>
 <body class="page page--media">
   <header class="site-header">
@@ -177,8 +177,16 @@
     <section class="panels panels--content" id="content" aria-labelledby="content-heading">
       <h2 class="panels__heading" id="content-heading">Content</h2>
       <!-- Examples of Chanelle's content go here. -->
+      <ul class="videos videos--content">
+        <li class="video video--embed">
+          <h3 class="video__title">Sydney Metro Takeover with the Petbarn Foundation</h3>
+          <div class="video__frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/WP1e5zO956A" title="Sydney Metro takeover, a Petbarn Foundation video with Chanelle and Seeing Eye Dogs puppies" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <span class="video__meta">Petbarn Australia <a class="video__watch" href="https://www.youtube.com/watch?v=WP1e5zO956A" target="_blank" rel="noopener">▶ Watch on YouTube<span class="visually-hidden"> (opens in a new tab)</span></a></span>
+        </li>
+      </ul>
       <ul class="gallery">
-        <li class="gallery__item photo-slot content-slot" aria-hidden="true">Content coming soon</li>
         <li class="gallery__item photo-slot content-slot" aria-hidden="true">Content coming soon</li>
         <li class="gallery__item photo-slot content-slot" aria-hidden="true">Content coming soon</li>
         <li class="gallery__item photo-slot content-slot" aria-hidden="true">Content coming soon</li>
