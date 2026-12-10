@@ -4201,3 +4201,4 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .page--media .panels--gallery { padding-top: clamp(1rem, 3svh, 2rem); padding-bottom: clamp(1.25rem, 3.5svh, 2.25rem); }
 .page--media .panels--gallery .gallery { margin-top: 0; }
 .gallery__item img.gallery__img--top { object-position: 50% 12%; }
+.contact-cta__slot { width: 100%; max-width: none; aspect-ratio: 2 / 3; display: grid; place-items: center; color: var(--ink); font-weight: 700; }
