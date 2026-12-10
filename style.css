@@ -5065,3 +5065,13 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   .page--speaker h1.page-hero__title,
   .page--media h1.page-hero__title { text-align: center; justify-self: center; align-self: center; margin-inline: auto; width: 100%; }
 }
+@media (min-width: 900px) {
+  /* Media drop-downs: the photo exactly as tall as the dot points beside it. */
+  .page--media .panel__body > .panel__figure {
+    grid-row: 3; align-self: stretch; justify-self: start;
+    position: relative; width: auto; height: auto; aspect-ratio: 3 / 4;
+    margin: 0; overflow: hidden;
+  }
+  .page--media .panel__body > .panel__figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .page--media .panel__body > .create-list { margin-block: 0; }
+}
