@@ -468,7 +468,8 @@ function enhanceSelect(select) {
 })();
 
 /* Home: size Chanelle's name so its widest line fills the same share of the
-   width as before, whatever the typeface's letter widths. */
+   width as before, whatever the typeface's letter widths. On computers
+   (900px and wider) it fills nearly the whole width. */
 (() => {
   const name = document.querySelector('.hero__name');
   const stage = name && name.closest('.hero__stage');
@@ -493,7 +494,7 @@ function enhanceSelect(select) {
     const pad = getComputedStyle(stage);
     const available = stage.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
     if (!base || !lineWidth || !available) return;
-    stage.style.setProperty('--hero-name-size', (base * (available * 0.83) / lineWidth).toFixed(2) + 'px');
+    stage.style.setProperty('--hero-name-size', (base * (available * (window.matchMedia('(min-width: 900px)').matches ? 0.97 : 0.83)) / lineWidth).toFixed(2) + 'px');
   };
   fit();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);

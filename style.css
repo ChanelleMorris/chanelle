@@ -4585,3 +4585,41 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   .page--about .page-hero--top .page-hero__intro { max-width: 14.5em; }
   .page--about .story-start > .eye-scans { width: min(100%, 50rem); }
 }
+
+/* About: "Public speaking" and "Social media" as outlined pills with an arrow. */
+.chapter__links:has(.button--tile) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.button--tile {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  aspect-ratio: auto;
+  padding: 0.6em 1.2em;
+  border: 2.5px solid var(--pink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.button--tile span { display: inline; }
+.button--tile::after { content: "→"; color: var(--pink); font-size: 1.1em; transition: translate 0.2s ease; }
+.button--tile:hover,
+.button--tile:focus-visible { background: var(--pink); color: var(--ink); }
+.button--tile:hover::after,
+.button--tile:focus-visible::after { color: var(--ink); translate: 0.15em 0; }
+.chapter__links .button.button--tile { background: transparent; color: var(--ink); border: 2.5px solid var(--pink); padding: 0.55em 1em; font-size: clamp(0.95rem, 3.6vw, 1.3rem); }
+.chapter__links .button.button--tile::after { content: "→"; display: inline; position: static; inset: auto; color: var(--pink); }
+.chapter__links .button.button--tile:hover,
+.chapter__links .button.button--tile:focus-visible { background: var(--pink); }
+.chapter__links .button.button--tile:hover::after,
+.chapter__links .button.button--tile:focus-visible::after { color: var(--ink); }
+.chapter__links .button.button--tile { gap: 0; }
+.chapter__links .button.button--tile::after { margin-left: 0.5em; font-size: 1.25em; font-weight: 700; line-height: 1; }
+.chapter__links .button.button--tile { display: inline-block; }
