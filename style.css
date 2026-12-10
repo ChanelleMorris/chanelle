@@ -4994,3 +4994,7 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   /* Home: Speaker • Creator • Advocate in plain Arial, not stretched taller. */
   .page--home .hero__roles { transform: none; }
 }
+@media (min-width: 900px) {
+  /* Speaking: the page heading centred, like the other pages. */
+  .page--speaker h1.page-hero__title.page-hero__title { justify-self: center; align-self: center; text-align: center; margin-inline: auto; width: 100%; }
+}
