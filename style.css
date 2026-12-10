@@ -4508,3 +4508,14 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   main .contact-cta .contact-cta__side > .page-hero__photo + * { margin-top: 2rem; }
   main .contact-cta .contact-cta__side > .contact-cta__follow { margin-bottom: 2rem; }
 }
+@media (min-width: 900px) {
+  /* Get in touch details: a group in the middle of the photo, between the first and second spacing. */
+  main .contact-cta .contact-cta__side { grid-template-rows: 1fr auto auto auto auto 1fr; row-gap: clamp(2.25rem, 6svh, 3.5rem); }
+  main .contact-cta .contact-cta__side > .page-hero__photo { grid-row: 1 / -1; }
+  main .contact-cta .contact-cta__side > .contact-cta__statement { grid-row: 2; }
+  main .contact-cta .contact-cta__side > .contact-cta__email { grid-row: 3; }
+  main .contact-cta .contact-cta__side > .button { grid-row: 4; }
+  main .contact-cta .contact-cta__side > .contact-cta__follow { grid-row: 5; }
+  main .contact-cta .contact-cta__side > .page-hero__photo + *,
+  main .contact-cta .contact-cta__side > .contact-cta__follow { margin: 0; }
+}
