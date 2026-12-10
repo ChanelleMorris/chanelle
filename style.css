@@ -5058,3 +5058,10 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .contact-page__card--details,
 .contact-page__card--form { background: var(--yellow); }
 .contact-page__social-play { fill: var(--yellow); }
+
+/* Phones and small tablets (under 900px): page headings centred, like Contact. */
+@media (max-width: 899px) {
+  .page--about h1.page-hero__title,
+  .page--speaker h1.page-hero__title,
+  .page--media h1.page-hero__title { text-align: center; justify-self: center; align-self: center; margin-inline: auto; width: 100%; }
+}
