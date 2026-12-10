@@ -14,9 +14,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261210151315">
+  <link rel="stylesheet" href="style.css?v=20261210151741">
 
-  <script src="main.js?v=20261210151315" defer></script>
+  <script src="main.js?v=20261210151741" defer></script>
 </head>
 <body class="page page--media">
   <header class="site-header">
@@ -91,6 +91,7 @@
             <li>Beauty</li>
             <li>Adventure</li>
           </ul>
+          <div class="photo-slot panel__slot" aria-hidden="true">Image coming soon</div>
           <ul class="social-buttons" aria-label="Follow Chanelle">
             <li><a class="social-button" href="https://www.tiktok.com/@chanellemorriss" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.6 2h-3.4v13.3a3.1 3.1 0 1 1-2.2-3V8.8a6.6 6.6 0 1 0 5.6 6.5V8.6a8 8 0 0 0 4.4 1.4V6.6a4.5 4.5 0 0 1-4.4-4.6z"/></svg><span>TikTok</span></a></li>
             <li><a class="social-button" href="https://www.instagram.com/chanellemorriss/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg><span>Instagram</span></a></li>
@@ -143,6 +144,7 @@
             <li>Chats From A Chair podcast</li>
             <li>The CUSP Podcast</li>
           </ul>
+          <div class="photo-slot panel__slot" aria-hidden="true">Image coming soon</div>
         </div>
       </details>
     </section>
@@ -243,8 +245,7 @@
 
     <section class="panels panels--articles" id="press" aria-labelledby="articles-heading">
       <h2 class="panels__heading" id="articles-heading">Articles</h2>
-      <!-- More articles: replace an "Article link coming soon" box with
-           <li class="article"><a href="LINK" target="_blank" rel="noopener">Article title</a> <span class="article__source">Publication</span></li> -->
+      <!-- Each article is a press block: label, headline, summary, button and photo. -->
       <div class="page-hero press">
         <div class="page-hero__text">
           <p class="page-hero__label">In the press</p>
@@ -261,23 +262,66 @@
           <img src="images/press/clear-vision-article.jpg" width="1056" height="1584" alt="The newspaper article ‘Clear vision for a future’, with a photo of Chanelle in a blue suit" loading="lazy" decoding="async">
         </figure>
       </div>
-      <ul class="articles" aria-label="More news articles">
-        <li class="article">
-          <a href="https://www.abc.net.au/news/2026-10-11/love-story-chanelle-jed-meet-cute-golf-vision-impairment/107233342" target="_blank" rel="noopener">Love story: Being vision impaired made me feel unlovable, then I met Jed<span class="visually-hidden"> (opens in a new tab)</span></a>
-          <span class="article__source">ABC News · October 2026</span>
-          <p class="article__desc">Chanelle and her partner Jed share how they met at a driving range, and why her vision impairment was never a barrier to their love.</p>
-        </li>
-        <li class="article">
-          <a href="https://au.news.yahoo.com/brutal-bus-predicament-leaves-aussie-woman-25-sobbing-im-freaking-out-050550792.html" target="_blank" rel="noopener">Brutal bus predicament leaves Aussie woman, 25, sobbing: ‘I’m freaking out’<span class="visually-hidden"> (opens in a new tab)</span></a>
-          <span class="article__source">Yahoo News Australia · August 2024</span>
-          <p class="article__desc">Chanelle opens up about how frightening catching a bus can be with low vision, and the simple change that could help others.</p>
-        </li>
-        <li class="article">
-          <a href="https://www.mackayandwhitsundaylife.com/article/3-3-million-federal-funding-for-disability-workers" target="_blank" rel="noopener">$3.3 Million Federal Funding For Disability Workers<span class="visually-hidden"> (opens in a new tab)</span></a>
-          <span class="article__source">Mackay and Whitsunday Life · August 2023</span>
-          <p class="article__desc">Chanelle shares how the right support at work helped her grow from HR Assistant to Executive Assistant at Feros Care.</p>
-        </li>
-      </ul>
+      <div class="page-hero press press--article">
+        <div class="page-hero__text">
+          <p class="page-hero__label">ABC News · October 2026</p>
+          <h3 class="page-hero__title page-hero__title--long">Love story: Being vision impaired made me feel unlovable, then I met Jed</h3>
+          <div class="prose page-hero__intro">
+            <p>Chanelle and her partner Jed share how they met at a driving range, and why her vision impairment was never a barrier to their love.</p>
+          </div>
+          <div class="page-hero__buttons">
+            <a class="button button--pink" href="https://www.abc.net.au/news/2026-10-11/love-story-chanelle-jed-meet-cute-golf-vision-impairment/107233342" target="_blank" rel="noopener">Read the article<span class="visually-hidden"> (opens in a new tab)</span></a>
+          </div>
+        </div>
+        <figure class="page-hero__photo">
+          <img src="images/photos/nz-golf-1024.jpg" srcset="images/photos/nz-golf-640.jpg 640w, images/photos/nz-golf-1024.jpg 1024w" sizes="(max-width: 700px) 100vw, 40vw" width="1024" height="1365" alt="Chanelle smiling with her arms raised on a golf course in front of snowy mountains" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <div class="page-hero press press--article">
+        <div class="page-hero__text">
+          <p class="page-hero__label">Yahoo News Australia · August 2024</p>
+          <h3 class="page-hero__title page-hero__title--long">Brutal bus predicament leaves Aussie woman, 25, sobbing: ‘I’m freaking out’</h3>
+          <div class="prose page-hero__intro">
+            <p>Chanelle opens up about how frightening catching a bus can be with low vision, and the simple change that could help others.</p>
+          </div>
+          <div class="page-hero__buttons">
+            <a class="button button--pink" href="https://au.news.yahoo.com/brutal-bus-predicament-leaves-aussie-woman-25-sobbing-im-freaking-out-050550792.html" target="_blank" rel="noopener">Read the article<span class="visually-hidden"> (opens in a new tab)</span></a>
+          </div>
+        </div>
+        <figure class="page-hero__photo">
+          <img src="images/photos/cane-standing-1024.jpg" srcset="images/photos/cane-standing-640.jpg 640w, images/photos/cane-standing-1024.jpg 1024w" sizes="(max-width: 700px) 100vw, 40vw" width="1024" height="1536" alt="Chanelle standing on the rocks by the sea, holding her white cane" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <div class="page-hero press press--article">
+        <div class="page-hero__text">
+          <p class="page-hero__label">Mackay and Whitsunday Life · August 2023</p>
+          <h3 class="page-hero__title page-hero__title--long">$3.3 Million Federal Funding For Disability Workers</h3>
+          <div class="prose page-hero__intro">
+            <p>Chanelle shares how the right support at work helped her grow from HR Assistant to Executive Assistant at Feros Care.</p>
+          </div>
+          <div class="page-hero__buttons">
+            <a class="button button--pink" href="https://www.mackayandwhitsundaylife.com/article/3-3-million-federal-funding-for-disability-workers" target="_blank" rel="noopener">Read the article<span class="visually-hidden"> (opens in a new tab)</span></a>
+          </div>
+        </div>
+        <figure class="page-hero__photo">
+          <img src="images/photos/green-dress-portrait-1024.jpg" srcset="images/photos/green-dress-portrait-640.jpg 640w, images/photos/green-dress-portrait-1024.jpg 1024w" sizes="(max-width: 700px) 100vw, 40vw" width="1024" height="1536" alt="Chanelle smiling in a green blazer dress" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <div class="page-hero press press--article">
+        <div class="page-hero__text">
+          <p class="page-hero__label">Feros Care · Inclusive Employment Hub</p>
+          <h3 class="page-hero__title page-hero__title--long">Finding a role that works for you</h3>
+          <div class="prose page-hero__intro">
+            <p>In this video for Feros Care, Chanelle shares how she found an inclusive role that works with her vision impairment.</p>
+          </div>
+          <div class="page-hero__buttons">
+            <a class="button button--pink" href="https://www.feroscare.com.au/careers/inclusive-employment-hub" target="_blank" rel="noopener">Watch the video<span class="visually-hidden"> (opens in a new tab)</span></a>
+          </div>
+        </div>
+        <figure class="page-hero__photo">
+          <img src="images/photos/graduation-1024.jpg" srcset="images/photos/graduation-640.jpg 640w, images/photos/graduation-1024.jpg 1024w" sizes="(max-width: 700px) 100vw, 40vw" width="1024" height="1365" alt="Chanelle celebrating in her graduation gown and cap with her arms raised" loading="lazy" decoding="async">
+        </figure>
+      </div>
     </section>
 
     <section class="panels panels--articles panels--interviews" id="interviews" aria-labelledby="interviews-heading">
