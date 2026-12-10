@@ -4154,3 +4154,5 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .article a { font-weight: 700; }
 .article__source { font-weight: 700; color: #6F4FA0; font-size: 0.6em; margin-top: 0.6rem; }
 .article__desc { margin: 0.5rem 0 0; font-size: 0.6em; line-height: 1.4; }
+.panel__figure { margin: clamp(1.5rem, 4svh, 2.25rem) 0 0; }
+.panel__figure img { border-radius: 1rem; }
