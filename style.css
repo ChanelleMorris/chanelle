@@ -4202,3 +4202,102 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .page--media .panels--gallery .gallery { margin-top: 0; }
 .gallery__item img.gallery__img--top { object-position: 50% 12%; }
 .contact-cta__slot { width: 100%; max-width: none; aspect-ratio: 2 / 3; display: grid; place-items: center; color: var(--ink); font-weight: 700; }
+
+/* ===== Contact page: title band, then the photo beside two cards ===== */
+.contact-page {
+  padding: clamp(3rem, 8svh, 5.5rem) clamp(16px, 4vw, 4rem) clamp(3.5rem, 9svh, 6rem);
+  background: var(--green);
+  color: var(--ink);
+}
+.contact-page__head { text-align: center; margin: 0 auto clamp(2rem, 5svh, 3.5rem); }
+.contact-page__title {
+  margin: 0;
+  color: var(--yellow);
+  font-size: var(--page-title-size);
+  font-weight: 700;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+.contact-page__lead { margin: 0.6rem 0 0; font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.2; }
+
+.contact-page__layout {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  max-width: 72rem;
+  margin: 0 auto;
+}
+@media (min-width: 900px) {
+  .contact-page__layout { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: start; }
+  .contact-page__photo { position: sticky; top: 6rem; }
+}
+.contact-page__photo { margin: 0; width: min(100%, 30rem); justify-self: center; aspect-ratio: 2 / 3; border-radius: 1.25rem; overflow: hidden; }
+.contact-page__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 899px) { .contact-page__photo { width: min(100%, 24rem); } }
+
+.contact-page__panel { display: grid; gap: clamp(1.25rem, 3vw, 2rem); }
+.contact-page__card { border-radius: 1.25rem; padding: clamp(1.5rem, 4vw, 2.5rem); }
+
+/* Email and socials: a black card with yellow writing. */
+.contact-page__card--details { background: var(--ink); color: var(--off-white); text-align: center; }
+.contact-page__label {
+  margin: 0 0 0.85rem;
+  color: var(--yellow);
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.contact-page__label--online { margin-top: clamp(1.75rem, 4svh, 2.25rem); }
+.contact-page .contact-page__email {
+  max-width: 100%;
+  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  overflow-wrap: anywhere;
+}
+.contact-page .contact-page__email:hover,
+.contact-page .contact-page__email:focus-visible { background: var(--green); color: var(--ink); }
+.contact-page__social { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.contact-page__social a {
+  display: inline-block;
+  padding: 0.55em 1.1em;
+  border: 2px solid var(--yellow);
+  border-radius: 999px;
+  color: var(--yellow);
+  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+  font-weight: 700;
+  text-decoration: none;
+}
+.contact-page__social a:hover,
+.contact-page__social a:focus-visible { background: var(--yellow); color: var(--ink); outline: none; }
+.contact-page__social a:focus-visible { box-shadow: 0 0 0 3px var(--off-white); }
+
+/* The enquiry form: a yellow card with soft white boxes. */
+.contact-page__card--form { background: var(--yellow); }
+.contact-page__form-title {
+  margin: 0 0 clamp(1.25rem, 3svh, 1.75rem);
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+.contact-page .contact__form {
+  --field-colour: var(--off-white);
+  width: 100%;
+  padding: 0;
+  background: none;
+  justify-items: stretch;
+  gap: clamp(1rem, 2.5svh, 1.35rem);
+}
+.contact-page .contact__field label { font-size: clamp(1.05rem, 1.4vw, 1.2rem); font-weight: 700; }
+.contact-page .contact__field input,
+.contact-page .contact__field textarea,
+.contact-page .select__button { border-radius: 0.6rem; font-size: clamp(1.05rem, 1.3vw, 1.2rem); }
+.contact-page .select__list { border-radius: 0.6rem; }
+.contact-page .contact__form .contact__submit { justify-self: stretch; width: 100%; font-size: clamp(1.15rem, 2vw, 1.4rem); }
+.contact-page .contact__reply { text-align: center; }
+@media (max-width: 560px) { .contact-page .contact__row { grid-template-columns: 1fr; } }
+.contact-page .contact-page__email { text-transform: none; }
+.contact-page__social { gap: 0.5rem; }
+.contact-page__social a { padding: 0.5em 0.85em; font-size: clamp(0.9rem, 1.2vw, 1rem); }
