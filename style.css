@@ -4488,3 +4488,23 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   .site-nav a[aria-current], .site-nav a:hover, .site-nav a:focus-visible { text-decoration: none; }
   .site-nav a:hover { opacity: 0.75; }
 }
+@media (min-width: 900px) {
+  /* Get in touch: the details spread out to match the photo's height. */
+  main .contact-cta .contact-cta__side { row-gap: 0; grid-template-rows: repeat(4, auto); align-content: stretch; }
+  main .contact-cta .contact-cta__side > .page-hero__photo { grid-row: 1 / span 4; }
+  main .contact-cta .contact-cta__side > .contact-cta__statement { grid-row: 1; align-self: end; }
+  main .contact-cta .contact-cta__side > .contact-cta__email { grid-row: 2; align-self: center; }
+  main .contact-cta .contact-cta__side > .button { grid-row: 3; align-self: center; }
+  main .contact-cta .contact-cta__side > .contact-cta__follow { grid-row: 4; align-self: start; }
+  main .contact-cta .contact-cta__side { grid-auto-rows: 1fr; grid-template-rows: repeat(4, minmax(0, 1fr)); }
+
+  /* Home, Severe vision loss: a bigger photo, centred in the right side. */
+  .page--home .about { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .page--home .about__photo { width: min(100%, 36rem); justify-self: center; align-self: center; }
+}
+@media (min-width: 900px) {
+  main .contact-cta .contact-cta__side > :not(.page-hero__photo) { align-self: center; }
+  main .contact-cta .contact-cta__side { padding-block: 0; }
+  main .contact-cta .contact-cta__side > .page-hero__photo + * { margin-top: 2rem; }
+  main .contact-cta .contact-cta__side > .contact-cta__follow { margin-bottom: 2rem; }
+}
