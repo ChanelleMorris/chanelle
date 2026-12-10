@@ -5002,3 +5002,54 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 /* Drop-down tabs keep their colour when tapped, clicked or hovered (all screens). */
 .panel__summary:hover { background: var(--purple); }
 .page--media .panel__summary:hover { background: var(--yellow); }
+@media (min-width: 900px) {
+  /* Media: page heading the same size as Speaking's. */
+  .page--media h1.page-hero__title.page-hero__title { font-size: min(calc((100vw - 2 * var(--pad)) / 6.6), 26svh); }
+
+  /* Media drop-downs: every piece of text one size; the list and photo
+     side by side as a pair in the middle. */
+  .page--media .panel__body { --panel-text: clamp(1.3rem, 2vw, 1.6rem); grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr); column-gap: clamp(2rem, 4vw, 3.5rem); }
+  .page--media .panel__body,
+  .page--media .panel__body p,
+  .page--media .panel__body .create-list__title,
+  .page--media .panel__body .create-list,
+  .page--media .panel__body li,
+  .page--media .panel__body .social-button,
+  .page--media .panel__body .social-button span,
+  .page--media .panel__body .button,
+  .page--media .panel__body .panel__close { font-size: var(--panel-text); line-height: 1.4; }
+  .page--media .panel__body .create-list__title { font-weight: 700; }
+  .page--media .panel__body > .create-list__title { grid-column: 2; }
+  .page--media .panel__body > .create-list { grid-column: 2; row-gap: 0.35em; }
+  .page--media .panel__body > .panel__figure { grid-column: 3; width: min(26rem, 32vw); justify-self: start; }
+  .page--media .panel__body > .panel__intro,
+  .page--media .panel__body > .social-buttons,
+  .page--media .panel__body > .panels__buttons,
+  .page--media .panel__body > .panel__close { grid-column: 1 / -1; }
+
+  /* Media, Get in touch: less sky, more of the beach and legs. */
+  .page--media .contact-cta .contact-cta__side > .page-hero__photo img { object-position: 50% 62%; }
+}
+@media (min-width: 900px) { .page--media .page-hero--media > h1.page-hero__title.page-hero__title { font-size: min(calc((100vw - 2 * var(--pad)) / 6.6), 26svh); } }
+@media (min-width: 900px) {
+  /* Get in touch (every page): the photo at its full portrait shape, and the
+     words spread a little down the space beside it. */
+  main .contact-cta.contact-cta {
+    grid-template-rows: 1fr auto auto auto auto auto 1fr;
+    row-gap: clamp(1.75rem, 4.2svh, 2.75rem);
+    padding-block: clamp(3.5rem, 9svh, 6rem);
+  }
+  main .contact-cta .page-hero__text { grid-row: 2; }
+  main .contact-cta .contact-cta__side > .contact-cta__statement { grid-row: 3; }
+  main .contact-cta .contact-cta__side > .contact-cta__email { grid-row: 4; }
+  main .contact-cta .contact-cta__side > .button { grid-row: 5; }
+  main .contact-cta .contact-cta__side > .contact-cta__follow { grid-row: 6; }
+  main .contact-cta .contact-cta__side > .page-hero__photo {
+    grid-row: 1 / -1;
+    align-self: center; justify-self: center;
+    width: min(100%, 30rem); height: auto;
+    aspect-ratio: 2 / 3;
+  }
+  main .contact-cta .contact-cta__side > .page-hero__photo img { object-position: 50% 50%; }
+}
+@media (min-width: 900px) { main .contact-cta.contact-cta { row-gap: clamp(2.25rem, 5.5svh, 3.5rem); } }
