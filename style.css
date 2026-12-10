@@ -4078,3 +4078,19 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .content-slot { border-color: var(--yellow); }
 .page--media .gallery__item.photo-slot { display: grid; place-items: center; text-align: center; }
 .panels--articles .press .page-hero__title { font-weight: 700; }
+
+/* Collaborations: dashed boxes holding a brand's name until its logo arrives. */
+.logos__placeholder {
+  display: grid;
+  place-items: center;
+  min-width: 7.5rem;
+  min-height: var(--logo-h, 3rem);
+  padding: 0.5rem 0.9rem;
+  border: 2px dashed #9774C6;
+  border-radius: 0.6rem;
+  color: var(--ink);
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
