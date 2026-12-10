@@ -4197,3 +4197,6 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .tiktok .video__watch { white-space: nowrap; font-size: min(0.95rem, 4.3vw); }
 .tiktok .video__title { white-space: nowrap; font-size: min(1.25rem, 5.4vw); }
 @media (min-width: 701px) { .tiktok .video__title { font-size: clamp(1.25rem, 2vw, 1.75rem); } }
+.press-item .button { font-size: clamp(1rem, 1.5vw, 1.25rem); padding: 0.65em 1.1em; }
+.page--media .panels--gallery { padding-top: clamp(1rem, 3svh, 2rem); padding-bottom: clamp(1.25rem, 3.5svh, 2.25rem); }
+.page--media .panels--gallery .gallery { margin-top: 0; }
