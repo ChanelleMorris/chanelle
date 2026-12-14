@@ -5096,3 +5096,62 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   .page--media .panel__body > .panels__buttons { grid-column: 1 / -1; grid-row: 4; }
   .page--media .panel__body > .panel__close { grid-column: 1 / -1; grid-row: 5; }
 }
+
+/* ===== About, desktop only (900px and wider): layout of 15 Dec ===== */
+@media (min-width: 900px) {
+  /* My story: a slightly smaller photo and sentence. */
+  .page--about .page-hero--top .page-hero__photo { width: min(100%, 25rem); }
+  .page--about .page-hero--top .page-hero__intro,
+  .page--about .page-hero--top .page-hero__intro p { font-size: clamp(1.7rem, 2.8vw, 2.6rem); }
+
+  /* Each story section: heading and words on the left, photos on the right. */
+  .page--about .story-start,
+  .page--about section[aria-labelledby="growing-up-title"] .chapter__text,
+  .page--about section[aria-labelledby="awareness-title"] .chapter__text,
+  .page--about section[aria-labelledby="changed-title"] .chapter__text,
+  .page--about .statement {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: start;
+  }
+  .page--about .story-start > .story-start__title,
+  .page--about .chapter__text > .story-start__title { grid-column: 1; grid-row: 1; justify-self: start; text-align: left; margin-bottom: 24px; }
+  .page--about .story-start > .prose,
+  .page--about .chapter__text > .prose { grid-column: 1; grid-row: 2; }
+
+  /* My diagnosis: the three eyes stacked down the right. */
+  .page--about .story-start > .eye-scans {
+    grid-column: 2; grid-row: 1 / span 2; align-self: center;
+    grid-template-columns: 1fr; grid-template-areas: "normal" "left" "right";
+    width: min(100%, 13rem); margin: 0 auto; row-gap: 1rem;
+  }
+
+  /* Growing up: both clinic photos side by side on the right. */
+  .page--about section[aria-labelledby="growing-up-title"] .photo-pair {
+    grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 100%; margin: 0;
+  }
+
+  /* Evidence Bank, Turning point: one photo on the right. */
+  .page--about section[aria-labelledby="awareness-title"] .chapter__text > .story-photo,
+  .page--about section[aria-labelledby="changed-title"] .chapter__text > .story-photo {
+    grid-column: 2; grid-row: 1 / span 2; align-self: center; width: min(100%, 22rem); margin: 0 auto;
+  }
+
+  /* My greatest discovery: label and quote on the left, photo on the right. */
+  .page--about .statement > .statement__label { grid-column: 1; grid-row: 1; align-self: end; justify-self: start; text-align: left; }
+  .page--about .statement > .statement__quote { grid-column: 1; grid-row: 2; align-self: start; margin-inline: 0; text-align: left; }
+  .page--about .statement > .story-photo { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: min(100%, 22rem); margin: 0 auto; }
+
+  /* Unstoppable: the quote a little further down. */
+  .page--about .chapter__text > .story-quote { margin-top: clamp(3.5rem, 9svh, 5.5rem); }
+}
+@media (min-width: 900px) {
+  /* About: every paragraph the same size (Evidence Bank's). */
+  .page--about main .prose p,
+  .page--about main section .prose p { font-size: clamp(1.4rem, 1.9vw, 1.8rem); line-height: 1.45; }
+  /* Unstoppable keeps its centred heading across the top. */
+  .page--about section[aria-labelledby="unstoppable-title"] .chapter__text > .story-start__title { grid-column: 1 / -1; justify-self: center; text-align: center; }
+}
+@media (min-width: 900px) { html body.page--about main .prose p { font-size: clamp(1.4rem, 2vw, 1.8rem); line-height: 1.45; } .page--about .story-start > .eye-scans { width: min(100%, 15rem); } }
