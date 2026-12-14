@@ -5156,3 +5156,8 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 }
 @media (min-width: 900px) { html body.page--about main .prose p { font-size: clamp(1.4rem, 2vw, 1.8rem); line-height: 1.45; } .page--about .story-start > .eye-scans { width: min(100%, 15rem); } }
 @media (min-width: 900px) { html body.page--about main section[aria-labelledby="awareness-title"] .prose p { font-size: clamp(1.4rem, 2vw, 1.8rem); } }
+@media (min-width: 900px) {
+  /* Menu: the same gap at both ends, matching the page's side margins. */
+  .site-nav { padding-inline: var(--pad); box-sizing: border-box; }
+  .site-nav a { font-size: min(var(--header-nav-size), calc((100vw - 2 * var(--pad)) / 24.5)); }
+}
