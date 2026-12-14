@@ -5155,3 +5155,4 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   .page--about section[aria-labelledby="unstoppable-title"] .chapter__text > .story-start__title { grid-column: 1 / -1; justify-self: center; text-align: center; }
 }
 @media (min-width: 900px) { html body.page--about main .prose p { font-size: clamp(1.4rem, 2vw, 1.8rem); line-height: 1.45; } .page--about .story-start > .eye-scans { width: min(100%, 15rem); } }
+@media (min-width: 900px) { html body.page--about main section[aria-labelledby="awareness-title"] .prose p { font-size: clamp(1.4rem, 2vw, 1.8rem); } }
