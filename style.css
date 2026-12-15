@@ -5415,3 +5415,112 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   background: none;
   color: var(--ink);
 }
+
+/* ==========================================================================
+   Speaking: The Capable Lens™ framework, with its flow diagram and steps.
+   ========================================================================== */
+
+.cl {
+  padding: clamp(3rem, 8svh, 5rem) var(--pad);
+  background: var(--blue);
+  color: var(--ink);
+}
+.cl__head { max-width: 56rem; margin: 0 auto; text-align: center; }
+.cl__label {
+  margin: 0 0 0.75rem;
+  font-size: clamp(0.95rem, 1.3vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.cl .cl__title { white-space: normal; text-wrap: balance; }
+.cl__lede {
+  margin: clamp(1rem, 3svh, 1.5rem) auto 0;
+  max-width: 40em;
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  line-height: 1.45;
+}
+
+.cl-flow {
+  max-width: 64rem;
+  margin: clamp(2rem, 6svh, 3.5rem) auto 0;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  border-radius: 1.25rem;
+  background: var(--off-white);
+}
+.cl-flow__svg { display: block; width: 100%; height: auto; }
+.cl-flow__svg--tall { display: none; max-width: 26rem; margin-inline: auto; }
+
+.cl-parts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+  max-width: 64rem;
+  margin: clamp(1.5rem, 4svh, 2.5rem) auto 0;
+}
+.cl-part {
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  border-radius: 1.25rem;
+  background: var(--off-white);
+}
+.cl-part--cracks { background: var(--yellow); }
+.cl-part__title {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.cl-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: cl;
+  display: grid;
+  gap: 1rem;
+}
+.cl-steps li {
+  counter-increment: cl;
+  position: relative;
+  padding-left: 2.6rem;
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.45;
+}
+.cl-steps li::before {
+  content: counter(cl);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--pink);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1rem;
+}
+.cl-steps h4 {
+  margin: 0 0 0.2rem;
+  font-size: 1.05em;
+  font-weight: 700;
+  text-transform: none;
+}
+.cl-steps p { margin: 0; }
+
+.cl__close { margin-top: clamp(2rem, 6svh, 3.5rem); text-align: center; }
+.cl__quote {
+  margin: 0 auto 1.5rem;
+  max-width: 22em;
+  font-size: clamp(1.5rem, 3vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+@media (max-width: 760px) {
+  .cl-flow__svg--wide { display: none; }
+  .cl-flow__svg--tall { display: block; }
+  .cl-parts { grid-template-columns: minmax(0, 1fr); }
+}
