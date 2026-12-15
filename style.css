@@ -5242,6 +5242,8 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .page--about .ab--cream .ab-pull,
 .page--about .ab--yellow .ab-pull { color: var(--pink); }
 .ab--last .ab-pull { margin-bottom: 0; }
+.ab-pull--centre { text-align: center; margin-inline: auto; max-width: 18em; }
+.ab-photo img.ab-photo__img--top { object-position: center 15%; }
 
 .ab-quote { margin: 0; }
 .ab-quote p {
@@ -5328,7 +5330,7 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   counter-increment: step;
   padding: clamp(1.4rem, 2.4vw, 2.1rem);
   border-radius: 14px;
-  background: var(--off-white);
+  background: var(--yellow);
   font-size: clamp(1.05rem, 1.25vw, 1.2rem);
   line-height: 1.45;
 }
@@ -5339,12 +5341,8 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   font-size: clamp(2.2rem, 3.4vw, 3rem);
   font-weight: 700;
   line-height: 1;
-  color: #5BB8E3;
+  color: var(--pink);
 }
-.ab-step:nth-child(3),
-.ab-step:nth-child(4) { background: var(--yellow); }
-.ab-step:nth-child(3)::before,
-.ab-step:nth-child(4)::before { color: var(--pink); }
 .ab-step__title {
   margin: 0 0 0.6rem;
   font-size: clamp(1.2rem, 1.6vw, 1.5rem);
