@@ -5383,3 +5383,17 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   .ab-wins { grid-template-columns: 1fr 1fr; }
   .ab-discovery .ab__text { text-align: center; }
 }
+
+/* About hero: a slightly smaller intro and photo, with a little more room
+   between MY STORY and the photo. */
+@media (min-width: 701px) {
+  .page--about main .page-hero--top .page-hero__photo { width: min(100%, 21rem); margin-top: clamp(1.5rem, 4svh, 2.75rem); }
+  .page--about main .page-hero--top .page-hero__intro,
+  .page--about main .page-hero--top .page-hero__intro p { font-size: clamp(1.45rem, 2.35vw, 2.15rem); }
+}
+@media (max-width: 700px) {
+  .page--about main .page-hero--top .page-hero__intro,
+  .page--about main .page-hero--top .page-hero__intro p { font-size: 1.1rem; }
+  .page--about main .page-hero--top .page-hero__intro { padding-top: 0.9rem; }
+  .page--about main .page-hero--top .page-hero__photo { width: 82%; justify-self: center; margin-top: -0.5rem; }
+}
