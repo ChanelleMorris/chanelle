@@ -5607,3 +5607,19 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   .cl-card:not(:last-child)::after { content: "↓"; top: auto; bottom: -2.15rem; right: 50%; transform: translateX(50%); }
 }
 @media (max-width: 760px) { .cl-break { border-radius: 1.25rem; } }
+
+/* The Prove It Principle diagram: three columns on wider screens, one
+   column on phones. */
+.pip {
+  max-width: 64rem;
+  margin: clamp(2rem, 6svh, 3.5rem) auto 0;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  border-radius: 1.25rem;
+  background: var(--off-white);
+}
+.pip__svg { display: block; width: 100%; height: auto; }
+.pip__svg--pipt { display: none; max-width: 24rem; margin-inline: auto; }
+@media (max-width: 760px) {
+  .pip__svg--pipw { display: none; }
+  .pip__svg--pipt { display: block; }
+}
