@@ -5525,3 +5525,85 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   .cl-parts { grid-template-columns: minmax(0, 1fr); }
 }
 .cl-part__intro { margin: -0.5rem 0 1.25rem; font-size: clamp(1rem, 1.2vw, 1.12rem); line-height: 1.45; font-style: italic; }
+
+/* Speaking: the simplified framework, six steps in two rows. */
+.cl-simple { max-width: 64rem; margin: clamp(2rem, 6svh, 3.5rem) auto 0; }
+.cl-simple__row-title {
+  margin: 0 0 0.9rem;
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.cl-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cl-card {
+  position: relative;
+  padding: 1.4rem 1.4rem 1.5rem;
+  border-radius: 1.25rem;
+  background: var(--off-white);
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.45;
+}
+.cl-row--cracks .cl-card { background: var(--yellow); }
+.cl-card--end { background: var(--pink) !important; }
+.cl-card h3 {
+  margin: 0.7rem 0 0.35rem;
+  font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.cl-card p { margin: 0; }
+.cl-card__num {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  background: var(--pink);
+  font-weight: 700;
+}
+.cl-card--end .cl-card__num { background: var(--off-white); }
+/* Arrows between the cards. */
+.cl-card:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  right: -1.95rem;
+  transform: translateY(-50%);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.cl-row:not(.cl-row--cracks) .cl-card:last-child::after {
+  content: "↻";
+  position: absolute;
+  top: 0.9rem;
+  right: 1.1rem;
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+.cl-break {
+  margin: 1.75rem 0;
+  padding: 0.9rem 1.25rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--off-white);
+  text-align: center;
+  font-size: clamp(1.05rem, 1.6vw, 1.4rem);
+  font-weight: 700;
+}
+.cl-break::before { content: "↓ "; }
+.cl-break::after { content: " ↓"; }
+.cl-simple__credit { margin: 0.9rem 0 0; text-align: right; font-size: 0.8rem; }
+
+@media (max-width: 760px) {
+  .cl-row { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+  .cl-card:not(:last-child)::after { content: "↓"; top: auto; bottom: -2.15rem; right: 50%; transform: translateX(50%); }
+}
+@media (max-width: 760px) { .cl-break { border-radius: 1.25rem; } }
