@@ -5378,7 +5378,7 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   .ab-pair > :last-child { margin-top: 2.5rem; }
   .ab-mosaic { grid-template-columns: 1fr 1fr; }
   .ab-mosaic > :nth-child(2) { margin-top: 0; }
-  .ab-mosaic > :first-child { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+  .ab-mosaic > :nth-child(2) { order: -1; grid-column: 1 / -1; aspect-ratio: 8 / 7; }
   .ab-steps { grid-template-columns: minmax(0, 1fr); }
   .ab-wins { grid-template-columns: 1fr 1fr; }
   .ab-discovery .ab__text { text-align: center; }
