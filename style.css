@@ -5623,3 +5623,18 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   .pip__svg--pipw { display: none; }
   .pip__svg--pipt { display: block; }
 }
+
+/* About: the closing quote and links in their own pink section, so Get in
+   touch below reads as a new section. */
+.page--about main > section.ab-closing { padding-block: clamp(3.5rem, 9svh, 6rem); }
+.page--about .ab-closing .ab-quote--closing { margin-top: 0; }
+.page--about .ab-closing .ab-quote p { color: var(--ink); }
+.page--about .ab-closing .button--tile {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: transparent;
+}
+.page--about .ab-closing .button--tile:hover,
+.page--about .ab-closing .button--tile:focus-visible { background: var(--yellow); }
+.page--about .contact-cta::before { display: none; }
+.page--about .ab-closing .chapter__links .button.button--tile::after { color: var(--ink); }
