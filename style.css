@@ -5161,3 +5161,227 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   .site-nav { padding-inline: var(--pad); box-sizing: border-box; }
   .site-nav a { font-size: min(var(--header-nav-size), calc((100vw - 2 * var(--pad)) / 24.5)); }
 }
+
+
+/* ==========================================================================
+   About page: the story in colour-blocked chapters (like Home), built around
+   The Capable Lens™. Everything here is scoped to .ab so the older story
+   rules above don't reach it.
+   ========================================================================== */
+
+.page--about main > section.ab {
+  padding: clamp(3.5rem, 10svh, 7rem) var(--pad);
+  color: var(--ink);
+}
+.page--about main > section.ab--yellow { background: var(--yellow); }
+.page--about main > section.ab--cream  { background: var(--off-white); }
+.page--about main > section.ab--pink   { background: var(--pink); }
+.page--about main > section.ab--blue   { background: var(--blue); }
+.page--about main > section.ab--last   { padding-bottom: clamp(4.5rem, 11svh, 6.5rem); }
+
+.ab__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 7rem);
+  max-width: 80rem;
+  margin-inline: auto;
+}
+.ab__grid--flip > .ab__text { order: 2; }
+
+.ab__narrow {
+  max-width: 50rem;
+  margin-inline: auto;
+}
+.ab__narrow--centre { text-align: center; }
+
+.ab__label {
+  margin: 0 0 0.9rem;
+  font-size: clamp(0.95rem, 1.3vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ab__title {
+  margin: 0 0 clamp(1.25rem, 3svh, 2rem);
+  font-size: clamp(2.6rem, 6.2vw, 5.75rem);
+  font-weight: 700;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+.page--about .ab--yellow .ab__title,
+.page--about .ab--cream .ab__title,
+.page--about .ab--blue .ab__title { color: var(--pink); }
+.page--about .ab--pink .ab__title  { color: var(--yellow); }
+
+.ab__prose {
+  font-size: clamp(1.15rem, 1.45vw, 1.4rem);
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+.ab__prose p { margin: 0 0 1em; max-width: 38em; }
+.ab__prose p:last-child { margin-bottom: 0; }
+
+.ab__lede {
+  margin: 0 auto;
+  max-width: 34em;
+  font-size: clamp(1.2rem, 1.8vw, 1.65rem);
+  line-height: 1.4;
+}
+
+/* A big line pulled out of the story. */
+.ab-pull {
+  margin: clamp(2rem, 5svh, 3.25rem) 0;
+  font-size: clamp(1.9rem, 4.2vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.page--about .ab--pink .ab-pull   { color: var(--yellow); }
+.page--about .ab--cream .ab-pull,
+.page--about .ab--yellow .ab-pull { color: var(--pink); }
+.ab--last .ab-pull { margin-bottom: 0; }
+
+.ab-quote { margin: 0; }
+.ab-quote p {
+  margin: 0;
+  font-size: clamp(2rem, 4.6vw, 4.25rem);
+  line-height: 1.08;
+  color: var(--pink);
+  text-wrap: balance;
+}
+.ab-quote--closing { margin-top: clamp(3.5rem, 9svh, 6rem); }
+.ab-quote--closing p { font-size: clamp(1.6rem, 3.2vw, 2.9rem); line-height: 1.15; }
+
+.ab__next {
+  margin: clamp(2.5rem, 6svh, 4rem) 0 1rem;
+  font-size: var(--nav-size);
+}
+.ab__cta { margin: clamp(2.5rem, 6svh, 3.5rem) 0 0; text-align: center; }
+
+/* Photos: cropped to fill their frame, gently rounded. */
+.ab-photo {
+  margin: 0;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.ab-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ab-photo--tall { aspect-ratio: 4 / 5; max-width: 32rem; justify-self: center; width: 100%; }
+
+.ab-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+.ab-pair > :last-child { margin-top: clamp(2rem, 6vw, 5rem); }   /* staggered */
+
+/* Diagnosis: the three retina photos in a row, healthy eye first. */
+.ab-scans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.75rem);
+}
+.ab-scans__eye { margin: 0; text-align: center; }
+.ab-scans__eye img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+}
+.ab-scans__eye:first-child img { outline: 4px solid var(--off-white); outline-offset: -2px; }
+.ab-scans__eye figcaption {
+  margin-top: 0.75rem;
+  font-size: clamp(0.95rem, 1.3vw, 1.2rem);
+  font-weight: 700;
+  color: var(--pink);
+}
+
+/* Turning point: three New Zealand photos across the width. */
+.ab-mosaic {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  max-width: 80rem;
+  margin: clamp(2.5rem, 7svh, 4.5rem) auto 0;
+}
+.ab-mosaic > :nth-child(2) { margin-top: clamp(1.5rem, 5vw, 4rem); }
+
+/* The Capable Lens™: four steps as cards. */
+.ab-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.9rem, 1.6vw, 1.5rem);
+  max-width: 80rem;
+  margin: clamp(2.5rem, 6svh, 4rem) auto 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.ab-step {
+  counter-increment: step;
+  padding: clamp(1.4rem, 2.4vw, 2.1rem);
+  border-radius: 14px;
+  background: var(--off-white);
+  font-size: clamp(1.05rem, 1.25vw, 1.2rem);
+  line-height: 1.45;
+}
+.ab-step::before {
+  content: "0" counter(step);
+  display: block;
+  margin-bottom: 0.9rem;
+  font-size: clamp(2.2rem, 3.4vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+  color: #5BB8E3;
+}
+.ab-step:nth-child(3),
+.ab-step:nth-child(4) { background: var(--yellow); }
+.ab-step:nth-child(3)::before,
+.ab-step:nth-child(4)::before { color: var(--pink); }
+.ab-step__title {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.2rem, 1.6vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.ab-step p { margin: 0; }
+
+/* Unstoppable: four wins, each a photo with a caption. */
+.ab-wins {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.9rem, 1.6vw, 1.5rem);
+  max-width: 80rem;
+  margin: clamp(2.5rem, 6svh, 4rem) auto 0;
+  padding: 0;
+  list-style: none;
+}
+.ab-win__text {
+  margin: 0.8rem 0 0;
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+@media (max-width: 1000px) {
+  .ab-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .ab__grid { grid-template-columns: minmax(0, 1fr); }
+  .ab__grid--flip > .ab__text { order: 0; }
+  .ab-pair > :last-child { margin-top: 2.5rem; }
+  .ab-mosaic { grid-template-columns: 1fr 1fr; }
+  .ab-mosaic > :nth-child(2) { margin-top: 0; }
+  .ab-mosaic > :first-child { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+  .ab-steps { grid-template-columns: minmax(0, 1fr); }
+  .ab-wins { grid-template-columns: 1fr 1fr; }
+  .ab-discovery .ab__text { text-align: center; }
+}
