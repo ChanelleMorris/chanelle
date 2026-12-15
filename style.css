@@ -5638,3 +5638,35 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .page--about .ab-closing .button--tile:focus-visible { background: var(--yellow); }
 .page--about .contact-cta::before { display: none; }
 .page--about .ab-closing .chapter__links .button.button--tile::after { color: var(--ink); }
+
+/* Speaking: a short note on each column of The Prove It Principle. */
+.pip-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.9rem, 1.6vw, 1.5rem);
+  max-width: 64rem;
+  margin: clamp(1rem, 2.5svh, 1.5rem) auto 0;
+}
+.pip-col {
+  padding: clamp(1.2rem, 2.2vw, 1.75rem);
+  border-radius: 1.25rem;
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.45;
+}
+.pip-col h3 { margin: 0 0 0.5rem; font-size: clamp(1.1rem, 1.4vw, 1.3rem); font-weight: 800; letter-spacing: 0.1em; }
+.pip-col p { margin: 0; }
+.pip-col--forming     { background: #F6C7DF; }
+.pip-col--identifying { background: #F8EDC2; }
+.pip-col--challenging { background: #D2E6C4; }
+@media (max-width: 760px) { .pip-cols { grid-template-columns: minmax(0, 1fr); } }
+
+/* About: the link through to the framework on the Speaking page. */
+.ab__more a {
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--pink);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.2em;
+}
+.ab__more a::after { content: " →"; }
