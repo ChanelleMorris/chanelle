@@ -5524,3 +5524,4 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   .cl-flow__svg--tall { display: block; }
   .cl-parts { grid-template-columns: minmax(0, 1fr); }
 }
+.cl-part__intro { margin: -0.5rem 0 1.25rem; font-size: clamp(1rem, 1.2vw, 1.12rem); line-height: 1.45; font-style: italic; }
