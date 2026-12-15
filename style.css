@@ -5254,7 +5254,7 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   text-wrap: balance;
 }
 .ab-quote--closing { margin-top: clamp(3.5rem, 9svh, 6rem); }
-.ab-quote--closing p { font-size: clamp(1.6rem, 3.2vw, 2.9rem); line-height: 1.15; }
+.ab-quote--closing p { font-size: clamp(1.3rem, 2.2vw, 2rem); line-height: 1.25; max-width: 30em; margin-inline: auto; }
 
 .ab__next {
   margin: clamp(2.5rem, 6svh, 4rem) 0 1rem;
