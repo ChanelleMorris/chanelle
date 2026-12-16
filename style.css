@@ -3971,6 +3971,7 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 .testimonial-video { margin: clamp(1rem, 3svh, 2rem) 0 0; max-width: 46rem; }
 .testimonial-video video { display: block; width: 100%; height: auto; border-radius: 1rem; background: var(--ink); }
 .testimonial-video figcaption { margin-top: 0.6rem; }
+.testimonial--single { max-width: 46rem; margin-top: clamp(1.5rem, 4svh, 2.5rem); }   /* a written testimonial under the video */
 
 /* Gallery: an even grid, two across, every photo the same shape so the rows line up. */
 .gallery {
@@ -4400,6 +4401,7 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
 
   /* --- Single videos sit in the middle --- */
   .testimonial-video,
+  .testimonial--single,
   .videos--content { margin-inline: auto; }
   .testimonial-video figcaption { text-align: center; }
 
