@@ -4710,9 +4710,13 @@ h1.page-hero__title { font-size: var(--page-title-size); font-weight: 700; }
   .page--speaker h1.page-hero__title { font-size: min(calc((100vw - 2 * var(--pad)) / 6.6), 26svh); }
   .page--media h1.page-hero__title { font-size: min(calc((100vw - 2 * var(--pad)) / 4.4), 34svh); }
 
-  /* --- Speaker bio: photo level with the top of the paragraphs, button centred --- */
-  .panels--bio > .panels__figure { align-self: start; }
-  .panels--bio > .panels__buttons--bio { grid-column: 1 / -1; justify-content: center; }
+  /* --- Speaker bio: heading, bio and button on the left, the photo beside them from the heading down to the button --- */
+  .panels--bio { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; }
+  .panels--bio > .panels__heading { grid-column: 1; grid-row: 1; }
+  .panels--bio > .bio { grid-row: 2; }
+  .panels--bio > .panels__buttons--bio { grid-column: 1; grid-row: 3; justify-content: flex-start; align-self: start; margin-top: clamp(1.5rem, 3svh, 2.25rem); }
+  .panels--bio > .panels__figure { grid-column: 2; grid-row: 1 / span 3; align-self: stretch; width: clamp(14rem, 24vw, 24rem); margin: 0 0 0 auto; position: relative; min-height: 26rem; }
+  .panels--bio > .panels__figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
 
   /* --- Speaking services: slightly smaller drop-down tabs --- */
   .page--speaker .panel__title { font-size: min(3.2vw, 2.4rem); }
